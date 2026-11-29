@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,">
+<title>LAVIRA · 上海张江实验室 2030 · MuJoCo WASM</title>
+<style>
+/* Scheme A — Smoked Liquid Glass (Shanghai Lab 2030 · Official MuJoCo 4.0.1 WASM + WebGPU/WebGL2) */
+:root {
+  color-scheme: dark;
+  --ink: #080a0f;
+  --bone: #F8FAFF;
+  --dim: rgba(232, 238, 248, .78);
+  --mute: rgba(210, 220, 236, .58);
+  --faint: rgba(255, 255, 255, .20);
+  --accent: #F0AA52;
+  --accent-hi: #f6bd73;
+  --accent-ink: #191208;
+  --accent-wash: rgba(240, 170, 82, .18);
+  --accent-line: rgba(240, 170, 82, .56);
+  --ok: #58E29A;
+  --ok-wash: rgba(88, 226, 154, .18);
+  --ok-line: rgba(88, 226, 154, .48);
+  --bad: #FF7A6B;
+  --bad-wash: rgba(255, 122, 107, .18);
+  --bad-line: rgba(255, 122, 107, .58);
+  --cyan: #4FD1E8;
+  --plate-tint: rgba(14, 18, 26, .12);
+  --plate: linear-gradient(145deg, rgba(20, 24, 33, .48), rgba(12, 15, 22, .58));
+  --plate-hi: linear-gradient(150deg, rgba(22, 26, 36, .56), rgba(12, 15, 22, .68));
+  --plate-lo: linear-gradient(145deg, rgba(18, 22, 30, .40), rgba(12, 15, 22, .50));
+  --modal-bg: linear-gradient(150deg, rgba(22, 26, 36, .66), rgba(12, 15, 22, .78));
+  --line: rgba(255, 255, 255, .14);
+  --line-2: rgba(255, 255, 255, .26);
+  --sheen: linear-gradient(90deg, transparent, rgba(255, 255, 255, .46), transparent);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  --spec: inset 0 1px 0 rgba(255, 255, 255, .36);
+  --glass: blur(26px) saturate(200%) contrast(1.04);
+  --glass-hi: blur(28px) saturate(205%) contrast(1.04);
+  --shadow: 0 20px 50px rgba(0, 0, 0, .40), 0 2px 10px rgba(0, 0, 0, .24);
+  --shadow-lg: 0 28px 68px rgba(0, 0, 0, .52), 0 4px 16px rgba(0, 0, 0, .28);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --fl: "DingTalk Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --fd: "DingTalk Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --f: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html, body { height: 100%; margin: 0; }
+body { background: var(--ink); color: var(--bone); overflow: hidden; font-family: var(--f); -webkit-font-smoothing: antialiased; text-shadow: 0 1px 2px rgba(0, 0, 0, .24); }
+#app { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
+#app * { box-sizing: border-box; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+#ui { position: absolute; inset: 0; pointer-events: none; }
+
+.plate { position: relative; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); border-radius: 16px; backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); color: var(--bone); }
+.plate::before, #brand::before, #topbar::before, #speedo::before, #keys::before, .boot-foot::before, .boot-brand::before, .boot-loc-chip::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--noise); opacity: .036; mix-blend-mode: overlay;
+}
+.plate::after, #brand::after, #speedo::after, .boot-foot::after, .ov-card::after {
+  content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; pointer-events: none; background: var(--sheen); opacity: .82;
+}
+
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 19px; font: 600 10px/1 var(--mono); font-variant-numeric: tabular-nums; padding: 0 5px; border-radius: 6px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .12); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .25); color: var(--bone); margin-right: 4px; white-space: nowrap; }
+.wm, .boot-mark, #boot-title, #boot-title em, .lockup span, #brand h1 { font-family: var(--fl); }
+img[data-logo]:not([src]), img[data-logo][src=""] { display: none; }
+
+/* Boot sequence — Smoked Liquid Glass Ken Burns Carousel */
+#boot { position: absolute; inset: 0; z-index: 50; overflow: hidden; background: #080a0f; transition: opacity .36s var(--ease), visibility 0s linear 0s; pointer-events: auto; }
+#boot.done { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .36s var(--ease), visibility 0s linear .36s; }
+#app.started #boot.done { display: none; }
+.boot-slides { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #080a0f; }
+.boot-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: brightness(.95) contrast(1.03) saturate(1.04); transform: scale(1); transition: opacity 1.15s var(--ease); will-change: opacity, transform; }
+.boot-slide.is-active { opacity: 1; animation: bootKenBurns 6.4s cubic-bezier(.25, .46, .45, .94) forwards; }
+@keyframes bootKenBurns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1%, -.6%, 0); } }
+.boot-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(8, 10, 16, .52) 0%, rgba(8, 10, 16, .08) 42%, rgba(8, 10, 16, .36) 100%); }
+.boot-shell { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 3vw, 32px) clamp(22px, 3.6vw, 38px); }
+.boot-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.boot-brand { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px 0 9px; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); }
+.boot-brand img { width: 22px; height: 22px; border-radius: 7px; object-fit: cover; border: 1px solid var(--line); }
+.boot-mark { font-size: 13.5px; font-weight: 400; letter-spacing: .30em; color: var(--bone); }
+.boot-top-meta { display: flex; align-items: center; gap: 8px; margin-left: auto; font: 500 12px/1.3 var(--f); }
+.boot-loc-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); }
+.boot-loc-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.boot-btn { font: 500 11.5px/1 var(--f); letter-spacing: .04em; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background-color: var(--plate-tint); background-image: var(--plate); color: var(--dim); cursor: pointer; backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); transition: border-color .2s var(--ease), color .2s var(--ease); }
+.boot-btn:hover { border-color: var(--accent-line); color: var(--accent); }
+.boot-foot { position: relative; display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(240px, .72fr); gap: clamp(20px, 3.4vw, 44px); align-items: end; padding: clamp(20px, 2.5vw, 26px) clamp(24px, 3vw, 30px); border-radius: 22px; background-color: var(--plate-tint); background-image: var(--plate-hi); border: 1px solid var(--line-2); backdrop-filter: var(--glass-hi); -webkit-backdrop-filter: var(--glass-hi); box-shadow: var(--spec), var(--shadow-lg); }
+.boot-eyebrow { font: 600 10.5px/1.2 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.boot-copy h2 { margin: 8px 0 0; font-size: clamp(24px, 3.1vw, 36px); line-height: 1.1; font-weight: 400; letter-spacing: .03em; color: var(--bone); }
+.boot-copy h2 em { font-style: normal; color: var(--accent); }
+.boot-sub { margin-top: 6px; font: 400 12.5px/1.5 var(--f); color: var(--dim); letter-spacing: .04em; }
+.boot-tips { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); max-width: 64ch; display: flex; flex-direction: column; gap: 6px; }
+.boot-tips-hd { display: flex; align-items: center; gap: 10px; font: 500 11px/1.3 var(--f); color: var(--mute); }
+.boot-tips-hd b { font: 600 10px/1.3 var(--mono); color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+.boot-tips-hd span { margin-left: auto; font: 600 11px var(--mono); font-variant-numeric: tabular-nums; color: var(--dim); }
+.boot-tips-hd .boot-btn { height: 22px; padding: 0 10px; font-size: 10.5px; box-shadow: none; background: rgba(255, 255, 255, .12); border-color: var(--line); color: var(--bone); }
+#boot-tip-text { font: 400 12.5px/1.65 var(--f); color: var(--bone); min-height: 38px; }
+.boot-status { display: flex; flex-direction: column; gap: 10px; padding-left: clamp(0px, 2vw, 26px); border-left: 1px solid var(--line); }
+.boot-status-num { display: flex; align-items: baseline; justify-content: flex-end; gap: 12px; font-variant-numeric: tabular-nums; }
+.boot-pct { font: 400 clamp(38px, 4.2vw, 52px)/1 var(--fd); letter-spacing: -.02em; }
+.boot-elapsed { font: 600 11.5px/1 var(--mono); color: var(--dim); }
+.boot-status-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 500 12px/1.4 var(--f); color: var(--dim); }
+#boot-msg { color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#boot-stage-label { font: 500 11px var(--mono); letter-spacing: .08em; color: var(--dim); flex: none; }
+.boot-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.boot-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #ffd18e); box-shadow: 0 0 12px rgba(240, 170, 82, .65); transition: width .2s ease-out; }
+
+/* Top-Left #brand floating rounded capsule */
+#brand { position: absolute; left: 14px; top: 14px; height: 40px; padding: 0 13px 0 8px; display: flex; gap: 8px; align-items: center; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); z-index: 25; pointer-events: auto; }
+#brand img { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, .28); object-fit: cover; flex: none; }
+#brand h1 { margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .03em; white-space: nowrap; line-height: 1.15; }
+#brand h1 em { font-style: normal; color: var(--accent); }
+#status { margin-top: 1px; font: 500 9.2px/1.15 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Top-Right compact Liquid Glass Control Pill Bar */
+#topbar { position: absolute; right: 14px; top: 14px; z-index: 26; display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); pointer-events: auto; max-width: calc(100vw - 266px); overflow-x: auto; scrollbar-width: none; }
+#topbar::-webkit-scrollbar { display: none; }
+.pill-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9.5px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); color: var(--bone); font: 500 10.8px/1 var(--f); white-space: nowrap; cursor: pointer; transition: background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }
+.pill-btn:hover { background: rgba(240, 170, 82, .18); border-color: var(--accent-line); color: #fff; }
+.pill-btn.active { background: var(--accent-wash); border-color: var(--accent-line); color: var(--accent-hi); }
+.pill-btn.active-ok { background: var(--ok-wash); border-color: var(--ok-line); color: var(--ok); }
+.pill-btn.active-warn { background: var(--bad-wash); border-color: var(--bad-line); color: #ffc5bd; }
+.pill-btn.primary { background: var(--accent); border-color: var(--accent-hi); color: var(--accent-ink); font-weight: 600; text-shadow: none; }
+.pill-btn.primary:hover { background: var(--accent-hi); }
+.pill-btn.primary.active-ok { background: var(--ok); border-color: #8bf3bc; color: #062114; }
+.mj-dot { width: 6px; height: 6px; border-radius: 50%; background: #747d8c; flex: none; }
+.mj-dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.mj-dot.wait { background: var(--accent); }
+
+/* Live T4-B.3 Task Change Floating Panel (floats cleanly left of #taskbox with zero overlap!) */
+#change-panel { display: none; position: absolute; right: 290px; top: 64px; z-index: 28; width: min(318px, 84vw); padding: 12px 14px; pointer-events: auto; }
+#change-panel.show { display: block; }
+#change-panel header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+#change-panel h3 { margin: 0; font: 600 10.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+#change-spec { font: 600 11px/1.3 var(--mono); color: var(--bone); margin-bottom: 10px; padding: 6px 9px; border-radius: 9px; background: rgba(0, 0, 0, .28); border: 1px solid var(--line); }
+.chg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.chg-grid .pill-btn { justify-content: center; height: 32px; border-radius: 10px; font-size: 11.5px; }
+
+/* Right-side Live 8-Item Task 4 Checklist */
+#taskbox { position: absolute; right: 14px; top: 64px; z-index: 22; width: min(264px, 32vw); padding: 10px 12px 9px; max-height: 36vh; overflow: auto; pointer-events: auto; }
+#taskbox h2 { margin: 0 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 600 10px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); display: flex; justify-content: space-between; }
+#taskbox h2 b { color: var(--accent); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+#tasks { list-style: none; margin: 0; padding: 0; }
+#tasks li { display: flex; gap: 7px; align-items: flex-start; font-size: 11px; line-height: 1.38; padding: 2.5px 0; color: var(--bone); }
+#tasks li i { flex: none; width: 9px; height: 9px; margin-top: 3px; border-radius: 50%; border: 1.25px solid var(--faint); }
+#tasks li b { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 9px; margin-left: 4px; opacity: .88; }
+#tasks li.done { color: var(--dim); }
+#tasks li.done span { text-decoration: line-through; text-decoration-color: var(--faint); }
+#tasks li.done i { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.task-safety { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); font: 600 9.5px/1.2 var(--mono); letter-spacing: .04em; color: var(--ok); text-align: center; }
+.task-safety.bad { color: var(--bad); }
+
+/* Strict Hover-Before-Click Cursor VA Tooltip (#341 — ZERO E-key prompt!) */
+#cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: rgba(255, 255, 255, .86); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 0 5px rgba(255, 255, 255, .12); pointer-events: none; }
+#va-tip { display: none; position: fixed; left: 0; top: 0; z-index: 44; pointer-events: none; padding: 6px 12px; border-radius: 999px; background-color: rgba(14, 20, 30, .86); background-image: var(--plate-hi); border: 1px solid rgba(90, 238, 255, .62); box-shadow: var(--spec), 0 10px 28px rgba(0, 0, 0, .55); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); font: 600 12px/1.2 var(--f); color: #ecfbff; white-space: nowrap; }
+#va-tip.show { display: inline-flex; align-items: center; gap: 7px; }
+#va-tip i { width: 7px; height: 7px; border-radius: 50%; background: #58f0ff; box-shadow: 0 0 8px #58f0ff; flex: none; }
+
+/* Bottom-Left Dual-Robot Inventory & Zone Pills (clickable to switch active robot A <-> B!) */
+#hands { position: absolute; left: 16px; bottom: 14px; z-index: 24; display: flex; gap: 7px; pointer-events: auto; }
+.hand { display: inline-flex; align-items: baseline; gap: 7px; padding: 5px 12px; font-size: 11px; line-height: 1.3; border-radius: 999px; white-space: nowrap; cursor: pointer; transition: border-color .2s var(--ease), background .2s var(--ease); }
+.hand:hover { border-color: var(--accent-line); }
+.hand small { font: 600 9.5px var(--mono); letter-spacing: .06em; color: var(--mute); }
+.hand span { color: var(--dim); font-family: var(--mono); font-size: 10.5px; }
+.hand.is-active-bot { border-color: var(--accent-line); }
+.hand.is-active-bot small { color: var(--accent); }
+.hand.full span { color: var(--ok); font-weight: 600; }
+
+/* Onboard Multi-View PIP (`P` key): Head + L/R Wrist live WebGPU views (unblurred!) + 2D SLAM Minimap */
+#pip-panel { display: none; position: absolute; left: 16px; bottom: 54px; z-index: 23; pointer-events: auto; width: fit-content; }
+#pip-panel.show { display: flex; flex-direction: column; gap: 6px; }
+.pip-hd { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 6px 12px; border-radius: 12px; font: 600 10px/1.2 var(--mono); letter-spacing: .12em; color: var(--accent); }
+.pip-body { display: flex; gap: 8px; align-items: stretch; }
+.pip-cams { display: flex; flex-direction: column; gap: 6px; }
+.pip-row { display: flex; gap: 6px; }
+.pip-slot { position: relative; width: 156px; height: 96px; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, .30); background: transparent; box-shadow: 0 8px 24px rgba(0, 0, 0, .42); }
+.pip-slot.wide { width: 318px; height: 118px; }
+.pip-slot canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pip-slot span { position: absolute; left: 6px; top: 5px; z-index: 2; padding: 2px 6px; border-radius: 5px; background: rgba(8, 10, 16, .74); border: 1px solid var(--line); font: 600 9px/1 var(--mono); color: var(--bone); letter-spacing: .06em; }
+.pip-slam-box { position: relative; width: 170px; height: 220px; border-radius: 12px; overflow: hidden; }
+.pip-slam-box canvas { width: 100%; height: 100%; display: block; }
+.pip-slam-box span { position: absolute; left: 6px; top: 5px; padding: 2px 6px; border-radius: 5px; background: rgba(8, 10, 16, .76); font: 600 9px/1 var(--mono); color: var(--cyan); }
+
+/* Always-On Bottom-Right Interactive 2D Minimap Dock + Integrated Telemetry Header (#339) */
+#minimap-dock { position: absolute; right: 14px; bottom: 46px; z-index: 24; width: 282px; padding: 9px 11px 10px; border-radius: 18px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); box-shadow: var(--spec), var(--shadow); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); pointer-events: auto; display: flex; flex-direction: column; gap: 6px; }
+.mm-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mm-spd { display: inline-flex; align-items: baseline; gap: 5px; }
+.mm-spd b { font: 700 18px/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--bone); }
+.mm-spd small { font: 600 9px var(--mono); letter-spacing: .10em; color: var(--dim); }
+.mm-meta { font: 500 9.5px/1.2 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: right; margin-right: 2px; }
+.mm-btns { display: inline-flex; gap: 4px; flex: none; }
+.mm-btn { height: 22px; min-width: 22px; padding: 0 6px; border-radius: 7px; border: 1px solid var(--line); background: rgba(255, 255, 255, .07); color: var(--bone); font: 600 10px/1 var(--mono); cursor: pointer; }
+.mm-btn:hover { background: rgba(255, 255, 255, .16); border-color: var(--line-2); }
+.wasm-tel { padding: 3.5px 7px; border-radius: 8px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font: 600 9.1px/1.25 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wasm-tel.live { background: rgba(79, 209, 232, .12); border-color: rgba(79, 209, 232, .42); color: #9deeff; }
+#ap-badge { padding: 4px 8px; border-radius: 9px; background: var(--ok-wash); border: 1px solid var(--ok-line); display: none; flex-direction: column; gap: 1px; }
+#ap-badge b { font: 600 9.8px/1.2 var(--mono); letter-spacing: .02em; color: var(--ok); }
+#ap-badge small { font: 400 9.5px/1.2 var(--f); color: var(--bone); }
+#minimap-body { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: rgba(6, 9, 15, .78); }
+#minimap-dock.collapsed #minimap-body { display: none; }
+#minimap-canvas { width: 258px; height: 224px; display: block; cursor: crosshair; }
+.mm-hint { position: absolute; left: 6px; bottom: 4px; padding: 2px 6px; border-radius: 5px; background: rgba(8, 11, 18, .76); font: 500 8.5px/1.2 var(--mono); color: var(--dim); pointer-events: none; }
+
+#keys { position: absolute; right: 14px; bottom: 12px; z-index: 24; max-width: calc(100vw - 340px); padding: 5px 12px; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate-lo); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); font-size: 9.8px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#keys kbd { margin: 0 2px 0 6px; font-size: 8.8px; height: 16px; min-width: 16px; padding: 0 4.5px; }
+#keys kbd:first-child { margin-left: 0; }
+
+/* Safety / Mutex / Physics Toast */
+#toast { position: absolute; left: 0; right: 0; bottom: 108px; z-index: 42; width: max-content; max-width: min(580px, 88vw); margin-inline: auto; transform: translateY(10px); opacity: 0; transition: opacity .26s var(--ease), transform .26s var(--ease); font-size: 12.5px; padding: 8px 18px; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate-hi); border: 1px solid var(--line-2); box-shadow: var(--spec), var(--shadow); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); color: var(--bone); text-align: center; pointer-events: none; }
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast.bad { border-color: var(--bad-line); background-color: rgba(45, 12, 12, .55); color: #ffd0ca; }
+#toast.ok { border-color: var(--ok-line); color: #d8ffea; }
+#toast.warn { border-color: var(--accent-line); color: #ffe5bd; }
+
+/* Station Map Modal (`M`) & Help Modal (`H`) */
+#map-modal, #help { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 35; padding: 20px 24px; display: none; width: min(650px, 92vw); max-height: 86vh; overflow: auto; background-color: var(--plate-tint); background-image: var(--modal-bg); border: 1px solid var(--line-2); border-radius: 22px; box-shadow: var(--spec), var(--shadow-lg); backdrop-filter: var(--glass-hi); -webkit-backdrop-filter: var(--glass-hi); pointer-events: auto; }
+#map-modal.show, #help.show { display: block; }
+.modal-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.modal-hd h3 { margin: 0; font: 600 11px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+#map-canvas { width: 100%; height: 340px; border-radius: 14px; background: rgba(6, 9, 15, .75); border: 1px solid var(--line); cursor: crosshair; display: block; }
+.station-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 12.5px; align-items: center; margin: 0; }
+.keys dt { text-align: right; white-space: nowrap; color: var(--bone); }
+.keys dd { margin: 0; color: var(--dim); line-height: 1.5; }
+
+/* Cover Overlay */
+#overlay { position: absolute; inset: 0; z-index: 29; display: flex; align-items: center; justify-content: flex-start; padding: clamp(18px, 3.2vw, 38px); pointer-events: none; background: linear-gradient(90deg, rgba(8, 10, 16, .38) 0%, rgba(8, 10, 16, .08) 46%, rgba(8, 10, 16, .12) 100%); transition: opacity .38s var(--ease); }
+#overlay.hidden { opacity: 0; pointer-events: none; }
+.ov-card { pointer-events: auto; position: relative; width: min(444px, calc(100vw - 48px)); display: flex; flex-direction: column; justify-content: center; padding: 28px 28px; border-radius: 22px; background-color: var(--plate-tint); background-image: var(--plate-hi); border: 1px solid var(--line-2); backdrop-filter: var(--glass-hi); -webkit-backdrop-filter: var(--glass-hi); box-shadow: var(--spec), var(--shadow-lg); overflow: hidden; }
+#overlay.hidden .ov-card { pointer-events: none; }
+.ov-card::before { content: ""; display: block; width: 32px; height: 2.5px; border-radius: 99px; background: var(--accent); margin-bottom: 14px; }
+.lockup { display: flex; align-items: center; gap: 11px; }
+.lockup img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-2); object-fit: cover; }
+.lockup span { font-size: 17px; letter-spacing: .24em; font-weight: 400; color: var(--bone); }
+.lockup small { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: .14em; color: var(--accent); margin-top: 3px; font-weight: 600; }
+.ov-card h1 { margin: 14px 0 8px; font-family: var(--fd); font-size: clamp(20px, 2.2vw, 25px); line-height: 1.2; font-weight: 600; color: var(--bone); }
+.ov-card p { margin: 0 0 14px; color: var(--dim); font-size: 12.2px; line-height: 1.6; }
+#ov-keys { padding-top: 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 11.5px; align-items: center; margin: 0; }
+#ov-keys dt { text-align: right; white-space: nowrap; color: var(--bone); }
+#ov-keys dd { margin: 0; color: var(--dim); }
+.ov-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+#start { height: 40px; font: 600 13.5px/1 var(--fd); letter-spacing: .10em; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 999px; padding: 0 24px; cursor: pointer; text-shadow: none; box-shadow: 0 6px 20px rgba(240, 170, 82, .32); transition: transform .2s var(--ease), background .2s var(--ease); }
+#start:hover { background: var(--accent-hi); transform: translateY(-1px); }
+#start-auto { height: 40px; font: 600 12.5px/1 var(--fd); letter-spacing: .06em; color: var(--ok); background: var(--ok-wash); border: 1px solid var(--ok-line); border-radius: 999px; padding: 0 18px; cursor: pointer; transition: transform .2s var(--ease), background .2s var(--ease); }
+#start-auto:hover { background: rgba(88, 226, 154, .28); transform: translateY(-1px); }
+.ov-meta { position: absolute; right: 24px; bottom: 24px; height: 34px; display: inline-flex; gap: 10px; align-items: center; padding: 0 15px; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+.ov-meta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.ov-meta i { display: inline-block; width: 14px; height: 1px; background: var(--line-2); }
+.ov-meta b { font-weight: 600; color: var(--accent); }
+
+#app.idle #brand, #app.idle #topbar, #app.idle #taskbox, #app.idle #cross, #app.idle #va-tip, #app.idle #hands, #app.idle #minimap-dock, #app.idle #keys, #app.idle #pip-panel, #app.idle #change-panel { display: none !important; }
+@media (max-width: 780px) { .boot-foot { grid-template-columns: 1fr; } .boot-status { border-left: 0; padding-left: 0; padding-top: 12px; border-top: 1px solid var(--line); } #taskbox, #keys, .ov-meta { display: none; } }
+</style></head>
+<body>
+<div id="app" class="idle">
+  <canvas id="view" tabindex="0"></canvas>
+  <div id="ui">
+    <div id="brand">
+      <img data-logo alt="LAVIRA">
+      <div>
+        <h1><span class="wm">LAVIRA</span> · <em id="brand-name">上海实验室2030</em></h1>
+        <div id="status">A·Galbot · WASM 250Hz · WebGPU</div>
+      </div>
+    </div>
+
+    <div id="topbar">
+      <button type="button" class="pill-btn primary" id="btn-auto">▶ AI 自动运行</button>
+      <button type="button" class="pill-btn active" id="btn-playrate" title="AI 验证轨迹倍速 (1×/2×/4×)">2×</button>
+      <button type="button" class="pill-btn active" id="btn-speed">⚡ Turbo</button>
+      <button type="button" class="pill-btn" id="btn-hz">250Hz</button>
+      <button type="button" class="pill-btn active-ok" id="btn-grasp">微吸附辅助</button>
+      <button type="button" class="pill-btn" id="btn-switch">A·Galbot</button>
+      <button type="button" class="pill-btn" id="btn-e1">E1:IN</button>
+      <button type="button" class="pill-btn" id="btn-cam">全局俯瞰</button>
+      <button type="button" class="pill-btn" id="btn-change">T4-B.3</button>
+      <button type="button" class="pill-btn" id="btn-pip">PIP</button>
+      <button type="button" class="pill-btn" id="btn-map">地图</button>
+      <button type="button" class="pill-btn" id="btn-mujoco"><i class="mj-dot" id="mj-dot"></i><span id="mj-label">PyWS</span></button>
+      <button type="button" class="pill-btn" id="btn-lang">EN</button>
+      <button type="button" class="pill-btn" id="btn-help">?</button>
+    </div>
+
+    <div id="change-panel" class="plate">
+      <header><h3 id="change-title">T4-B.3 运行中动态任务变更</h3></header>
+      <div id="change-spec">P01@F1 → H1 → E1 → R1 · 供:A 收:B</div>
+      <div class="chg-grid">
+        <button type="button" class="pill-btn" id="chg-obj">目标盒 P01 ↔ P02</button>
+        <button type="button" class="pill-btn" id="chg-hslot">交接位 H1 ↔ H2</button>
+        <button type="button" class="pill-btn" id="chg-rslot">目标位 R1 ↔ R2</button>
+        <button type="button" class="pill-btn" id="chg-roles">角色互换 A ↔ B</button>
+      </div>
+      <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+        <button type="button" class="pill-btn" id="chg-reset">↺ 重置场景 (0)</button>
+      </div>
+    </div>
+
+    <div id="taskbox" class="plate">
+      <h2><span id="taskbox-title">Task 4 协作清单</span> <b id="task-count">0/8</b></h2>
+      <ul id="tasks"></ul>
+      <div class="task-safety" id="task-safety">Guard 0 · Interlock 0 · Mutex 0</div>
+    </div>
+
+    <div id="cross"></div>
+    <div id="va-tip"><i></i><span id="va-tip-text"></span></div>
+
+    <div id="pip-panel">
+      <div class="pip-hd plate"><span id="pip-robot-badge">机载感知 · Robot A (Galbot)</span><span>VA 2D BOX + SLAM</span></div>
+      <div class="pip-body">
+        <div class="pip-cams">
+          <div class="pip-slot wide" id="pip-slot-head"><span>HEAD RGB</span><canvas id="pip-ov-head"></canvas></div>
+          <div class="pip-row">
+            <div class="pip-slot" id="pip-slot-lw"><span>L-WRIST</span><canvas id="pip-ov-lw"></canvas></div>
+            <div class="pip-slot" id="pip-slot-rw"><span>R-WRIST</span><canvas id="pip-ov-rw"></canvas></div>
+          </div>
+        </div>
+        <div class="pip-slam-box plate"><span>2D SLAM</span><canvas id="pip-slam"></canvas></div>
+      </div>
+    </div>
+
+    <div id="hands">
+      <div class="hand plate is-active-bot" id="hand-a-card"><small>A · GALBOT</small><span id="hand-a">空</span></div>
+      <div class="hand plate" id="hand-b-card"><small>B · AGIBOT G2</small><span id="hand-b">空</span></div>
+    </div>
+
+    <div id="minimap-dock">
+      <div class="mm-top">
+        <div class="mm-spd"><b id="speedo-val">0.00</b><small id="speedo-unit">M/S</small></div>
+        <div class="mm-meta" id="speedo-meta">冰箱 0° · E1 IN</div>
+        <div class="mm-btns">
+          <button type="button" class="mm-btn" id="mm-expand" title="展开大图 (M)">⤢</button>
+          <button type="button" class="mm-btn" id="mm-collapse" title="折叠/展开小地图">−</button>
+        </div>
+      </div>
+      <div class="wasm-tel" id="wasm-telemetry">MuJoCo WASM · Loading…</div>
+      <div id="ap-badge"><b id="ap-badge-title">RuleLA · IDLE</b><small id="ap-badge-sub">待命</small></div>
+      <div id="minimap-body">
+        <canvas id="minimap-canvas"></canvas>
+        <div class="mm-hint" id="mm-hint">点击导航 · 点击对侧机切换 A↔B</div>
+      </div>
+    </div>
+
+    <div id="keys"><kbd>WASD</kbd>移动 <kbd>←→</kbd>微调转向 <kbd>左/右拖</kbd>旋/移视角 <kbd>悬停点击</kbd>3D交互 <kbd>双击地面</kbd>导航 <kbd>F</kbd>东侧E1 <kbd>Ctrl+拖</kbd>微扰 <kbd>Tab</kbd>切机 <kbd>V</kbd>视角 <kbd>0</kbd>重置</div>
+    <div id="toast"></div>
+
+    <div id="map-modal">
+      <div class="modal-hd"><h3 id="map-title">上海实验室工位地图（点击导航 · 点击机器人切换 A↔B · Shift+点击瞬移）</h3><button type="button" class="pill-btn" id="map-close">Esc</button></div>
+      <canvas id="map-canvas"></canvas>
+      <div class="station-chips">
+        <button type="button" class="pill-btn" data-station="fridge_open">冰箱开门位</button>
+        <button type="button" class="pill-btn" data-station="H1">交接位 H1</button>
+        <button type="button" class="pill-btn" data-station="H2">交接位 H2</button>
+        <button type="button" class="pill-btn" data-station="handoff_exit_south">交接南安全位</button>
+        <button type="button" class="pill-btn" data-station="device_wait_station">E1 等待位</button>
+        <button type="button" class="pill-btn" data-station="device_e1_station">东侧 E1 窗口</button>
+        <button type="button" class="pill-btn" data-station="R1">目标位 R1</button>
+        <button type="button" class="pill-btn" data-station="R2">目标位 R2</button>
+      </div>
+    </div>
+
+    <div id="help">
+      <div class="modal-hd"><h3 id="help-title">Human-as-LA &amp; Human-as-VA 真物理操作速览 · Task 4</h3><button type="button" class="pill-btn" id="help-close">Esc</button></div>
+      <dl class="keys">
+        <dt>视角与移动</dt><dd>默认第三人称跟随 (<kbd>V</kbd> 切换5视角，三层防穿墙)；<kbd>左键拖拽</kbd> 旋转视角 · <kbd>右键拖拽</kbd> 平移画面；<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑↓</kbd> 驱动底盘 · <kbd>←→</kbd> 轻柔转向</dd>
+        <dt>Human-as-VA 3D点击</dt><dd>鼠标悬停冰箱门 / P01 / P02 / 东侧 E1 / 目标槽位出现高亮发光边框后，<b>短按左键</b>由底层 Python Code Policy 自动寻路并真实物理执行！</dd>
+        <dt>Human-as-LA 并行调度</dt><dd><b>双击 3D 空地</b> 或 <b>点击右下角常驻小地图</b> 派发零碰撞 A* 导航；<kbd>Tab</kbd>、左下角双机胶囊或小地图对侧机无缝切换 A↔B，双机并行！</dd>
+        <dt>互锁与微扰</dt><dd><kbd>F</kbd> 东侧 E1 空载互锁弹出/缩回 · <kbd>Ctrl+左键拖拽</kbd> 物理弹簧微扰试剂盒或冰箱门 · <kbd>Esc</kbd> 仅中止当前机任务；支持微吸附 / 100% 纯摩擦切换</dd>
+        <dt>AI 与感知</dt><dd>顶部「AI 自动运行」按 1×/2×/4× 回放 Python 25/25 验证轨迹并随时接管实时物理；<kbd>P</kbd> 机载三视角 PIP + SLAM · <kbd>M</kbd> 展开大图 · <kbd>0</kbd> 一键复位</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="ov-card">
+      <div class="lockup"><img data-logo alt="LAVIRA"><div><span>LAVIRA</span><small id="ov-eyebrow">SHANGHAI ZHANGJIANG LAB · MUJOCO WASM 4.0</small></div></div>
+      <h1 id="ov-title">上海张江实验室 2030 · 真物理双机仿真</h1>
+      <p id="ov-desc">浏览器内运行官方 MuJoCo 4.0.1 WASM 真物理引擎：支持 Human-as-LA 双机并行调度、Human-as-VA 3D 悬停高亮点击交互、Python 25/25 验证轨迹一键回放与实时物理接管。</p>
+      <dl class="keys" id="ov-keys">
+        <dt><kbd>悬停+点击</kbd></dt><dd>3D 发光高亮直接点击开关冰箱门 / 抓取 P01·P02 / 放置槽位</dd>
+        <dt><kbd>小地图</kbd> <kbd>双击地面</kbd></dt><dd>零碰撞 A* 并行导航 · 点击对侧机、左下角胶囊或 <kbd>Tab</kbd> 切换 A↔B</dd>
+        <dt><kbd>WASD</kbd> <kbd>←→</kbd> <kbd>右拖</kbd></dt><dd>底盘移动 · 轻柔转向 · 左键旋转 / 右键平移视角</dd>
+        <dt><kbd>F</kbd> <kbd>Ctrl+拖</kbd> <kbd>0</kbd></dt><dd>东侧 E1 空载互锁 · MuJoCo 弹簧微扰 · 一键物理复位</dd>
+      </dl>
+      <div class="ov-actions">
+        <button id="start" type="button">进入实验室</button>
+        <button id="start-auto" type="button">一键 AI 自动运行</button>
+      </div>
+    </div>
+    <div class="ov-meta" aria-hidden="true"><span>Shanghai</span><i></i><span>31.20°N · 121.60°E</span><i></i><b>MuJoCo 4.0</b></div>
+  </div>
+
+  <div id="boot">
+    <div class="boot-slides" id="boot-slides" aria-hidden="true">
+      <img class="boot-slide is-active" src="./boot/01_lab_overview.webp" data-zh="上海张江实验室 · 双机协同全局视图" data-en="Shanghai Zhangjiang Lab · Dual-Robot Overview" alt="">
+      <img class="boot-slide" src="./boot/02_east_e1_window.webp" data-zh="东侧 +X 嵌入式 E1 窗口 · 620mm 透明防风门" data-en="East +X Embedded E1 Bay · 620mm PMMA Sash" alt="">
+      <img class="boot-slide" src="./boot/03_fridge_galbot.webp" data-zh="低温试剂冰箱 · Galbot One Golf 取样工位" data-en="Reagent Fridge · Galbot One Golf Station" alt="">
+      <img class="boot-slide" src="./boot/04_handoff_dual.webp" data-zh="TR01 H1/H2 交接区 · 双机互斥协作" data-en="TR01 H1/H2 Handoff · Dual-Robot Mutex" alt="">
+    </div>
+    <div class="boot-scrim"></div>
+    <div class="boot-shell">
+      <header class="boot-top">
+        <div class="boot-brand"><img data-logo alt="LAVIRA"><span class="boot-mark">LAVIRA</span></div>
+        <div class="boot-top-meta">
+          <span class="boot-loc-chip"><i class="boot-loc-dot"></i><span id="boot-slide-loc">上海张江实验室 · 双机协同全局视图</span></span>
+          <button type="button" class="boot-btn" id="boot-lang">EN</button>
+        </div>
+      </header>
+      <div class="boot-foot">
+        <div class="boot-copy">
+          <div class="boot-eyebrow">SHANGHAI LAB · MUJOCO 4.0.1 WASM · 31.20°N 121.60°E</div>
+          <h2 id="boot-title">LAVIRA · <em>上海实验室2030</em></h2>
+          <div class="boot-sub" id="boot-sub">上海张江自主实验室 · 双机协作 Task 4 · MuJoCo 4.0.1 WASM 真物理仿真</div>
+          <div class="boot-tips" id="boot-tips">
+            <div class="boot-tips-hd">
+              <b id="boot-tips-title">2030 真物理实验室指南 · LAB TIPS</b>
+              <span id="boot-tip-idx">1 / 5</span>
+              <button type="button" class="boot-btn" id="boot-next">下一条</button>
+            </div>
+            <div id="boot-tip-text">真实物理：浏览器 Web Worker 内置官方 MuJoCo 4.0.1 WASM 引擎（250Hz / 500Hz 可切换，零后端零 COOP-COEP 头）。</div>
+          </div>
+        </div>
+        <div class="boot-status">
+          <div class="boot-status-num">
+            <div class="boot-pct" id="boot-pct">0%</div>
+            <div class="boot-elapsed" id="boot-elapsed">0.0s</div>
+          </div>
+          <div class="boot-status-row"><span id="boot-msg">正在启动 WebGPU 与 MuJoCo WASM</span><span id="boot-stage-label">01 / 06</span></div>
+          <div class="boot-bar"><i id="boot-fill"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('#boot-slides .boot-slide')];
+  const locEl = document.getElementById('boot-slide-loc');
+  const langBtn = document.getElementById('boot-lang');
+  const bootEl = document.getElementById('boot');
+  if (!slides.length) return;
+  let idx = 0;
+  const syncLoc = () => {
+    const s = slides[idx];
+    if (!s || !locEl) return;
+    const isEn = (langBtn && langBtn.textContent === 'ZH') || /^en/i.test(document.documentElement.lang || '');
+    locEl.textContent = (isEn ? s.dataset.en : s.dataset.zh) || '';
+  };
+  const show = (next) => {
+    slides[idx]?.classList.remove('is-active');
+    idx = (next + slides.length) % slides.length;
+    const el = slides[idx];
+    if (el) { el.classList.remove('is-active'); void el.offsetWidth; el.classList.add('is-active'); }
+    syncLoc();
+  };
+  syncLoc();
+  langBtn?.addEventListener('click', () => setTimeout(syncLoc, 0));
+  const timer = setInterval(() => {
+    if (bootEl && bootEl.classList.contains('done')) { clearInterval(timer); return; }
+    show(idx + 1);
+  }, 4200);
+})();
+</script>
+<script src="engine.js?v=2"></script>
+</body></html>
