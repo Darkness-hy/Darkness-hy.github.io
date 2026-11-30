@@ -102,6 +102,38 @@ img[data-logo]:not([src]), img[data-logo][src=""] { display: none; }
 .boot-bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
 .boot-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #ffd18e); box-shadow: 0 0 12px rgba(240, 170, 82, .65); transition: width .2s ease-out; }
 
+/* Salted SHA-256 Invite Access Gate — Smoked Liquid Glass Card */
+#boot.is-gated .boot-foot { display: none; }
+#boot:not(.is-gated) #invite-gate { display: none; }
+#boot.is-gated .boot-scrim { background: radial-gradient(circle at 50% 48%, rgba(8, 10, 16, .28) 0%, rgba(8, 10, 16, .66) 100%); }
+#invite-gate { position: relative; margin: auto 0; align-self: center; width: min(440px, calc(100vw - 32px)); padding: clamp(24px, 3.2vw, 32px) clamp(22px, 3vw, 30px); border-radius: 24px; background-color: var(--plate-tint); background-image: var(--plate-hi); border: 1px solid var(--line-2); backdrop-filter: var(--glass-hi); -webkit-backdrop-filter: var(--glass-hi); box-shadow: var(--spec), var(--shadow-lg); overflow: hidden; transition: opacity .24s var(--ease), transform .24s var(--ease); }
+#invite-gate::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--noise); opacity: .038; mix-blend-mode: overlay; }
+#invite-gate::after { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; pointer-events: none; background: var(--sheen); opacity: .88; }
+#invite-gate.is-unlocking { opacity: 0; transform: translateY(-8px) scale(.985); pointer-events: none; }
+#invite-gate.is-shake { animation: gateShake .36s cubic-bezier(.36, .07, .19, .97); }
+@keyframes gateShake { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-7px); } 36% { transform: translateX(6px); } 54% { transform: translateX(-5px); } 74% { transform: translateX(4px); } }
+.gate-hd { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+.gate-ico { width: 36px; height: 36px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--accent-wash); border: 1px solid var(--accent-line); color: var(--accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28); }
+.gate-eyebrow { font: 600 10px/1.25 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.gate-sub-tag { margin-top: 2px; font: 500 10.5px/1.2 var(--mono); color: var(--mute); letter-spacing: .06em; }
+#invite-title { margin: 0 0 7px; font-family: var(--fd); font-size: clamp(20px, 2.5vw, 24px); line-height: 1.2; font-weight: 600; color: var(--bone); letter-spacing: .02em; }
+#invite-desc { margin: 0 0 18px; font: 400 12.5px/1.6 var(--f); color: var(--dim); }
+#invite-form { display: flex; flex-direction: column; gap: 11px; }
+.gate-field { position: relative; }
+#invite-input { width: 100%; height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(7, 10, 16, .62); color: var(--bone); font: 600 15.5px/1 var(--mono); letter-spacing: .14em; text-align: center; text-transform: uppercase; outline: none; user-select: text; -webkit-user-select: text; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35); transition: border-color .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease); }
+#invite-input::placeholder { color: rgba(210, 220, 236, .34); letter-spacing: .12em; font-weight: 500; }
+#invite-input:focus { border-color: var(--accent-line); background: rgba(9, 13, 21, .76); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), 0 0 0 3px rgba(240, 170, 82, .20); }
+#invite-input[aria-invalid="true"] { border-color: var(--bad-line); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), 0 0 0 3px rgba(255, 122, 107, .20); }
+#invite-submit { height: 46px; width: 100%; border: 0; border-radius: 999px; background: linear-gradient(180deg, var(--accent-hi), var(--accent)); color: var(--accent-ink); font: 600 14px/1 var(--fd); letter-spacing: .08em; cursor: pointer; text-shadow: none; box-shadow: 0 8px 24px rgba(240, 170, 82, .32), inset 0 1px 0 rgba(255, 255, 255, .45); transition: transform .18s var(--ease), filter .18s var(--ease), opacity .18s var(--ease); }
+#invite-submit:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+#invite-submit:active:not(:disabled) { transform: translateY(0); }
+#invite-submit:disabled { opacity: .68; cursor: wait; }
+#invite-err { min-height: 18px; margin-top: 2px; font: 500 12px/1.45 var(--f); color: var(--bad); text-align: center; opacity: 0; transform: translateY(-2px); transition: opacity .18s var(--ease), transform .18s var(--ease); }
+#invite-err.show { opacity: 1; transform: translateY(0); }
+.gate-foot { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 500 10.5px/1.4 var(--mono); color: var(--mute); }
+.gate-foot span:last-child { color: var(--dim); white-space: nowrap; }
+@media (max-width: 560px) { .boot-loc-chip { display: none; } #invite-gate { padding: 22px 18px; border-radius: 20px; } #invite-input { font-size: 14px; letter-spacing: .10em; } .gate-foot { flex-direction: column; align-items: center; text-align: center; gap: 4px; } }
+
 /* Top-Left #brand floating rounded capsule */
 #brand { position: absolute; left: 14px; top: 14px; height: 40px; padding: 0 13px 0 8px; display: flex; gap: 8px; align-items: center; border-radius: 999px; background-color: var(--plate-tint); background-image: var(--plate); border: 1px solid var(--line-2); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: var(--spec), var(--shadow); z-index: 25; pointer-events: auto; }
 #brand img { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--line-2); background: rgba(0, 0, 0, .28); object-fit: cover; flex: none; }
@@ -385,7 +417,7 @@ img[data-logo]:not([src]), img[data-logo][src=""] { display: none; }
     <div class="ov-meta" aria-hidden="true"><span>Shanghai</span><i></i><span>31.20°N · 121.60°E</span><i></i><b>MuJoCo 4.0</b></div>
   </div>
 
-  <div id="boot">
+  <div id="boot" class="is-gated">
     <div class="boot-slides" id="boot-slides" aria-hidden="true">
       <img class="boot-slide is-active" src="./boot/01_lab_overview.webp" data-zh="上海张江实验室 · 双机协同全局视图" data-en="Shanghai Zhangjiang Lab · Dual-Robot Overview" alt="">
       <img class="boot-slide" src="./boot/02_east_e1_window.webp" data-zh="东侧 +X 嵌入式 E1 窗口 · 620mm 透明防风门" data-en="East +X Embedded E1 Bay · 620mm PMMA Sash" alt="">
@@ -401,6 +433,30 @@ img[data-logo]:not([src]), img[data-logo][src=""] { display: none; }
           <button type="button" class="boot-btn" id="boot-lang">EN</button>
         </div>
       </header>
+      <section id="invite-gate" aria-labelledby="invite-title">
+        <div class="gate-hd">
+          <div class="gate-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <div class="gate-eyebrow" id="invite-eyebrow">SHANGHAI LAB 2030 · ACCESS GATE</div>
+            <div class="gate-sub-tag" id="invite-sub-tag">MUJOCO 4.0.1 WASM · WEBGPU</div>
+          </div>
+        </div>
+        <h2 id="invite-title">输入邀请码进入仿真</h2>
+        <p id="invite-desc">上海张江实验室 2030 双机真物理在线仿真需授权访问。通过验证后将自动加载引擎。</p>
+        <form id="invite-form" novalidate>
+          <div class="gate-field">
+            <input id="invite-input" type="text" placeholder="LAVIRA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" aria-label="Invite Code" required>
+          </div>
+          <button id="invite-submit" type="submit">验证并启动仿真</button>
+          <div id="invite-err" role="alert" aria-live="polite"></div>
+        </form>
+        <div class="gate-foot">
+          <span id="invite-foot-note">已授权设备自动记住通行状态</span>
+          <span>31.20°N · 121.60°E</span>
+        </div>
+      </section>
       <div class="boot-foot">
         <div class="boot-copy">
           <div class="boot-eyebrow">SHANGHAI LAB · MUJOCO 4.0.1 WASM · 31.20°N 121.60°E</div>
@@ -438,7 +494,8 @@ img[data-logo]:not([src]), img[data-logo][src=""] { display: none; }
   const syncLoc = () => {
     const s = slides[idx];
     if (!s || !locEl) return;
-    const isEn = (langBtn && langBtn.textContent === 'ZH') || /^en/i.test(document.documentElement.lang || '');
+    const qLang = new URLSearchParams(location.search).get('lang') || '';
+    const isEn = (langBtn && langBtn.textContent === 'ZH') || /^en/i.test(document.documentElement.lang || qLang);
     locEl.textContent = (isEn ? s.dataset.en : s.dataset.zh) || '';
   };
   const show = (next) => {
@@ -456,5 +513,288 @@ img[data-logo]:not([src]), img[data-logo][src=""] { display: none; }
   }, 4200);
 })();
 </script>
-<script src="engine.js?v=2"></script>
+<script>
+(() => {
+  // Salted SHA-256 Multi-Invite-Code Access Gate (zero plaintext codes, zero engine boot before unlock)
+  const SALT = 'lavira2030:a452f2ca99225d2cd6a42e29';
+  const STORAGE_KEY = 'lavira_2030_invite_v1';
+  const ALLOWED_HASHES = new Set([
+    '4838420c3dc8f1e9d7aef48ec001b509cd925482864b2124e395c29c30bb2c29',
+    'dbb8e5317d7802f2b04ce1f9b37bd3d81d0344719f18c1ed9b5f6f68d21c7025',
+    '0e0a02e3bd64a0e18e39ca1a9850e1cfcdf7cdf36a29df4d4136966a2c1b8d24',
+    'aaaa0185d4c413cf998b5995f1d615896506f46053d2af378ae385b748b12f8d',
+    'b6d12e5727118eb97f8b2913d2f1f290c5b18c53e8f4ac04e28f81d01ed79437',
+  ]);
+
+  const bootEl = document.getElementById('boot');
+  const gateEl = document.getElementById('invite-gate');
+  const formEl = document.getElementById('invite-form');
+  const inputEl = document.getElementById('invite-input');
+  const submitEl = document.getElementById('invite-submit');
+  const errEl = document.getElementById('invite-err');
+  const langBtn = document.getElementById('boot-lang');
+
+  // Compact FIPS 180-4 SHA-256 fallback for non-HTTPS contexts where crypto.subtle is unavailable
+  const K256 = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+  ]);
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+  function sha256Sync(str) {
+    const bytes = utf8Bytes(str);
+    const bitLen = bytes.length * 8;
+    const paddedLen = (((bytes.length + 9 + 63) >> 6) << 6);
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K256[i] + w[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((v) => v.toString(16).padStart(8, '0')).join('');
+  }
+  async function sha256Hex(str) {
+    if (window.isSecureContext && window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+      try {
+        const dig = await crypto.subtle.digest('SHA-256', utf8Bytes(str));
+        return [...new Uint8Array(dig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      } catch { /* fall through to pure-JS FIPS 180-4 */ }
+    }
+    return sha256Sync(str);
+  }
+  function normalizeCode(raw) {
+    return String(raw || '').trim().toUpperCase();
+  }
+  async function hashInviteCode(raw) {
+    const norm = normalizeCode(raw);
+    if (!norm) return '';
+    return sha256Hex(`${SALT}:${norm}`);
+  }
+
+  function stripQueryParams(...names) {
+    try {
+      const u = new URL(location.href);
+      let changed = false;
+      for (const n of names) {
+        if (u.searchParams.has(n)) { u.searchParams.delete(n); changed = true; }
+      }
+      if (changed) history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? `?${u.searchParams.toString()}` : '') + u.hash);
+    } catch { /* ignore on restricted file:// origins */ }
+  }
+
+  // Bilingual gate copy synchronized with #boot-lang (pre-engine only; unbinds cleanly on launch)
+  const initParams = new URLSearchParams(location.search);
+  let gateLang = /^en/i.test(initParams.get('lang') || '') ? 'en' : 'zh';
+  let lastErrKey = '';
+  const COPY = {
+    zh: {
+      eyebrow: '上海张江实验室 2030 · 访客验证',
+      subTag: 'MUJOCO 4.0.1 WASM · WEBGPU 真物理仿真',
+      title: '输入邀请码进入仿真',
+      desc: '本在线交互仿真需授权邀请码访问，通过验证后自动加载 MuJoCo 4.0.1 WASM 双机仿真引擎。',
+      btn: '验证并启动仿真',
+      btnBusy: '正在验证…',
+      foot: '已验证设备自动记住通行状态',
+      langBtn: 'EN',
+      errEmpty: '请输入邀请码后再试。',
+      errInvalid: '邀请码无效或已失效，请检查拼写后重试。',
+    },
+    en: {
+      eyebrow: 'SHANGHAI LAB 2030 · ACCESS GATE',
+      subTag: 'MUJOCO 4.0.1 WASM · WEBGPU PHYSICS',
+      title: 'Enter Invite Code',
+      desc: 'Authorized invite code required. MuJoCo 4.0.1 WASM dual-robot simulator loads automatically upon verification.',
+      btn: 'Verify & Launch',
+      btnBusy: 'Verifying…',
+      foot: 'Verified devices stay unlocked automatically',
+      langBtn: 'ZH',
+      errEmpty: 'Please enter an invite code.',
+      errInvalid: 'Invalid or revoked invite code. Please check and try again.',
+    },
+  };
+  let busy = false;
+  function renderGateLang() {
+    const t = COPY[gateLang] || COPY.zh;
+    document.documentElement.lang = gateLang === 'en' ? 'en' : 'zh-CN';
+    if (langBtn) langBtn.textContent = t.langBtn;
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    set('invite-eyebrow', t.eyebrow);
+    set('invite-sub-tag', t.subTag);
+    set('invite-title', t.title);
+    set('invite-desc', t.desc);
+    set('invite-foot-note', t.foot);
+    if (submitEl) submitEl.textContent = busy ? t.btnBusy : t.btn;
+    if (errEl && lastErrKey) errEl.textContent = t[lastErrKey] || '';
+  }
+  const onPreBootLangClick = () => {
+    gateLang = gateLang === 'en' ? 'zh' : 'en';
+    renderGateLang();
+  };
+  langBtn?.addEventListener('click', onPreBootLangClick);
+  renderGateLang();
+
+  function showError(key, shake = true) {
+    lastErrKey = key;
+    const t = COPY[gateLang] || COPY.zh;
+    if (errEl) {
+      errEl.textContent = t[key] || '';
+      errEl.classList.add('show');
+    }
+    if (inputEl) inputEl.setAttribute('aria-invalid', 'true');
+    if (shake && gateEl) {
+      gateEl.classList.remove('is-shake');
+      void gateEl.offsetWidth;
+      gateEl.classList.add('is-shake');
+    }
+  }
+  function clearError() {
+    lastErrKey = '';
+    errEl?.classList.remove('show');
+    if (errEl) errEl.textContent = '';
+    inputEl?.removeAttribute('aria-invalid');
+  }
+
+  let engineLaunched = false;
+  function launchEngine() {
+    if (engineLaunched) return;
+    engineLaunched = true;
+    langBtn?.removeEventListener('click', onPreBootLangClick);
+    const s = document.createElement('script');
+    s.src = 'engine.js?v=3';
+    document.body.appendChild(s);
+  }
+  function unlockAndLaunch(animate = false) {
+    clearError();
+    if (animate && gateEl && bootEl) {
+      gateEl.classList.add('is-unlocking');
+      launchEngine();
+      setTimeout(() => {
+        bootEl.classList.remove('is-gated');
+        gateEl.classList.remove('is-unlocking');
+      }, 220);
+    } else {
+      bootEl?.classList.remove('is-gated');
+      launchEngine();
+    }
+  }
+
+  // 1. Handle ?logout=1 first (clears persisted digest and cleans address bar)
+  if (initParams.get('logout') === '1') {
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    stripQueryParams('logout');
+  }
+
+  // 2. Local bypass (file:// or localhost/127.0.0.1/::1), UNLESS ?gate=1 explicitly forces gate
+  const forceGate = initParams.get('gate') === '1';
+  const isLocalHost =
+    location.protocol === 'file:' ||
+    ['localhost', '127.0.0.1', '::1', '[::1]'].includes(location.hostname);
+  if (isLocalHost && !forceGate) {
+    unlockAndLaunch(false);
+    return;
+  }
+
+  // 3. Check ?code=... auto-verify OR persisted SHA-256 digest in localStorage
+  const urlCode = initParams.get('code');
+  const finishGateInit = async () => {
+    if (urlCode !== null && urlCode.trim() !== '') {
+      const digest = await hashInviteCode(urlCode);
+      if (ALLOWED_HASHES.has(digest)) {
+        try { localStorage.setItem(STORAGE_KEY, digest); } catch { /* ignore */ }
+        stripQueryParams('code');
+        unlockAndLaunch(false);
+        return;
+      }
+      if (inputEl) inputEl.value = normalizeCode(urlCode);
+      showError('errInvalid', true);
+      inputEl?.focus();
+      return;
+    }
+    let stored = '';
+    try { stored = localStorage.getItem(STORAGE_KEY) || ''; } catch { /* ignore */ }
+    if (stored && ALLOWED_HASHES.has(stored)) {
+      unlockAndLaunch(false);
+      return;
+    }
+    if (stored) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    }
+    setTimeout(() => inputEl?.focus(), 60);
+  };
+
+  inputEl?.addEventListener('input', () => {
+    if (lastErrKey) clearError();
+  });
+
+  formEl?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (busy || engineLaunched) return;
+    const raw = inputEl?.value || '';
+    if (!normalizeCode(raw)) {
+      showError('errEmpty', true);
+      inputEl?.focus();
+      return;
+    }
+    busy = true;
+    if (submitEl) submitEl.disabled = true;
+    renderGateLang();
+    const digest = await hashInviteCode(raw);
+    if (ALLOWED_HASHES.has(digest)) {
+      try { localStorage.setItem(STORAGE_KEY, digest); } catch { /* ignore */ }
+      stripQueryParams('code');
+      unlockAndLaunch(true);
+      return;
+    }
+    // Anti-spam 350ms delay on invalid invite code
+    setTimeout(() => {
+      busy = false;
+      if (submitEl) submitEl.disabled = false;
+      renderGateLang();
+      showError('errInvalid', true);
+      inputEl?.select();
+    }, 350);
+  });
+
+  finishGateInit();
+})();
+</script>
 </body></html>
