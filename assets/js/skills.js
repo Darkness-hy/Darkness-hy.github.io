@@ -78,6 +78,7 @@
       return `\u0000${slots.length - 1}\u0000`;
     });
     source = escapeHtml(source);
+    source = source.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
     source = source.replace(
       /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
       '<a href="$2" rel="noopener noreferrer">$1</a>',
@@ -89,7 +90,7 @@
   }
 
   function isFence(line) {
-    return line.startsWith("```");
+    return /^\s*```/.test(line);
   }
 
   function isTableSeparator(line) {
@@ -97,8 +98,28 @@
   }
 
   function splitRow(line) {
-    const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
-    return trimmed.split("|").map((cell) => cell.trim());
+    let s = line.trim();
+    if (s.startsWith("|")) {
+      s = s.slice(1);
+    }
+    if (s.endsWith("|") && !s.endsWith("\\|")) {
+      s = s.slice(0, -1);
+    }
+    const cells = [];
+    let cur = "";
+    for (let i = 0; i < s.length; i += 1) {
+      if (s[i] === "\\" && s[i + 1] === "|") {
+        cur += "|";
+        i += 1;
+      } else if (s[i] === "|") {
+        cells.push(cur.trim());
+        cur = "";
+      } else {
+        cur += s[i];
+      }
+    }
+    cells.push(cur.trim());
+    return cells;
   }
 
   function renderMarkdown(markdown) {
@@ -117,11 +138,17 @@
       const line = lines[index];
 
       if (isFence(line)) {
-        const lang = escapeHtml(line.slice(3).trim());
+        const indent = (line.match(/^(\s*)/) || ["", ""])[1].length;
+        const lang = escapeHtml(line.trim().slice(3).trim());
         const body = [];
         index += 1;
         while (index < lines.length && !isFence(lines[index])) {
-          body.push(lines[index]);
+          let codeLine = lines[index];
+          let strip = 0;
+          while (strip < indent && codeLine[strip] === " ") {
+            strip += 1;
+          }
+          body.push(codeLine.slice(strip));
           index += 1;
         }
         if (index < lines.length) {

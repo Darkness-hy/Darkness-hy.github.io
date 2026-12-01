@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-12T12:17:36Z",
+  "generatedAt": "2026-12-01T14:26:09Z",
   "source": "assets/skills",
-  "count": 2,
+  "count": 3,
   "skills": [
     {
       "id": "habitat-navmesh",
@@ -47,6 +47,29 @@
       "instructionOnly": true,
       "version": "1.0.0",
       "href": "library/hongyu-insight-taste/SKILL.md"
+    },
+    {
+      "id": "robot-camera-calibration",
+      "name": "robot-camera-calibration",
+      "title": "机器人 RGB-D 相机标定通用工程规范（Robot Camera Calibration）",
+      "description": "Platform-agnostic dual-arm and single-arm robot RGB-D camera calibration standard, solver blueprint, remote web visualization UI design, runtime consumption contract, and validation runbook. Use when designing, implementing, executing, debugging, or verifying checkerboard camera intrinsics check/override, RGB-D depth alignment and inverse-disparity depth_corr fitting, fixed head/external camera extrinsics (Eye-to-Hand), wrist camera hand-eye calibration (Eye-in-Hand AX=XB, known-board method, and coupled multi-camera Bundle Adjustment), incremental drift refit, or browser-based calibration capture/diagnostic frontends. Trigger on camera-calibration、hand-eye、eye-in-hand、eye-to-hand、depth_corr、bundle adjustment、棋盘格、相机标定、手眼标定、深度修正.",
+      "keywords": [
+        "camera-calibration",
+        "rgbd",
+        "hand-eye",
+        "eye-in-hand",
+        "eye-to-hand",
+        "bundle-adjustment",
+        "chessboard",
+        "depth-corr",
+        "相机标定",
+        "手眼标定",
+        "深度修正"
+      ],
+      "packageType": "instruction-skill",
+      "instructionOnly": true,
+      "version": "1.0.0",
+      "href": "library/robot-camera-calibration/SKILL.md"
     }
   ]
 }
