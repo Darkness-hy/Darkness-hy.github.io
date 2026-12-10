@@ -495,6 +495,60 @@
     themeButton.setAttribute("aria-pressed", String(theme === "dark"));
   }
 
+  const BRAND_RE = /\b(?:Uni-|Ultra-)?LaViRA(?:\s*×\s*RSI|-M³)?(?![A-Za-z0-9_])/g;
+
+  function skipBrand(parent) {
+    return (
+      !parent ||
+      parent.namespaceURI === "http://www.w3.org/2000/svg" ||
+      /^(SCRIPT|STYLE|NOSCRIPT|TITLE|DESC|TEXTAREA|INPUT|CODE|PRE)$/.test(parent.nodeName) ||
+      (parent.closest && parent.closest(".lv-word, #lavira-title"))
+    );
+  }
+
+  function wrapBrands(rootEl) {
+    if (!rootEl || !document.createTreeWalker) {
+      return;
+    }
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+    const todo = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (skipBrand(node.parentNode)) {
+        continue;
+      }
+      BRAND_RE.lastIndex = 0;
+      if (BRAND_RE.test(node.nodeValue)) {
+        todo.push(node);
+      }
+    }
+    todo.forEach((textNode) => {
+      const parent = textNode.parentNode;
+      if (!parent) {
+        return;
+      }
+      const value = textNode.nodeValue;
+      BRAND_RE.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      let match;
+      while ((match = BRAND_RE.exec(value))) {
+        if (match.index > last) {
+          frag.appendChild(document.createTextNode(value.slice(last, match.index)));
+        }
+        const span = document.createElement("span");
+        span.className = "lv-word";
+        span.textContent = match[0];
+        frag.appendChild(span);
+        last = match.index + match[0].length;
+      }
+      if (last < value.length) {
+        frag.appendChild(document.createTextNode(value.slice(last)));
+      }
+      parent.replaceChild(frag, textNode);
+    });
+  }
+
   function applyLanguage(language, persist = true) {
     const nextLanguage = language === "zh" ? "zh" : "en";
     root.dataset.language = nextLanguage;
@@ -509,6 +563,7 @@
         }
       }
     });
+    wrapBrands(document.body);
     if (persist) {
       savePreference("hongyu-home:language", nextLanguage);
     }
@@ -534,6 +589,19 @@
 
   applyTheme(readPreference("hongyu-home:theme", "light"), false);
   applyLanguage(readPreference("hongyu-home:language", "en"), false);
+
+  if ("MutationObserver" in window) {
+    new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((added) => {
+          if (added.nodeType !== 1) {
+            return;
+          }
+          added.querySelectorAll(".agent-empty, .agent-chips button").forEach(wrapBrands);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll(".lv-film video").forEach((video) => {
