@@ -290,365 +290,416 @@ h1 {
   font-size: 0.98rem;
 }
 
-.project-spotlight {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem 1.25rem;
-  margin-top: 2rem;
-  padding: 0.9rem 1.15rem;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease;
+/* LaViRA × RSI showcase section — reusing awesome-lavira tokens & components */
+#lavira-rsi {
+  --lv-surface: #ffffff;
+  --lv-surface-2: #f1f3f4;
+  --lv-ink: #1b1f24;
+  --lv-muted: #5f6368;
+  --lv-line: rgba(32, 34, 36, 0.09);
+  --lv-line-2: rgba(32, 34, 36, 0.16);
+  --lv-accent: #1a69c4;
+  --lv-accent-2: #2f8ef0;
+  --lv-accent-soft: #e8f0fe;
+  --lv-accent-ink: #174ea6;
+  --lv-cyan: #2aa6ea;
+  --lv-ok: #137333;
+  --lv-shadow: 0 1px 2px rgba(32, 34, 36, 0.06), 0 8px 28px rgba(32, 34, 36, 0.06);
+  --lv-r-card: 22px;
+  --lv-r-media: 16px;
 }
 
-.project-spotlight:hover {
-  border-color: color-mix(in srgb, var(--color-accent), var(--color-line) 55%);
-  background: color-mix(in srgb, var(--color-surface), var(--color-ink) 3%);
-  text-decoration: none;
+html[data-theme="dark"] #lavira-rsi {
+  --lv-surface: #12151b;
+  --lv-surface-2: #191d25;
+  --lv-ink: #f1f3f4;
+  --lv-muted: #a8adb4;
+  --lv-line: rgba(232, 234, 237, 0.09);
+  --lv-line-2: rgba(232, 234, 237, 0.18);
+  --lv-accent: #6aa8f7;
+  --lv-accent-2: #8bbcff;
+  --lv-accent-soft: rgba(106, 168, 247, 0.14);
+  --lv-accent-ink: #a8cbff;
+  --lv-cyan: #5cc3f5;
+  --lv-ok: #6dd58c;
+  --lv-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
-.project-spotlight__tag {
-  flex: none;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  white-space: nowrap;
-}
-
-.project-spotlight__body {
-  flex: 1;
-  min-width: 0;
-  font-size: 0.94rem;
-  line-height: 1.5;
-}
-
-.project-spotlight__body strong {
-  font-weight: 600;
-  margin-right: 0.45rem;
-}
-
-.project-spotlight__desc {
-  color: var(--color-muted);
-}
-
-.project-spotlight__cta {
-  flex: none;
-  color: var(--color-accent);
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: transform 180ms ease;
-}
-
-.project-spotlight:hover .project-spotlight__cta {
-  transform: translateX(2px);
-}
-
-/* LaViRA × RSI showcase section */
-.lavira-overview {
+#lavira-rsi .lv-peek {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(18px, 3vw, 36px);
   align-items: center;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: var(--lv-r-card);
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  box-shadow: var(--lv-shadow);
 }
 
-.lavira-brand {
+#lavira-rsi .lv-peek > * {
+  min-width: 0;
+}
+
+#lavira-rsi .lv-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.lavira-brand img {
+#lavira-rsi .lv-brand img {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
-  border: 1px solid var(--color-line);
+  border-radius: 20%;
+  box-shadow: 0 0 0 1px var(--lv-line);
 }
 
-.lavira-brand__kicker {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 0.72rem;
+#lavira-rsi .lv-kicker {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--lv-accent);
 }
 
-.lavira-lead {
-  font-size: 1.04rem;
-  line-height: 1.6;
-  margin-bottom: 0.65rem;
+#lavira-rsi .lv-lead {
+  color: var(--lv-ink);
+  font-size: clamp(15px, 1.45vw, 17px);
+  line-height: 1.65;
+  margin-bottom: 18px;
 }
 
-.lavira-sub {
-  color: var(--color-muted);
-  font-size: 0.93rem;
-  line-height: 1.62;
-  margin-bottom: 1.2rem;
-}
-
-.lavira-actions {
+#lavira-rsi .lv-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 8px;
 }
 
-.lavira-btn {
+#lavira-rsi .lv-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.55rem 0.95rem;
-  border-radius: 5px;
-  border: 1px solid var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-paper);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-
-.lavira-btn:hover {
-  opacity: 0.9;
-  text-decoration: none;
-}
-
-.lavira-btn--ghost {
-  background: var(--color-surface);
-  border-color: var(--color-line);
-  color: var(--color-ink);
-}
-
-.lavira-btn--ghost:hover {
-  opacity: 1;
-  border-color: color-mix(in srgb, var(--color-accent), var(--color-line) 55%);
-  color: var(--color-accent);
-}
-
-.lavira-reel {
-  margin: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-.lavira-reel video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #101010;
-}
-
-.lavira-reel figcaption,
-.lavira-diagram-card figcaption {
-  padding: 0.65rem 0.9rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-muted);
-  font-size: 0.83rem;
-  line-height: 1.5;
-}
-
-.lavira-diagram-card {
-  margin: 1.5rem 0 0;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-.lavira-diagram-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.75rem 0.75rem 0.35rem;
-}
-
-.lavira-diagram {
-  display: block;
-  width: 100%;
-  min-width: 660px;
-  height: auto;
-  color: var(--color-ink);
-}
-
-.lavira-diagram .lv-node rect {
-  fill: var(--color-paper);
-  stroke: var(--color-line);
-  stroke-width: 1.25;
-}
-
-.lavira-diagram .lv-node--accent rect {
-  stroke: color-mix(in srgb, var(--color-accent), var(--color-line) 45%);
-}
-
-.lavira-diagram .lv-node--rsi rect {
-  fill: var(--color-paper);
-  stroke: var(--color-accent);
-  stroke-width: 1.25;
-  stroke-dasharray: 4 3;
-}
-
-.lavira-diagram .lv-tag {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  fill: var(--color-accent);
-}
-
-.lavira-diagram .lv-title {
-  font-family: var(--font-body);
+  gap: 6px;
   font-size: 13.5px;
   font-weight: 600;
-  fill: var(--color-ink);
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--lv-line-2);
+  color: var(--lv-ink);
+  background: transparent;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
-.lavira-diagram .lv-sub {
+#lavira-rsi .lv-pill:hover {
+  border-color: var(--lv-accent);
+  color: var(--lv-accent);
+  text-decoration: none;
+}
+
+#lavira-rsi .lv-pill--solid {
+  background: var(--lv-accent);
+  border-color: var(--lv-accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] #lavira-rsi .lv-pill--solid {
+  color: #0b0d12;
+}
+
+#lavira-rsi .lv-pill--solid:hover {
+  background: var(--lv-accent-2);
+  border-color: var(--lv-accent-2);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] #lavira-rsi .lv-pill--solid:hover {
+  color: #0b0d12;
+}
+
+#lavira-rsi .lv-film {
+  margin: 0;
+  border-radius: var(--lv-r-media);
+  overflow: hidden;
+  background: #0b0d12;
+  aspect-ratio: 16 / 9;
+}
+
+#lavira-rsi .lv-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0b0d12;
+}
+
+/* pipeline diagram (from awesome-lavira) */
+#lavira-rsi .pipe {
+  margin: 22px 0 0;
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-card);
+  background: var(--lv-surface);
+  box-shadow: var(--lv-shadow);
+  padding: clamp(14px, 2.2vw, 26px) clamp(10px, 1.8vw, 22px) clamp(12px, 1.6vw, 18px);
+}
+
+#lavira-rsi .pipe-svg {
+  display: block;
+  width: 100%;
+  height: auto;
   font-family: var(--font-body);
-  font-size: 11px;
-  fill: var(--color-muted);
 }
 
-.lavira-diagram .lv-edge {
+#lavira-rsi .pipe-v {
+  display: none;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+#lavira-rsi .pipe figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--lv-muted);
+  text-align: center;
+}
+
+#lavira-rsi .pipe .nd-box {
+  fill: var(--lv-surface-2);
+  stroke: var(--lv-line-2);
+  stroke-width: 1;
+}
+
+#lavira-rsi .pipe .nd-glow {
   fill: none;
-  stroke: var(--color-muted);
-  stroke-width: 1.4;
+  stroke: var(--lv-accent-2);
+  stroke-width: 2;
 }
 
-.lavira-diagram .lv-edge--soft {
-  stroke: var(--color-line);
-  stroke-dasharray: 4 3;
+#lavira-rsi .pipe .nd-in .nd-box,
+#lavira-rsi .pipe .nd-out .nd-box {
+  fill: var(--lv-surface);
+  stroke-dasharray: 5 5;
 }
 
-.lavira-diagram .lv-edge--fb {
-  stroke: var(--color-muted);
-  stroke-dasharray: 5 4;
+#lavira-rsi .pipe .nd-tag {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--lv-accent);
 }
 
-.lavira-diagram .lv-edge--accent {
-  stroke: var(--color-accent);
+#lavira-rsi .pipe .nd-title {
+  font-size: 19px;
+  font-weight: 600;
+  fill: var(--lv-ink);
 }
 
-.lavira-diagram .lv-elbl {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 10px;
-  fill: var(--color-muted);
+#lavira-rsi .pipe .nd-sub {
+  font-size: 13.5px;
+  fill: var(--lv-muted);
 }
 
-.lavira-stats {
+#lavira-rsi .pipe .eg {
+  fill: none;
+  stroke: var(--lv-line-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  animation: lv-pipe-flow 1.2s linear infinite;
+}
+
+#lavira-rsi .pipe .eg-cam {
+  stroke: var(--lv-cyan);
+  opacity: 0.6;
+}
+
+#lavira-rsi .pipe .eg-fb {
+  stroke: var(--lv-ok);
+  opacity: 0.75;
+  stroke-dasharray: 6 6;
+}
+
+#lavira-rsi .pipe .eg-sk {
+  stroke: var(--lv-ok);
+  opacity: 0.7;
+}
+
+#lavira-rsi .pipe .ar {
+  fill: none;
+  stroke: var(--lv-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#lavira-rsi .pipe .ar-fb {
+  stroke: var(--lv-ok);
+}
+
+#lavira-rsi .pipe .eg-lbl {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  fill: var(--lv-muted);
+  letter-spacing: 0.02em;
+}
+
+#lavira-rsi .pipe .eg-lbl-fb {
+  fill: var(--lv-ok);
+}
+
+#lavira-rsi .pipe .sk-box {
+  fill: color-mix(in srgb, var(--lv-ok) 7%, var(--lv-surface));
+  stroke: color-mix(in srgb, var(--lv-ok) 45%, transparent);
+  stroke-width: 1;
+}
+
+#lavira-rsi .pipe .sk-title {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--lv-ink);
+}
+
+#lavira-rsi .pipe .sk-sub {
+  font-size: 13px;
+  fill: var(--lv-muted);
+}
+
+#lavira-rsi .pipe .pk-halo {
+  opacity: 0.28;
+}
+
+#lavira-rsi .pipe .pk-main .pk-halo,
+#lavira-rsi .pipe .pk-main .pk-core {
+  fill: var(--lv-accent-2);
+}
+
+#lavira-rsi .pipe .pk-cam .pk-halo,
+#lavira-rsi .pipe .pk-cam .pk-core {
+  fill: var(--lv-cyan);
+}
+
+#lavira-rsi .pipe .pk-fb .pk-halo,
+#lavira-rsi .pipe .pk-fb .pk-core,
+#lavira-rsi .pipe .pk-sk .pk-halo,
+#lavira-rsi .pipe .pk-sk .pk-core {
+  fill: var(--lv-ok);
+}
+
+#lavira-rsi .pipe .pk-core {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+@keyframes lv-pipe-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* stats strip (from awesome-lavira) */
+#lavira-rsi .lv-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 1.25rem 0 0;
+  border-top: 1px solid var(--lv-line);
+  border-bottom: 1px solid var(--lv-line);
+  margin-top: 28px;
 }
 
-.lavira-stat {
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  background: var(--color-surface);
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 0.25rem;
+#lavira-rsi .lv-stat {
+  padding: 18px 16px 16px;
+  border-left: 1px solid var(--lv-line);
+  min-width: 0;
 }
 
-.lavira-stat dt {
-  color: var(--color-muted);
-  font-size: 0.82rem;
-  line-height: 1.35;
+#lavira-rsi .lv-stat:first-child {
+  border-left: 0;
+  padding-left: 0;
 }
 
-.lavira-stat dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  font-weight: 500;
+#lavira-rsi .lv-stat .v {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 600;
+  color: var(--lv-ink);
+  letter-spacing: -0.02em;
   line-height: 1.1;
-  color: var(--color-ink);
 }
 
-.lavira-stat dd small {
-  margin-left: 0.25rem;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
+#lavira-rsi .lv-stat .v small {
+  font-size: 0.52em;
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--lv-muted);
+  margin-left: 4px;
 }
 
-.lavira-teasers {
+#lavira-rsi .lv-stat .l {
+  font-size: 13px;
+  color: var(--lv-muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+/* teaser cards (from awesome-lavira) */
+#lavira-rsi .lv-teasers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.25rem;
+  gap: 18px;
+  margin-top: 24px;
 }
 
-.lavira-teaser {
+#lavira-rsi .lv-teaser {
   display: block;
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-card);
   overflow: hidden;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--lv-surface);
+  box-shadow: var(--lv-shadow);
+  color: var(--lv-ink);
   text-decoration: none;
   transition: border-color 180ms ease, transform 180ms ease;
 }
 
-.lavira-teaser:hover {
-  border-color: color-mix(in srgb, var(--color-accent), var(--color-line) 50%);
+#lavira-rsi .lv-teaser:hover {
+  border-color: var(--lv-accent);
   transform: translateY(-2px);
   text-decoration: none;
 }
 
-.lavira-teaser figure {
+#lavira-rsi .lv-teaser figure {
   margin: 0;
 }
 
-.lavira-teaser__img {
+#lavira-rsi .lv-teaser__img {
   background: #ffffff;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
-.lavira-teaser__img img {
+#lavira-rsi .lv-teaser__img img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.lavira-teaser figcaption {
-  padding: 0.85rem 1rem 0.95rem;
-  border-top: 1px solid var(--color-line);
+#lavira-rsi .lv-teaser figcaption {
+  padding: 15px 18px 17px;
+  border-top: 1px solid var(--lv-line);
   display: grid;
-  gap: 0.28rem;
+  gap: 4px;
 }
 
-.lavira-teaser__kicker {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.lavira-teaser figcaption strong {
-  font-size: 0.98rem;
+#lavira-rsi .lv-teaser figcaption strong {
+  font-size: 16.5px;
   line-height: 1.35;
+  color: var(--lv-ink);
 }
 
-.lavira-teaser__desc {
-  color: var(--color-muted);
-  font-size: 0.86rem;
+#lavira-rsi .lv-teaser__desc {
+  color: var(--lv-muted);
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -1040,21 +1091,37 @@ h1 {
     justify-content: center;
   }
 
-  .project-spotlight {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    margin-top: 1.5rem;
-    padding: 0.85rem 1rem;
-  }
-
-  .lavira-overview,
-  .lavira-teasers {
+  #lavira-rsi .lv-peek,
+  #lavira-rsi .lv-teasers {
     grid-template-columns: 1fr;
   }
 
-  .lavira-stats {
+  #lavira-rsi .pipe-h {
+    display: none;
+  }
+
+  #lavira-rsi .pipe-v {
+    display: block;
+  }
+
+  #lavira-rsi .lv-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #lavira-rsi .lv-stat:nth-child(n) {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--lv-line);
+  }
+
+  #lavira-rsi .lv-stat:nth-child(1),
+  #lavira-rsi .lv-stat:nth-child(2) {
+    border-top: 0;
+  }
+
+  #lavira-rsi .lv-stat:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--lv-line);
   }
 }
 
@@ -1088,6 +1155,14 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #lavira-rsi .pipe .pk {
+    display: none;
+  }
+
+  #lavira-rsi .pipe .eg {
+    animation: none;
+  }
+
   html, *, *::before, *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

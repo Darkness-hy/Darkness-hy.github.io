@@ -46,33 +46,13 @@
       en: "LaViRA × RSI",
       zh: "LaViRA × RSI",
     },
-    "spotlight-tag": {
-      en: "Featured Project",
-      zh: "项目全景",
-    },
-    "spotlight-title": {
-      en: "LaViRA × RSI",
-      zh: "LaViRA × RSI",
-    },
-    "spotlight-desc": {
-      en: "Training-free embodied decision system across navigation, bimanual &amp; mobile manipulation — real-robot demos &amp; benchmarks.",
-      zh: "覆盖具身导航、双臂桌面与移动操作的免训练决策系统（真机演示合集与评测结果）。",
-    },
-    "spotlight-cta": {
-      en: "Explore →",
-      zh: "进入查看 →",
-    },
     "lavira-kicker": {
-      en: "Training-Free Embodied Decision System",
-      zh: "免训练具身智能决策系统",
+      en: "Training-Free Embodied Decision Software",
+      zh: "免训练具身决策软件",
     },
     "lavira-lead": {
-      en: `One training-free decision software running zero-shot across <strong>6 physical robot platforms</strong> (humanoid, quadruped, drone, wheeled bimanual, single- and dual-arm tabletop) and mobile GUIs—with zero weight updates.`,
-      zh: `同一套免训练决策软件零样本运行于 <strong>6 类真机平台</strong>（人形、四足、无人机、轮式双臂、桌面单臂与桌面双臂）及安卓手机 GUI，全程无需微调模型权重。`,
-    },
-    "lavira-sub": {
-      en: "LaViRA separates each decision into Language, Vision, and Robot Action layers, while recursive self-improvement (RSI) iteratively evolves readable skill code from simulator rollouts without human demonstrations.",
-      zh: "LaViRA 将一次决策拆解为语言层、视觉层与动作层；同时通过递归自改进（RSI）在仿真反馈中不断演化可读技能代码，无需人类示教数据。",
+      en: `Training-free Language–Vision–Robot Action pipeline running zero-shot across <strong>6 robot types</strong> and phone GUIs, with RSI evolving skill code from simulation—<strong>0 weight updates</strong>.`,
+      zh: `免训练「语言—视觉—动作」三层决策框架，零样本运行于 <strong>6 类真机</strong>与手机 GUI，配合 RSI 从仿真演进技能代码，全程 <strong>0 次权重更新</strong>。`,
     },
     "lavira-cta-main": {
       en: "Explore Project Page · 41+ Real-Robot Demos →",
@@ -82,153 +62,173 @@
       en: "Play City Embodied Sim ↗",
       zh: "在线试玩城市具身仿真 ↗",
     },
-    "lavira-reel-cap": {
-      en: "16s real-robot reel: humanoid, quadruped, wheeled bimanual, drone navigation &amp; tabletop manipulation.",
-      zh: "16 秒真机合集：人形、四足、轮式双臂、无人机导航与桌面操作。",
-    },
     "lavira-svg-title": {
-      en: "LaViRA × RSI three-layer architecture and self-improvement loop",
-      zh: "LaViRA × RSI 三层决策架构与技能自改进闭环",
+      en: "LaViRA three-layer decision data flow",
+      zh: "LaViRA 三层决策数据流",
     },
     "lavira-svg-desc": {
-      en: "Instructions and RGB-D observations enter the Language Action layer for task planning, pass sub-goals to Vision Action for visual grounding and geometry extraction, and drive Robot Action skills across six real robot platforms; execution feedback loops back to Language Action, while the Skill Library improves via RSI in simulation.",
-      zh: "指令和 RGB-D 画面进入语言层进行任务拆解，视觉层负责目标定位与几何提取，动作层驱动六类实体机器人执行；执行反馈回到语言层，同时技能库在仿真中通过 RSI 持续改进。",
+      en: "The instruction and camera image enter the language layer, which passes to-dos to the vision layer; the vision layer boxes the target and hands it to the action layer, which drives the robot. Execution results feed back to the language layer. The action layer's skill code lives in a skill library and is improved by a coding agent after testing.",
+      zh: "指令和相机画面进入语言层，语言层输出待办事项给视觉层，视觉层框出目标交给动作层，动作层驱动机器人执行；执行结果作为反馈回到语言层。动作层的技能代码存放在技能库，由编程智能体测试后改进。",
     },
-    "svg-cam": {
-      en: "RGB-D views",
-      zh: "RGB-D 画面",
+    "pipe-cam": {
+      en: "camera image",
+      zh: "相机画面",
     },
-    "svg-e1": {
+    "pipe-e1": {
       en: "task",
       zh: "任务",
     },
-    "svg-e2": {
-      en: "plan",
+    "pipe-e2": {
+      en: "to-dos",
       zh: "待办",
     },
-    "svg-e3": {
-      en: "geo",
-      zh: "几何",
+    "pipe-e3": {
+      en: "boxes",
+      zh: "目标框",
     },
-    "svg-e4": {
-      en: "act",
+    "pipe-e4": {
+      en: "action",
       zh: "动作",
     },
-    "svg-fb": {
-      en: "Execution feedback · replayable logs · re-plan on failure",
-      zh: "执行反馈 · 日志可回放 · 失败自动重规划",
+    "pipe-fb": {
+      en: "Execution feedback · replayable text log · re-plan on failure",
+      zh: "执行结果 · 文字日志可回放 · 出错就重新规划",
     },
-    "svg-call": {
+    "pipe-fb-v": {
+      en: "Feedback · log replay · re-plan",
+      zh: "执行结果 · 日志回放 · 重新规划",
+    },
+    "pipe-call": {
       en: "call",
       zh: "调用",
     },
-    "svg-upd": {
-      en: "evolve",
-      zh: "演化",
+    "pipe-upd": {
+      en: "update",
+      zh: "更新",
     },
-    "svg-in-t": {
-      en: "Task + Vision",
+    "pipe-in-t": {
+      en: "Task + image",
       zh: "指令 + 画面",
     },
-    "svg-in-s1": {
-      en: "Natural language",
-      zh: "自然语言任务",
+    "pipe-in-s1": {
+      en: "One-sentence task",
+      zh: "一句话任务",
     },
-    "svg-in-s2": {
-      en: "RGB-D cameras",
-      zh: "RGB-D 相机输入",
+    "pipe-in-s2": {
+      en: "Camera images",
+      zh: "相机图像",
     },
-    "svg-la-t": {
-      en: "Language Action",
-      zh: "语言层 (LA)",
+    "pipe-la-t": {
+      en: "Language",
+      zh: "语言层",
     },
-    "svg-la-s1": {
-      en: "Task decomposition",
-      zh: "拆解任务步骤",
+    "pipe-la-s1": {
+      en: "Splits task into to-dos",
+      zh: "把指令拆成待办事项",
     },
-    "svg-la-s2": {
-      en: "Verify & re-plan",
-      zh: "验收与重规划",
+    "pipe-la-s2": {
+      en: "Re-plans on failure",
+      zh: "失败时重新规划",
     },
-    "svg-va-t": {
-      en: "Vision Action",
-      zh: "视觉层 (VA)",
+    "pipe-va-t": {
+      en: "Vision",
+      zh: "视觉层",
     },
-    "svg-va-s1": {
-      en: "Target grounding",
-      zh: "画面目标定位",
+    "pipe-va-s1": {
+      en: "Boxes the target",
+      zh: "在画面里框出",
     },
-    "svg-va-s2": {
-      en: "3D geometry",
-      zh: "三维几何提取",
+    "pipe-va-s2": {
+      en: "and free space",
+      zh: "目标和通路",
     },
-    "svg-ra-t": {
-      en: "Robot Action",
-      zh: "动作层 (RA)",
+    "pipe-ra-t": {
+      en: "Action",
+      zh: "动作层",
     },
-    "svg-ra-s1": {
-      en: "Nav: motion ctrl",
+    "pipe-ra-s1": {
+      en: "Nav: motion control",
       zh: "导航：运动控制",
     },
-    "svg-ra-s2": {
+    "pipe-ra-s2": {
       en: "Manip: skill code",
       zh: "操作：技能代码",
     },
-    "svg-out-t": {
-      en: "6 Robot Types",
-      zh: "6 类真机执行",
+    "pipe-out-t": {
+      en: "Robot",
+      zh: "机器人执行",
     },
-    "svg-out-s1": {
-      en: "Humanoid · Quadruped",
-      zh: "人形 · 四足 · 无人机",
+    "pipe-out-s1": {
+      en: "Humanoid · quadruped",
+      zh: "人形 · 四足",
     },
-    "svg-out-s2": {
-      en: "Drone · Arms · GUI",
-      zh: "轮式 · 机械臂 · 手机",
+    "pipe-out-s2": {
+      en: "Drone · arms · GUI",
+      zh: "无人机 · 机械臂",
     },
-    "svg-rsi-tag": {
-      en: "SKILL LIBRARY · RSI",
-      zh: "技能库 · RSI 自改进",
+    "pipe-sk-t": {
+      en: "Skill library · readable code",
+      zh: "技能库 · 可读代码",
     },
-    "svg-rsi-s1": {
-      en: "Edit code → test in sim → keep if better",
-      zh: "改写代码 → 仿真测试 → 提升则保留",
+    "pipe-sk-s1": {
+      en: "Coding agent edits code → tests",
+      zh: "编程智能体改代码 → 测试",
     },
-    "svg-rsi-s2": {
-      en: "Zero demos · zero real-robot fine-tuning",
-      zh: "零示教 · 无需真机微调",
+    "pipe-sk-s2": {
+      en: "Kept only if success rate rises",
+      zh: "成功率提高才保留",
+    },
+    "pipe-sk-s3": {
+      en: "RSI: the improver improves itself",
+      zh: "RSI：改进器改进自己",
+    },
+    "pipe-sk-v-t": {
+      en: "Skill library · code",
+      zh: "技能库 · 可读代码",
+    },
+    "pipe-sk-v-s1": {
+      en: "Edit code → test",
+      zh: "改代码 → 测试",
+    },
+    "pipe-sk-v-s2": {
+      en: "Keep if better",
+      zh: "提高才保留",
+    },
+    "pipe-sk-v-s3": {
+      en: "RSI: self-improvement",
+      zh: "RSI 改进自己",
     },
     "lavira-diagram-cap": {
-      en: "Three-layer decision pipeline: Language plans, Vision extracts 3D geometry, Robot Action runs motion controllers or self-improved skill code.",
-      zh: "三层决策结构：语言层规划，视觉层提取三维几何，动作层执行运动控制或仿真自改进的技能代码。",
-    },
-    "stat-plat-l": {
-      en: "Real Robot Platforms",
-      zh: "真机覆盖平台",
+      en: "Data flows layer by layer: language outputs to-dos, vision outputs target boxes, action outputs motion commands or skill code; green dashes show execution feedback.",
+      zh: "数据逐层传递：语言层出待办，视觉层出目标框，动作层出运动指令或技能代码；绿色虚线是执行反馈。",
     },
     "stat-plat-u": {
       en: "types",
       zh: "类",
     },
-    "stat-nav-l": {
-      en: "Navigation SOTA (Training-Free)",
-      zh: "导航评测免训练第一",
+    "stat-plat-l": {
+      en: "Real robots: humanoid, quadruped, drone, wheeled, tabletop",
+      zh: "真机：人形、四足、无人机、轮式双臂、桌面单/双臂",
     },
     "stat-nav-u": {
       en: "benchmarks",
       zh: "项",
     },
-    "stat-manip-l": {
-      en: "LIBERO-PRO / RoboSuite",
-      zh: "LIBERO-PRO / RoboSuite",
+    "stat-nav-l": {
+      en: "Navigation benchmarks, best training-free method on all",
+      zh: "导航评测，均为免训练方法第一",
     },
-    "stat-wt-l": {
-      en: "Model Weight Updates",
-      zh: "模型权重更新",
+    "stat-manip-l": {
+      en: "LIBERO-PRO 8-cell &amp; RoboSuite unseen seeds",
+      zh: "LIBERO-PRO 8 项与 RoboSuite 未见种子",
     },
     "stat-wt-u": {
       en: "updates",
       zh: "次",
+    },
+    "stat-wt-l": {
+      en: "Model weight updates (41+ tabletop demos zero-shot)",
+      zh: "模型权重更新（含 41+ 真实桌面操作零训练直出）",
     },
     "teaser-nav-k": {
       en: "Uni-LaViRA · Embodied Navigation",
@@ -239,16 +239,16 @@
       zh: "语言—视觉—机器人动作翻译",
     },
     "teaser-nav-d": {
-      en: "Training-free SOTA across 6 navigation benchmarks (VLN-CE, ObjectNav, EQA, OpenUAV) and 4 real robots.",
-      zh: "在 VLN-CE、ObjectNav、EQA 与 OpenUAV 六项基准达免训练 SOTA，并在 4 类真机统一运行。",
+      en: "Training-free SOTA across 6 navigation benchmarks and 4 real robots.",
+      zh: "在六项国际公开基准达免训练 SOTA，并在四类真机统一运行。",
     },
     "teaser-manip-k": {
-      en: "Ultra-LaViRA · Manipulation & RSI",
+      en: "Ultra-LaViRA · Manipulation &amp; RSI",
       zh: "Ultra-LaViRA · 操作与 RSI 自改进",
     },
     "teaser-manip-d": {
-      en: "Two-stage RSI skill library across 5 benchmarks and zero-shot deployment on 6 physical robots (41+ demos).",
-      zh: "两阶段 RSI 技能库横跨 5 个仿真基准，并零样本迁移至 6 台实体机器人（含 41+ 真机桌面演示）。",
+      en: "Two-stage RSI skill library across 5 benchmarks and 6 real robots.",
+      zh: "两阶段 RSI 技能库横跨 5 个仿真基准并零样本运行于 6 台实体机器人。",
     },
     "skills-home": {
       en: "Hongyu Ding",
@@ -536,7 +536,7 @@
   applyLanguage(readPreference("hongyu-home:language", "en"), false);
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll(".lavira-reel video").forEach((video) => {
+    document.querySelectorAll(".lv-film video").forEach((video) => {
       video.removeAttribute("autoplay");
       video.pause();
     });

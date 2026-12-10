@@ -69,14 +69,6 @@
           <img src="assets/images/profile-hongyu-ding.webp" width="720" height="900" alt="Portrait of Hongyu Ding." fetchpriority="high">
         </figure>
       </div>
-      <a class="project-spotlight" href="awesome-lavira/">
-        <span class="project-spotlight__tag" data-i18n="spotlight-tag">Featured Project</span>
-        <span class="project-spotlight__body">
-          <strong data-i18n="spotlight-title">LaViRA × RSI</strong>
-          <span class="project-spotlight__desc" data-i18n="spotlight-desc">Training-free embodied decision system across navigation, bimanual &amp; mobile manipulation — real-robot demos &amp; benchmarks.</span>
-        </span>
-        <span class="project-spotlight__cta" data-i18n="spotlight-cta">Explore →</span>
-      </a>
     </header>
 
     <main id="main">
@@ -86,157 +78,225 @@
           <h2 id="lavira-title">LaViRA × RSI</h2>
         </div>
 
-        <div class="lavira-overview">
-          <div class="lavira-overview__copy">
-            <div class="lavira-brand">
-              <img src="awesome-lavira/media/logo.svg" width="32" height="32" alt="" aria-hidden="true">
-              <span class="lavira-brand__kicker" data-i18n="lavira-kicker">Training-Free Embodied Decision System</span>
+        <div class="lv-peek">
+          <div class="lv-peek__copy">
+            <div class="lv-brand">
+              <img src="awesome-lavira/media/logo.svg" width="28" height="28" alt="" aria-hidden="true">
+              <span class="lv-kicker" data-i18n="lavira-kicker">Training-Free Embodied Decision Software</span>
             </div>
-            <p class="lavira-lead" data-i18n="lavira-lead">One training-free decision software running zero-shot across <strong>6 physical robot platforms</strong> (humanoid, quadruped, drone, wheeled bimanual, single- and dual-arm tabletop) and mobile GUIs—with zero weight updates.</p>
-            <p class="lavira-sub" data-i18n="lavira-sub">LaViRA separates each decision into Language, Vision, and Robot Action layers, while recursive self-improvement (RSI) iteratively evolves readable skill code from simulator rollouts without human demonstrations.</p>
-            <div class="lavira-actions">
-              <a class="lavira-btn" href="awesome-lavira/" data-i18n="lavira-cta-main">Explore Project Page · 41+ Real-Robot Demos →</a>
-              <a class="lavira-btn lavira-btn--ghost" href="genark/" data-i18n="lavira-cta-sim">Play City Embodied Sim ↗</a>
+            <p class="lv-lead" data-i18n="lavira-lead">Training-free Language–Vision–Robot Action pipeline running zero-shot across <strong>6 robot types</strong> and phone GUIs, with RSI evolving skill code from simulation—<strong>0 weight updates</strong>.</p>
+            <div class="lv-btns">
+              <a class="lv-pill lv-pill--solid" href="awesome-lavira/" data-i18n="lavira-cta-main">Explore Project Page · 41+ Real-Robot Demos →</a>
+              <a class="lv-pill" href="genark/" data-i18n="lavira-cta-sim">Play City Embodied Sim ↗</a>
             </div>
           </div>
 
-          <figure class="lavira-reel">
+          <figure class="lv-film">
             <video autoplay muted loop playsinline controls preload="metadata" poster="awesome-lavira/media/hero_reel.webp" aria-label="16-second real-robot reel across humanoid, quadruped, wheeled bimanual, drone, and tabletop manipulation">
               <source src="awesome-lavira/media/hero_reel_720.mp4" type="video/mp4">
             </video>
-            <figcaption data-i18n="lavira-reel-cap">16s real-robot reel: humanoid, quadruped, wheeled bimanual, drone navigation &amp; tabletop manipulation.</figcaption>
           </figure>
         </div>
 
-        <figure class="lavira-diagram-card">
-          <div class="lavira-diagram-scroll">
-            <svg class="lavira-diagram" viewBox="0 0 960 272" role="img" aria-labelledby="lavira-svg-title lavira-svg-desc">
-              <title id="lavira-svg-title" data-i18n="lavira-svg-title">LaViRA × RSI three-layer architecture and self-improvement loop</title>
-              <desc id="lavira-svg-desc" data-i18n="lavira-svg-desc">Instructions and RGB-D observations enter the Language Action layer for task planning, pass sub-goals to Vision Action for visual grounding and geometry extraction, and drive Robot Action skills across six real robot platforms; execution feedback loops back to Language Action, while the Skill Library improves via RSI in simulation.</desc>
-              <defs>
-                <marker id="lv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-              </defs>
+        <figure class="pipe" aria-label="Three-layer decision data flow">
+          <svg class="pipe-svg pipe-h" viewBox="0 0 1200 470" role="img" aria-labelledby="ph-t ph-d">
+            <title id="ph-t" data-i18n="lavira-svg-title">LaViRA three-layer decision data flow</title>
+            <desc id="ph-d" data-i18n="lavira-svg-desc">The instruction and camera image enter the language layer, which passes to-dos to the vision layer; the vision layer boxes the target and hands it to the action layer, which drives the robot. Execution results feed back to the language layer. The action layer's skill code lives in a skill library and is improved by a coding agent after testing.</desc>
+            <defs>
+              <marker id="ph-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="ar"/></marker>
+              <marker id="ph-arf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="ar ar-fb"/></marker>
+            </defs>
+            <path class="eg eg-cam" d="M109.0,92 C109.0,14 601.0,14 601.0,90" marker-end="url(#ph-ar)"/>
+            <text class="eg-lbl" x="355.0" y="30" text-anchor="middle" data-i18n="pipe-cam">camera image</text>
+            <path class="eg" d="M206,156.0 H256" marker-end="url(#ph-ar)"/>
+            <text class="eg-lbl" x="231.0" y="144.0" text-anchor="middle" data-i18n="pipe-e1">task</text>
+            <path class="eg" d="M452,156.0 H502" marker-end="url(#ph-ar)"/>
+            <text class="eg-lbl" x="477.0" y="144.0" text-anchor="middle" data-i18n="pipe-e2">to-dos</text>
+            <path class="eg" d="M698,156.0 H748" marker-end="url(#ph-ar)"/>
+            <text class="eg-lbl" x="723.0" y="144.0" text-anchor="middle" data-i18n="pipe-e3">boxes</text>
+            <path class="eg" d="M944,156.0 H994" marker-end="url(#ph-ar)"/>
+            <text class="eg-lbl" x="969.0" y="144.0" text-anchor="middle" data-i18n="pipe-e4">action</text>
+            <path class="eg eg-fb" d="M1093.0,224 V446 H355.0 V228" marker-end="url(#ph-arf)"/>
+            <text class="eg-lbl eg-lbl-fb" x="724.0" y="436" text-anchor="middle" data-i18n="pipe-fb">Execution feedback · replayable text log · re-plan on failure</text>
+            <g class="sk">
+              <rect class="sk-box" x="714" y="272" width="266" height="128" rx="14"/>
+              <text class="sk-title" x="730" y="300" data-i18n="pipe-sk-t">Skill library · readable code</text>
+              <text class="sk-sub" x="730" y="326" data-i18n="pipe-sk-s1">Coding agent edits code → tests</text>
+              <text class="sk-sub" x="730" y="346" data-i18n="pipe-sk-s2">Kept only if success rate rises</text>
+              <text class="sk-sub" x="730" y="376" data-i18n="pipe-sk-s3">RSI: the improver improves itself</text>
+            </g>
+            <path class="eg eg-sk" d="M813.52,224 V268" marker-end="url(#ph-ar)"/>
+            <path class="eg eg-sk" d="M880.48,270 V226" marker-end="url(#ph-ar)"/>
+            <text class="eg-lbl" x="805.52" y="250.0" text-anchor="end" data-i18n="pipe-call">call</text>
+            <text class="eg-lbl" x="888.48" y="250.0" data-i18n="pipe-upd">update</text>
+            <g class="nd nd-in">
+              <rect class="nd-box" x="16" y="92" width="186" height="128" rx="16"/>
+              <text class="nd-tag" x="34" y="122">IN</text>
+              <text class="nd-title" x="34" y="148" data-i18n="pipe-in-t">Task + image</text>
+              <text class="nd-sub" x="34" y="172" data-i18n="pipe-in-s1">One-sentence task</text>
+              <text class="nd-sub" x="34" y="191" data-i18n="pipe-in-s2">Camera images</text>
+            </g>
+            <g class="nd nd-la">
+              <rect class="nd-box" x="262" y="92" width="186" height="128" rx="16"/>
+              <rect class="nd-glow" x="262" y="92" width="186" height="128" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08;0.11;0.165;0.28;1"/></rect>
+              <text class="nd-tag" x="280" y="122">LA</text>
+              <text class="nd-title" x="280" y="148" data-i18n="pipe-la-t">Language</text>
+              <text class="nd-sub" x="280" y="172" data-i18n="pipe-la-s1">Splits task into to-dos</text>
+              <text class="nd-sub" x="280" y="191" data-i18n="pipe-la-s2">Re-plans on failure</text>
+            </g>
+            <g class="nd nd-va">
+              <rect class="nd-box" x="508" y="92" width="186" height="128" rx="16"/>
+              <rect class="nd-glow" x="508" y="92" width="186" height="128" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.32;0.35;0.405;0.52;1"/></rect>
+              <text class="nd-tag" x="526" y="122">VA</text>
+              <text class="nd-title" x="526" y="148" data-i18n="pipe-va-t">Vision</text>
+              <text class="nd-sub" x="526" y="172" data-i18n="pipe-va-s1">Boxes the target</text>
+              <text class="nd-sub" x="526" y="191" data-i18n="pipe-va-s2">and free space</text>
+            </g>
+            <g class="nd nd-ra">
+              <rect class="nd-box" x="754" y="92" width="186" height="128" rx="16"/>
+              <rect class="nd-glow" x="754" y="92" width="186" height="128" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.59;0.645;0.76;1"/></rect>
+              <text class="nd-tag" x="772" y="122">RA</text>
+              <text class="nd-title" x="772" y="148" data-i18n="pipe-ra-t">Action</text>
+              <text class="nd-sub" x="772" y="172" data-i18n="pipe-ra-s1">Nav: motion control</text>
+              <text class="nd-sub" x="772" y="191" data-i18n="pipe-ra-s2">Manip: skill code</text>
+            </g>
+            <g class="nd nd-out">
+              <rect class="nd-box" x="1000" y="92" width="186" height="128" rx="16"/>
+              <rect class="nd-glow" x="1000" y="92" width="186" height="128" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.79;0.82;0.85;0.94;1"/></rect>
+              <text class="nd-tag" x="1018" y="122">OUT</text>
+              <text class="nd-title" x="1018" y="148" data-i18n="pipe-out-t">Robot</text>
+              <text class="nd-sub" x="1018" y="172" data-i18n="pipe-out-s1">Humanoid · quadruped</text>
+              <text class="nd-sub" x="1018" y="191" data-i18n="pipe-out-s2">Drone · arms · GUI</text>
+            </g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.09;1" path="M206,156.0 H256"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.09;0.102;1"/></g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.24;0.33;1" path="M452,156.0 H502"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.228;0.24;0.33;0.342;1"/></g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.48;0.57;1" path="M698,156.0 H748"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.468;0.48;0.57;0.582;1"/></g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.8;1" path="M944,156.0 H994"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.708;0.72;0.8;0.812;1"/></g>
+            <g class="pk pk-cam"><circle r="4" class="pk-halo"/><circle r="2.2" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.02;0.3;1" path="M109.0,92 C109.0,14 601.0,14 601.0,90"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.008;0.02;0.3;0.312;1"/></g>
+            <g class="pk pk-fb"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.84;1;1" path="M1093.0,224 V446 H355.0 V228"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.828;0.84;1;1;1"/></g>
+            <g class="pk pk-sk"><circle r="4" class="pk-halo"/><circle r="2.2" class="pk-core"/><animateMotion dur="3.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.4;1" calcMode="linear" path="M813.52,224 V268"/><animate attributeName="opacity" dur="3.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4;0.45;1"/></g>
+            <g class="pk pk-sk"><circle r="4" class="pk-halo"/><circle r="2.2" class="pk-core"/><animateMotion dur="3.0s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;0.55;0.95" calcMode="linear" path="M880.48,270 V226"/><animate attributeName="opacity" dur="3.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.54;0.56;0.95;1"/></g>
+          </svg>
 
-              <!-- Top camera skip path -->
-              <path class="lv-edge lv-edge--soft" d="M94,26 C94,4 478,4 478,24" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl" x="286" y="16" text-anchor="middle" data-i18n="svg-cam">RGB-D views</text>
-
-              <!-- Main forward flow -->
-              <path class="lv-edge" d="M172,74 H200" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl" x="186" y="64" text-anchor="middle" data-i18n="svg-e1">task</text>
-              <path class="lv-edge" d="M366,74 H394" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl" x="380" y="64" text-anchor="middle" data-i18n="svg-e2">plan</text>
-              <path class="lv-edge" d="M560,74 H588" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl" x="574" y="64" text-anchor="middle" data-i18n="svg-e3">geo</text>
-              <path class="lv-edge" d="M754,74 H782" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl" x="768" y="64" text-anchor="middle" data-i18n="svg-e4">act</text>
-
-              <!-- Feedback loop -->
-              <path class="lv-edge lv-edge--fb" d="M864,122 V252 H284 V124" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl lv-elbl--fb" x="450" y="242" text-anchor="middle" data-i18n="svg-fb">Execution feedback · replayable logs · re-plan on failure</text>
-
-              <!-- Skill library / RSI links -->
-              <path class="lv-edge lv-edge--accent" d="M648,122 V154" marker-end="url(#lv-arrow)"/>
-              <path class="lv-edge lv-edge--accent" d="M696,156 V124" marker-end="url(#lv-arrow)"/>
-              <text class="lv-elbl" x="640" y="142" text-anchor="end" data-i18n="svg-call">call</text>
-              <text class="lv-elbl" x="704" y="142" text-anchor="start" data-i18n="svg-upd">evolve</text>
-
-              <!-- Nodes -->
-              <g class="lv-node">
-                <rect x="16" y="26" width="156" height="96" rx="8"/>
-                <text class="lv-tag" x="30" y="48">INPUT</text>
-                <text class="lv-title" x="30" y="72" data-i18n="svg-in-t">Task + Vision</text>
-                <text class="lv-sub" x="30" y="92" data-i18n="svg-in-s1">Natural language</text>
-                <text class="lv-sub" x="30" y="108" data-i18n="svg-in-s2">RGB-D cameras</text>
-              </g>
-
-              <g class="lv-node lv-node--accent">
-                <rect x="202" y="26" width="164" height="96" rx="8"/>
-                <text class="lv-tag" x="216" y="48">LA</text>
-                <text class="lv-title" x="216" y="72" data-i18n="svg-la-t">Language Action</text>
-                <text class="lv-sub" x="216" y="92" data-i18n="svg-la-s1">Task decomposition</text>
-                <text class="lv-sub" x="216" y="108" data-i18n="svg-la-s2">Verify &amp; re-plan</text>
-              </g>
-
-              <g class="lv-node lv-node--accent">
-                <rect x="396" y="26" width="164" height="96" rx="8"/>
-                <text class="lv-tag" x="410" y="48">VA</text>
-                <text class="lv-title" x="410" y="72" data-i18n="svg-va-t">Vision Action</text>
-                <text class="lv-sub" x="410" y="92" data-i18n="svg-va-s1">Target grounding</text>
-                <text class="lv-sub" x="410" y="108" data-i18n="svg-va-s2">3D geometry</text>
-              </g>
-
-              <g class="lv-node lv-node--accent">
-                <rect x="590" y="26" width="164" height="96" rx="8"/>
-                <text class="lv-tag" x="604" y="48">RA</text>
-                <text class="lv-title" x="604" y="72" data-i18n="svg-ra-t">Robot Action</text>
-                <text class="lv-sub" x="604" y="92" data-i18n="svg-ra-s1">Nav: motion ctrl</text>
-                <text class="lv-sub" x="604" y="108" data-i18n="svg-ra-s2">Manip: skill code</text>
-              </g>
-
-              <g class="lv-node">
-                <rect x="784" y="26" width="160" height="96" rx="8"/>
-                <text class="lv-tag" x="798" y="48">EXECUTION</text>
-                <text class="lv-title" x="798" y="72" data-i18n="svg-out-t">6 Robot Types</text>
-                <text class="lv-sub" x="798" y="92" data-i18n="svg-out-s1">Humanoid · Quadruped</text>
-                <text class="lv-sub" x="798" y="108" data-i18n="svg-out-s2">Drone · Arms · GUI</text>
-              </g>
-
-              <!-- RSI Skill Library Box -->
-              <g class="lv-node lv-node--rsi">
-                <rect x="546" y="156" width="252" height="72" rx="8"/>
-                <text class="lv-tag" x="562" y="177" data-i18n="svg-rsi-tag">SKILL LIBRARY · RSI</text>
-                <text class="lv-sub" x="562" y="197" data-i18n="svg-rsi-s1">Edit code → test in sim → keep if better</text>
-                <text class="lv-sub" x="562" y="214" data-i18n="svg-rsi-s2">Zero demos · zero real-robot fine-tuning</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption data-i18n="lavira-diagram-cap">Three-layer decision pipeline: Language plans, Vision extracts 3D geometry, Robot Action runs motion controllers or self-improved skill code.</figcaption>
+          <svg class="pipe-svg pipe-v" viewBox="0 0 380 1036" role="img" aria-labelledby="pv-t pv-d">
+            <title id="pv-t" data-i18n="lavira-svg-title">LaViRA three-layer decision data flow</title>
+            <desc id="pv-d" data-i18n="lavira-svg-desc">The instruction and camera image enter the language layer, which passes to-dos to the vision layer; the vision layer boxes the target and hands it to the action layer, which drives the robot. Execution results feed back to the language layer. The action layer's skill code lives in a skill library and is improved by a coding agent after testing.</desc>
+            <defs>
+              <marker id="pv-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="ar"/></marker>
+              <marker id="pv-arf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="ar ar-fb"/></marker>
+            </defs>
+            <path class="eg" d="M150.0,132 V186" marker-end="url(#pv-ar)"/>
+            <text class="eg-lbl" x="160.0" y="163.0" data-i18n="pipe-e1">task</text>
+            <path class="eg" d="M150.0,308 V362" marker-end="url(#pv-ar)"/>
+            <text class="eg-lbl" x="160.0" y="339.0" data-i18n="pipe-e2">to-dos</text>
+            <path class="eg" d="M150.0,484 V538" marker-end="url(#pv-ar)"/>
+            <text class="eg-lbl" x="160.0" y="515.0" data-i18n="pipe-e3">boxes</text>
+            <path class="eg" d="M46,660 V898" marker-end="url(#pv-ar)"/>
+            <text class="eg-lbl" x="40" y="886" text-anchor="end" transform="rotate(-90 40 886)" data-i18n="pipe-e4">action</text>
+            <path class="eg eg-cam" d="M28,72.0 C10,72.0 10,424.0 26,424.0" marker-end="url(#pv-ar)"/>
+            <path class="eg eg-fb" d="M280,960.0 H322 V248.0 H284" marker-end="url(#pv-arf)"/>
+            <text class="eg-lbl eg-lbl-fb" x="336" y="604.0" text-anchor="middle" transform="rotate(90 336 604.0)" data-i18n="pipe-fb-v">Feedback · log replay · re-plan</text>
+            <g class="sk">
+              <rect class="sk-box" x="76" y="720" width="200" height="120" rx="14"/>
+              <text class="sk-title" x="90" y="746" data-i18n="pipe-sk-v-t">Skill library · code</text>
+              <text class="sk-sub" x="90" y="770" data-i18n="pipe-sk-v-s1">Edit code → test</text>
+              <text class="sk-sub" x="90" y="790" data-i18n="pipe-sk-v-s2">Keep if better</text>
+              <text class="sk-sub" x="90" y="818" data-i18n="pipe-sk-v-s3">RSI: self-improvement</text>
+            </g>
+            <path class="eg eg-sk" d="M146.0,660 V716" marker-end="url(#pv-ar)"/>
+            <path class="eg eg-sk" d="M216.0,718 V662" marker-end="url(#pv-ar)"/>
+            <g class="nd nd-in">
+              <rect class="nd-box" x="24" y="16" width="252" height="112" rx="16"/>
+              <text class="nd-tag" x="42" y="46">IN</text>
+              <text class="nd-title" x="42" y="72" data-i18n="pipe-in-t">Task + image</text>
+              <text class="nd-sub" x="42" y="96" data-i18n="pipe-in-s1">One-sentence task</text>
+              <text class="nd-sub" x="42" y="115" data-i18n="pipe-in-s2">Camera images</text>
+            </g>
+            <g class="nd nd-la">
+              <rect class="nd-box" x="24" y="192" width="252" height="112" rx="16"/>
+              <rect class="nd-glow" x="24" y="192" width="252" height="112" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08;0.11;0.165;0.28;1"/></rect>
+              <text class="nd-tag" x="42" y="222">LA</text>
+              <text class="nd-title" x="42" y="248" data-i18n="pipe-la-t">Language</text>
+              <text class="nd-sub" x="42" y="272" data-i18n="pipe-la-s1">Splits task into to-dos</text>
+              <text class="nd-sub" x="42" y="291" data-i18n="pipe-la-s2">Re-plans on failure</text>
+            </g>
+            <g class="nd nd-va">
+              <rect class="nd-box" x="24" y="368" width="252" height="112" rx="16"/>
+              <rect class="nd-glow" x="24" y="368" width="252" height="112" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.32;0.35;0.405;0.52;1"/></rect>
+              <text class="nd-tag" x="42" y="398">VA</text>
+              <text class="nd-title" x="42" y="424" data-i18n="pipe-va-t">Vision</text>
+              <text class="nd-sub" x="42" y="448" data-i18n="pipe-va-s1">Boxes the target</text>
+              <text class="nd-sub" x="42" y="467" data-i18n="pipe-va-s2">and free space</text>
+            </g>
+            <g class="nd nd-ra">
+              <rect class="nd-box" x="24" y="544" width="252" height="112" rx="16"/>
+              <rect class="nd-glow" x="24" y="544" width="252" height="112" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.59;0.645;0.76;1"/></rect>
+              <text class="nd-tag" x="42" y="574">RA</text>
+              <text class="nd-title" x="42" y="600" data-i18n="pipe-ra-t">Action</text>
+              <text class="nd-sub" x="42" y="624" data-i18n="pipe-ra-s1">Nav: motion control</text>
+              <text class="nd-sub" x="42" y="643" data-i18n="pipe-ra-s2">Manip: skill code</text>
+            </g>
+            <g class="nd nd-out">
+              <rect class="nd-box" x="24" y="904" width="252" height="112" rx="16"/>
+              <rect class="nd-glow" x="24" y="904" width="252" height="112" rx="16" opacity="0"><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.79;0.82;0.85;0.94;1"/></rect>
+              <text class="nd-tag" x="42" y="934">OUT</text>
+              <text class="nd-title" x="42" y="960" data-i18n="pipe-out-t">Robot</text>
+              <text class="nd-sub" x="42" y="984" data-i18n="pipe-out-s1">Humanoid · quadruped</text>
+              <text class="nd-sub" x="42" y="1003" data-i18n="pipe-out-s2">Drone · arms · GUI</text>
+            </g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.09;1" path="M150.0,132 V186"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.09;0.102;1"/></g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.24;0.33;1" path="M150.0,308 V362"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.228;0.24;0.33;0.342;1"/></g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.48;0.57;1" path="M150.0,484 V538"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.468;0.48;0.57;0.582;1"/></g>
+            <g class="pk pk-main"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.8;1" path="M46,660 V898"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.708;0.72;0.8;0.812;1"/></g>
+            <g class="pk pk-cam"><circle r="4" class="pk-halo"/><circle r="2.2" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.02;0.3;1" path="M28,72.0 C10,72.0 10,424.0 26,424.0"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.008;0.02;0.3;0.312;1"/></g>
+            <g class="pk pk-fb"><circle r="5" class="pk-halo"/><circle r="2.8" class="pk-core"/><animateMotion dur="6.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.84;1;1" path="M280,960.0 H322 V248.0 H284"/><animate attributeName="opacity" dur="6.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.828;0.84;1;1;1"/></g>
+            <g class="pk pk-sk"><circle r="4" class="pk-halo"/><circle r="2.2" class="pk-core"/><animateMotion dur="3.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.4;1" calcMode="linear" path="M146.0,660 V716"/><animate attributeName="opacity" dur="3.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4;0.45;1"/></g>
+            <g class="pk pk-sk"><circle r="4" class="pk-halo"/><circle r="2.2" class="pk-core"/><animateMotion dur="3.0s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;0.55;0.95" calcMode="linear" path="M216.0,718 V662"/><animate attributeName="opacity" dur="3.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.54;0.56;0.95;1"/></g>
+          </svg>
+          <figcaption data-i18n="lavira-diagram-cap">Data flows layer by layer: language outputs to-dos, vision outputs target boxes, action outputs motion commands or skill code; green dashes show execution feedback.</figcaption>
         </figure>
 
-        <dl class="lavira-stats">
-          <div class="lavira-stat">
-            <dt data-i18n="stat-plat-l">Real Robot Platforms</dt>
-            <dd>6<small data-i18n="stat-plat-u">types</small></dd>
+        <div class="lv-stats" role="list">
+          <div class="lv-stat" role="listitem">
+            <div class="v">6<small data-i18n="stat-plat-u">types</small></div>
+            <div class="l" data-i18n="stat-plat-l">Real robots: humanoid, quadruped, drone, wheeled, tabletop</div>
           </div>
-          <div class="lavira-stat">
-            <dt data-i18n="stat-nav-l">Navigation SOTA (Training-Free)</dt>
-            <dd>6<small data-i18n="stat-nav-u">benchmarks</small></dd>
+          <div class="lv-stat" role="listitem">
+            <div class="v">6<small data-i18n="stat-nav-u">benchmarks</small></div>
+            <div class="l" data-i18n="stat-nav-l">Navigation benchmarks, best training-free method on all</div>
           </div>
-          <div class="lavira-stat">
-            <dt data-i18n="stat-manip-l">LIBERO-PRO / RoboSuite</dt>
-            <dd>92.1% / 99.9%</dd>
+          <div class="lv-stat" role="listitem">
+            <div class="v">92.1%<small>/ 99.9%</small></div>
+            <div class="l" data-i18n="stat-manip-l">LIBERO-PRO 8-cell &amp; RoboSuite unseen seeds</div>
           </div>
-          <div class="lavira-stat">
-            <dt data-i18n="stat-wt-l">Model Weight Updates</dt>
-            <dd>0<small data-i18n="stat-wt-u">updates</small></dd>
+          <div class="lv-stat" role="listitem">
+            <div class="v">0<small data-i18n="stat-wt-u">updates</small></div>
+            <div class="l" data-i18n="stat-wt-l">Model weight updates (41+ tabletop demos zero-shot)</div>
           </div>
-        </dl>
+        </div>
 
-        <div class="lavira-teasers">
-          <a class="lavira-teaser" href="awesome-lavira/#explore">
+        <div class="lv-teasers">
+          <a class="lv-teaser" href="awesome-lavira/#explore">
             <figure>
-              <div class="lavira-teaser__img">
+              <div class="lv-teaser__img">
                 <img src="awesome-lavira/media/fig_uni_lavira_teaser.webp" width="1600" height="893" loading="lazy" alt="Uni-LaViRA architecture and six-benchmark navigation results">
               </div>
               <figcaption>
-                <span class="lavira-teaser__kicker" data-i18n="teaser-nav-k">Uni-LaViRA · Embodied Navigation</span>
+                <span class="lv-kicker" data-i18n="teaser-nav-k">Uni-LaViRA · Embodied Navigation</span>
                 <strong data-i18n="teaser-nav-t">Language–Vision–Robot Action Translation</strong>
-                <span class="lavira-teaser__desc" data-i18n="teaser-nav-d">Training-free SOTA across 6 navigation benchmarks (VLN-CE, ObjectNav, EQA, OpenUAV) and 4 real robots.</span>
+                <span class="lv-teaser__desc" data-i18n="teaser-nav-d">Training-free SOTA across 6 navigation benchmarks and 4 real robots.</span>
               </figcaption>
             </figure>
           </a>
-          <a class="lavira-teaser" href="awesome-lavira/#explore">
+          <a class="lv-teaser" href="awesome-lavira/#explore">
             <figure>
-              <div class="lavira-teaser__img">
+              <div class="lv-teaser__img">
                 <img src="awesome-lavira/media/fig_ultra_lavira_teaser.webp?v=2" width="2000" height="1127" loading="lazy" alt="Ultra-LaViRA overview across five simulated benchmarks and six physical robots">
               </div>
               <figcaption>
-                <span class="lavira-teaser__kicker" data-i18n="teaser-manip-k">Ultra-LaViRA · Manipulation &amp; RSI</span>
+                <span class="lv-kicker" data-i18n="teaser-manip-k">Ultra-LaViRA · Manipulation &amp; RSI</span>
                 <strong>Learn Skills on Geometry, Deploy on Pixels</strong>
-                <span class="lavira-teaser__desc" data-i18n="teaser-manip-d">Two-stage RSI skill library across 5 benchmarks and zero-shot deployment on 6 physical robots (41+ demos).</span>
+                <span class="lv-teaser__desc" data-i18n="teaser-manip-d">Two-stage RSI skill library across 5 benchmarks and 6 real robots.</span>
               </figcaption>
             </figure>
           </a>
