@@ -42,6 +42,26 @@
       en: "Skills",
       zh: "技能",
     },
+    "contact-lavira": {
+      en: "LaViRA × RSI",
+      zh: "LaViRA × RSI",
+    },
+    "spotlight-tag": {
+      en: "Featured Project",
+      zh: "项目全景",
+    },
+    "spotlight-title": {
+      en: "LaViRA × RSI",
+      zh: "LaViRA × RSI",
+    },
+    "spotlight-desc": {
+      en: "Training-free embodied decision system across navigation, bimanual &amp; mobile manipulation — real-robot demos &amp; benchmarks.",
+      zh: "覆盖具身导航、双臂桌面与移动操作的免训练决策系统（真机演示合集与评测结果）。",
+    },
+    "spotlight-cta": {
+      en: "Explore →",
+      zh: "进入查看 →",
+    },
     "skills-home": {
       en: "Hongyu Ding",
       zh: "丁泓宇",
