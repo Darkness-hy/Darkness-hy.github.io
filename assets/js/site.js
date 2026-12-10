@@ -62,6 +62,194 @@
       en: "Explore →",
       zh: "进入查看 →",
     },
+    "lavira-kicker": {
+      en: "Training-Free Embodied Decision System",
+      zh: "免训练具身智能决策系统",
+    },
+    "lavira-lead": {
+      en: `One training-free decision software running zero-shot across <strong>6 physical robot platforms</strong> (humanoid, quadruped, drone, wheeled bimanual, single- and dual-arm tabletop) and mobile GUIs—with zero weight updates.`,
+      zh: `同一套免训练决策软件零样本运行于 <strong>6 类真机平台</strong>（人形、四足、无人机、轮式双臂、桌面单臂与桌面双臂）及安卓手机 GUI，全程无需微调模型权重。`,
+    },
+    "lavira-sub": {
+      en: "LaViRA separates each decision into Language, Vision, and Robot Action layers, while recursive self-improvement (RSI) iteratively evolves readable skill code from simulator rollouts without human demonstrations.",
+      zh: "LaViRA 将一次决策拆解为语言层、视觉层与动作层；同时通过递归自改进（RSI）在仿真反馈中不断演化可读技能代码，无需人类示教数据。",
+    },
+    "lavira-cta-main": {
+      en: "Explore Project Page · 41+ Real-Robot Demos →",
+      zh: "进入项目全景 · 41+ 真机演示 →",
+    },
+    "lavira-cta-sim": {
+      en: "Play City Embodied Sim ↗",
+      zh: "在线试玩城市具身仿真 ↗",
+    },
+    "lavira-reel-cap": {
+      en: "16s real-robot reel: humanoid, quadruped, wheeled bimanual, drone navigation &amp; tabletop manipulation.",
+      zh: "16 秒真机合集：人形、四足、轮式双臂、无人机导航与桌面操作。",
+    },
+    "lavira-svg-title": {
+      en: "LaViRA × RSI three-layer architecture and self-improvement loop",
+      zh: "LaViRA × RSI 三层决策架构与技能自改进闭环",
+    },
+    "lavira-svg-desc": {
+      en: "Instructions and RGB-D observations enter the Language Action layer for task planning, pass sub-goals to Vision Action for visual grounding and geometry extraction, and drive Robot Action skills across six real robot platforms; execution feedback loops back to Language Action, while the Skill Library improves via RSI in simulation.",
+      zh: "指令和 RGB-D 画面进入语言层进行任务拆解，视觉层负责目标定位与几何提取，动作层驱动六类实体机器人执行；执行反馈回到语言层，同时技能库在仿真中通过 RSI 持续改进。",
+    },
+    "svg-cam": {
+      en: "RGB-D views",
+      zh: "RGB-D 画面",
+    },
+    "svg-e1": {
+      en: "task",
+      zh: "任务",
+    },
+    "svg-e2": {
+      en: "plan",
+      zh: "待办",
+    },
+    "svg-e3": {
+      en: "geo",
+      zh: "几何",
+    },
+    "svg-e4": {
+      en: "act",
+      zh: "动作",
+    },
+    "svg-fb": {
+      en: "Execution feedback · replayable logs · re-plan on failure",
+      zh: "执行反馈 · 日志可回放 · 失败自动重规划",
+    },
+    "svg-call": {
+      en: "call",
+      zh: "调用",
+    },
+    "svg-upd": {
+      en: "evolve",
+      zh: "演化",
+    },
+    "svg-in-t": {
+      en: "Task + Vision",
+      zh: "指令 + 画面",
+    },
+    "svg-in-s1": {
+      en: "Natural language",
+      zh: "自然语言任务",
+    },
+    "svg-in-s2": {
+      en: "RGB-D cameras",
+      zh: "RGB-D 相机输入",
+    },
+    "svg-la-t": {
+      en: "Language Action",
+      zh: "语言层 (LA)",
+    },
+    "svg-la-s1": {
+      en: "Task decomposition",
+      zh: "拆解任务步骤",
+    },
+    "svg-la-s2": {
+      en: "Verify & re-plan",
+      zh: "验收与重规划",
+    },
+    "svg-va-t": {
+      en: "Vision Action",
+      zh: "视觉层 (VA)",
+    },
+    "svg-va-s1": {
+      en: "Target grounding",
+      zh: "画面目标定位",
+    },
+    "svg-va-s2": {
+      en: "3D geometry",
+      zh: "三维几何提取",
+    },
+    "svg-ra-t": {
+      en: "Robot Action",
+      zh: "动作层 (RA)",
+    },
+    "svg-ra-s1": {
+      en: "Nav: motion ctrl",
+      zh: "导航：运动控制",
+    },
+    "svg-ra-s2": {
+      en: "Manip: skill code",
+      zh: "操作：技能代码",
+    },
+    "svg-out-t": {
+      en: "6 Robot Types",
+      zh: "6 类真机执行",
+    },
+    "svg-out-s1": {
+      en: "Humanoid · Quadruped",
+      zh: "人形 · 四足 · 无人机",
+    },
+    "svg-out-s2": {
+      en: "Drone · Arms · GUI",
+      zh: "轮式 · 机械臂 · 手机",
+    },
+    "svg-rsi-tag": {
+      en: "SKILL LIBRARY · RSI",
+      zh: "技能库 · RSI 自改进",
+    },
+    "svg-rsi-s1": {
+      en: "Edit code → test in sim → keep if better",
+      zh: "改写代码 → 仿真测试 → 提升则保留",
+    },
+    "svg-rsi-s2": {
+      en: "Zero demos · zero real-robot fine-tuning",
+      zh: "零示教 · 无需真机微调",
+    },
+    "lavira-diagram-cap": {
+      en: "Three-layer decision pipeline: Language plans, Vision extracts 3D geometry, Robot Action runs motion controllers or self-improved skill code.",
+      zh: "三层决策结构：语言层规划，视觉层提取三维几何，动作层执行运动控制或仿真自改进的技能代码。",
+    },
+    "stat-plat-l": {
+      en: "Real Robot Platforms",
+      zh: "真机覆盖平台",
+    },
+    "stat-plat-u": {
+      en: "types",
+      zh: "类",
+    },
+    "stat-nav-l": {
+      en: "Navigation SOTA (Training-Free)",
+      zh: "导航评测免训练第一",
+    },
+    "stat-nav-u": {
+      en: "benchmarks",
+      zh: "项",
+    },
+    "stat-manip-l": {
+      en: "LIBERO-PRO / RoboSuite",
+      zh: "LIBERO-PRO / RoboSuite",
+    },
+    "stat-wt-l": {
+      en: "Model Weight Updates",
+      zh: "模型权重更新",
+    },
+    "stat-wt-u": {
+      en: "updates",
+      zh: "次",
+    },
+    "teaser-nav-k": {
+      en: "Uni-LaViRA · Embodied Navigation",
+      zh: "Uni-LaViRA · 具身导航",
+    },
+    "teaser-nav-t": {
+      en: "Language–Vision–Robot Action Translation",
+      zh: "语言—视觉—机器人动作翻译",
+    },
+    "teaser-nav-d": {
+      en: "Training-free SOTA across 6 navigation benchmarks (VLN-CE, ObjectNav, EQA, OpenUAV) and 4 real robots.",
+      zh: "在 VLN-CE、ObjectNav、EQA 与 OpenUAV 六项基准达免训练 SOTA，并在 4 类真机统一运行。",
+    },
+    "teaser-manip-k": {
+      en: "Ultra-LaViRA · Manipulation & RSI",
+      zh: "Ultra-LaViRA · 操作与 RSI 自改进",
+    },
+    "teaser-manip-d": {
+      en: "Two-stage RSI skill library across 5 benchmarks and zero-shot deployment on 6 physical robots (41+ demos).",
+      zh: "两阶段 RSI 技能库横跨 5 个仿真基准，并零样本迁移至 6 台实体机器人（含 41+ 真机桌面演示）。",
+    },
     "skills-home": {
       en: "Hongyu Ding",
       zh: "丁泓宇",
@@ -314,7 +502,11 @@
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const entry = TRANSLATIONS[element.dataset.i18n];
       if (entry) {
-        element.innerHTML = entry[nextLanguage];
+        if (element.namespaceURI === "http://www.w3.org/2000/svg") {
+          element.textContent = entry[nextLanguage];
+        } else {
+          element.innerHTML = entry[nextLanguage];
+        }
       }
     });
     if (persist) {
@@ -342,4 +534,11 @@
 
   applyTheme(readPreference("hongyu-home:theme", "light"), false);
   applyLanguage(readPreference("hongyu-home:language", "en"), false);
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".lavira-reel video").forEach((video) => {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+  }
 })();

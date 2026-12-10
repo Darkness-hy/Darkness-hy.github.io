@@ -80,9 +80,172 @@
     </header>
 
     <main id="main">
-      <section class="section" id="recent-activities" aria-labelledby="activities-title">
+      <section class="section" id="lavira-rsi" aria-labelledby="lavira-title">
         <div class="section-heading">
           <span class="section-number" aria-hidden="true">01</span>
+          <h2 id="lavira-title">LaViRA × RSI</h2>
+        </div>
+
+        <div class="lavira-overview">
+          <div class="lavira-overview__copy">
+            <div class="lavira-brand">
+              <img src="awesome-lavira/media/logo.svg" width="32" height="32" alt="" aria-hidden="true">
+              <span class="lavira-brand__kicker" data-i18n="lavira-kicker">Training-Free Embodied Decision System</span>
+            </div>
+            <p class="lavira-lead" data-i18n="lavira-lead">One training-free decision software running zero-shot across <strong>6 physical robot platforms</strong> (humanoid, quadruped, drone, wheeled bimanual, single- and dual-arm tabletop) and mobile GUIs—with zero weight updates.</p>
+            <p class="lavira-sub" data-i18n="lavira-sub">LaViRA separates each decision into Language, Vision, and Robot Action layers, while recursive self-improvement (RSI) iteratively evolves readable skill code from simulator rollouts without human demonstrations.</p>
+            <div class="lavira-actions">
+              <a class="lavira-btn" href="awesome-lavira/" data-i18n="lavira-cta-main">Explore Project Page · 41+ Real-Robot Demos →</a>
+              <a class="lavira-btn lavira-btn--ghost" href="genark/" data-i18n="lavira-cta-sim">Play City Embodied Sim ↗</a>
+            </div>
+          </div>
+
+          <figure class="lavira-reel">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="awesome-lavira/media/hero_reel.webp" aria-label="16-second real-robot reel across humanoid, quadruped, wheeled bimanual, drone, and tabletop manipulation">
+              <source src="awesome-lavira/media/hero_reel_720.mp4" type="video/mp4">
+            </video>
+            <figcaption data-i18n="lavira-reel-cap">16s real-robot reel: humanoid, quadruped, wheeled bimanual, drone navigation &amp; tabletop manipulation.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="lavira-diagram-card">
+          <div class="lavira-diagram-scroll">
+            <svg class="lavira-diagram" viewBox="0 0 960 272" role="img" aria-labelledby="lavira-svg-title lavira-svg-desc">
+              <title id="lavira-svg-title" data-i18n="lavira-svg-title">LaViRA × RSI three-layer architecture and self-improvement loop</title>
+              <desc id="lavira-svg-desc" data-i18n="lavira-svg-desc">Instructions and RGB-D observations enter the Language Action layer for task planning, pass sub-goals to Vision Action for visual grounding and geometry extraction, and drive Robot Action skills across six real robot platforms; execution feedback loops back to Language Action, while the Skill Library improves via RSI in simulation.</desc>
+              <defs>
+                <marker id="lv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+
+              <!-- Top camera skip path -->
+              <path class="lv-edge lv-edge--soft" d="M94,26 C94,4 478,4 478,24" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl" x="286" y="16" text-anchor="middle" data-i18n="svg-cam">RGB-D views</text>
+
+              <!-- Main forward flow -->
+              <path class="lv-edge" d="M172,74 H200" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl" x="186" y="64" text-anchor="middle" data-i18n="svg-e1">task</text>
+              <path class="lv-edge" d="M366,74 H394" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl" x="380" y="64" text-anchor="middle" data-i18n="svg-e2">plan</text>
+              <path class="lv-edge" d="M560,74 H588" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl" x="574" y="64" text-anchor="middle" data-i18n="svg-e3">geo</text>
+              <path class="lv-edge" d="M754,74 H782" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl" x="768" y="64" text-anchor="middle" data-i18n="svg-e4">act</text>
+
+              <!-- Feedback loop -->
+              <path class="lv-edge lv-edge--fb" d="M864,122 V252 H284 V124" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl lv-elbl--fb" x="450" y="242" text-anchor="middle" data-i18n="svg-fb">Execution feedback · replayable logs · re-plan on failure</text>
+
+              <!-- Skill library / RSI links -->
+              <path class="lv-edge lv-edge--accent" d="M648,122 V154" marker-end="url(#lv-arrow)"/>
+              <path class="lv-edge lv-edge--accent" d="M696,156 V124" marker-end="url(#lv-arrow)"/>
+              <text class="lv-elbl" x="640" y="142" text-anchor="end" data-i18n="svg-call">call</text>
+              <text class="lv-elbl" x="704" y="142" text-anchor="start" data-i18n="svg-upd">evolve</text>
+
+              <!-- Nodes -->
+              <g class="lv-node">
+                <rect x="16" y="26" width="156" height="96" rx="8"/>
+                <text class="lv-tag" x="30" y="48">INPUT</text>
+                <text class="lv-title" x="30" y="72" data-i18n="svg-in-t">Task + Vision</text>
+                <text class="lv-sub" x="30" y="92" data-i18n="svg-in-s1">Natural language</text>
+                <text class="lv-sub" x="30" y="108" data-i18n="svg-in-s2">RGB-D cameras</text>
+              </g>
+
+              <g class="lv-node lv-node--accent">
+                <rect x="202" y="26" width="164" height="96" rx="8"/>
+                <text class="lv-tag" x="216" y="48">LA</text>
+                <text class="lv-title" x="216" y="72" data-i18n="svg-la-t">Language Action</text>
+                <text class="lv-sub" x="216" y="92" data-i18n="svg-la-s1">Task decomposition</text>
+                <text class="lv-sub" x="216" y="108" data-i18n="svg-la-s2">Verify &amp; re-plan</text>
+              </g>
+
+              <g class="lv-node lv-node--accent">
+                <rect x="396" y="26" width="164" height="96" rx="8"/>
+                <text class="lv-tag" x="410" y="48">VA</text>
+                <text class="lv-title" x="410" y="72" data-i18n="svg-va-t">Vision Action</text>
+                <text class="lv-sub" x="410" y="92" data-i18n="svg-va-s1">Target grounding</text>
+                <text class="lv-sub" x="410" y="108" data-i18n="svg-va-s2">3D geometry</text>
+              </g>
+
+              <g class="lv-node lv-node--accent">
+                <rect x="590" y="26" width="164" height="96" rx="8"/>
+                <text class="lv-tag" x="604" y="48">RA</text>
+                <text class="lv-title" x="604" y="72" data-i18n="svg-ra-t">Robot Action</text>
+                <text class="lv-sub" x="604" y="92" data-i18n="svg-ra-s1">Nav: motion ctrl</text>
+                <text class="lv-sub" x="604" y="108" data-i18n="svg-ra-s2">Manip: skill code</text>
+              </g>
+
+              <g class="lv-node">
+                <rect x="784" y="26" width="160" height="96" rx="8"/>
+                <text class="lv-tag" x="798" y="48">EXECUTION</text>
+                <text class="lv-title" x="798" y="72" data-i18n="svg-out-t">6 Robot Types</text>
+                <text class="lv-sub" x="798" y="92" data-i18n="svg-out-s1">Humanoid · Quadruped</text>
+                <text class="lv-sub" x="798" y="108" data-i18n="svg-out-s2">Drone · Arms · GUI</text>
+              </g>
+
+              <!-- RSI Skill Library Box -->
+              <g class="lv-node lv-node--rsi">
+                <rect x="546" y="156" width="252" height="72" rx="8"/>
+                <text class="lv-tag" x="562" y="177" data-i18n="svg-rsi-tag">SKILL LIBRARY · RSI</text>
+                <text class="lv-sub" x="562" y="197" data-i18n="svg-rsi-s1">Edit code → test in sim → keep if better</text>
+                <text class="lv-sub" x="562" y="214" data-i18n="svg-rsi-s2">Zero demos · zero real-robot fine-tuning</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption data-i18n="lavira-diagram-cap">Three-layer decision pipeline: Language plans, Vision extracts 3D geometry, Robot Action runs motion controllers or self-improved skill code.</figcaption>
+        </figure>
+
+        <dl class="lavira-stats">
+          <div class="lavira-stat">
+            <dt data-i18n="stat-plat-l">Real Robot Platforms</dt>
+            <dd>6<small data-i18n="stat-plat-u">types</small></dd>
+          </div>
+          <div class="lavira-stat">
+            <dt data-i18n="stat-nav-l">Navigation SOTA (Training-Free)</dt>
+            <dd>6<small data-i18n="stat-nav-u">benchmarks</small></dd>
+          </div>
+          <div class="lavira-stat">
+            <dt data-i18n="stat-manip-l">LIBERO-PRO / RoboSuite</dt>
+            <dd>92.1% / 99.9%</dd>
+          </div>
+          <div class="lavira-stat">
+            <dt data-i18n="stat-wt-l">Model Weight Updates</dt>
+            <dd>0<small data-i18n="stat-wt-u">updates</small></dd>
+          </div>
+        </dl>
+
+        <div class="lavira-teasers">
+          <a class="lavira-teaser" href="awesome-lavira/#explore">
+            <figure>
+              <div class="lavira-teaser__img">
+                <img src="awesome-lavira/media/fig_uni_lavira_teaser.webp" width="1600" height="893" loading="lazy" alt="Uni-LaViRA architecture and six-benchmark navigation results">
+              </div>
+              <figcaption>
+                <span class="lavira-teaser__kicker" data-i18n="teaser-nav-k">Uni-LaViRA · Embodied Navigation</span>
+                <strong data-i18n="teaser-nav-t">Language–Vision–Robot Action Translation</strong>
+                <span class="lavira-teaser__desc" data-i18n="teaser-nav-d">Training-free SOTA across 6 navigation benchmarks (VLN-CE, ObjectNav, EQA, OpenUAV) and 4 real robots.</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="lavira-teaser" href="awesome-lavira/#explore">
+            <figure>
+              <div class="lavira-teaser__img">
+                <img src="awesome-lavira/media/fig_ultra_lavira_teaser.webp?v=2" width="2000" height="1127" loading="lazy" alt="Ultra-LaViRA overview across five simulated benchmarks and six physical robots">
+              </div>
+              <figcaption>
+                <span class="lavira-teaser__kicker" data-i18n="teaser-manip-k">Ultra-LaViRA · Manipulation &amp; RSI</span>
+                <strong>Learn Skills on Geometry, Deploy on Pixels</strong>
+                <span class="lavira-teaser__desc" data-i18n="teaser-manip-d">Two-stage RSI skill library across 5 benchmarks and zero-shot deployment on 6 physical robots (41+ demos).</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="recent-activities" aria-labelledby="activities-title">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">02</span>
           <h2 id="activities-title" data-i18n="heading-activities">Recent Activities</h2>
         </div>
         <ol class="news-list">
@@ -111,7 +274,7 @@
 
       <section class="section" id="selected-publications" aria-labelledby="selected-title">
         <div class="section-heading">
-          <span class="section-number" aria-hidden="true">02</span>
+          <span class="section-number" aria-hidden="true">03</span>
           <h2 id="selected-title" data-i18n="heading-publications">Selected Publications</h2>
         </div>
         <div class="publication-cards">
@@ -200,7 +363,7 @@
 
       <section class="section" id="education" aria-labelledby="education-title">
         <div class="section-heading">
-          <span class="section-number" aria-hidden="true">03</span>
+          <span class="section-number" aria-hidden="true">04</span>
           <h2 id="education-title" data-i18n="heading-education">Education</h2>
         </div>
         <ol class="history-list">
@@ -242,7 +405,7 @@
 
       <section class="section" id="internships" aria-labelledby="internships-title">
         <div class="section-heading">
-          <span class="section-number" aria-hidden="true">04</span>
+          <span class="section-number" aria-hidden="true">05</span>
           <h2 id="internships-title" data-i18n="heading-internships">Internships</h2>
         </div>
         <ul class="history-list">

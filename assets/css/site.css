@@ -353,6 +353,305 @@ h1 {
   transform: translateX(2px);
 }
 
+/* LaViRA × RSI showcase section */
+.lavira-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+}
+
+.lavira-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.lavira-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--color-line);
+}
+
+.lavira-brand__kicker {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.lavira-lead {
+  font-size: 1.04rem;
+  line-height: 1.6;
+  margin-bottom: 0.65rem;
+}
+
+.lavira-sub {
+  color: var(--color-muted);
+  font-size: 0.93rem;
+  line-height: 1.62;
+  margin-bottom: 1.2rem;
+}
+
+.lavira-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lavira-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.95rem;
+  border-radius: 5px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.lavira-btn:hover {
+  opacity: 0.9;
+  text-decoration: none;
+}
+
+.lavira-btn--ghost {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.lavira-btn--ghost:hover {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--color-accent), var(--color-line) 55%);
+  color: var(--color-accent);
+}
+
+.lavira-reel {
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.lavira-reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #101010;
+}
+
+.lavira-reel figcaption,
+.lavira-diagram-card figcaption {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.lavira-diagram-card {
+  margin: 1.5rem 0 0;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.lavira-diagram-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.75rem 0.75rem 0.35rem;
+}
+
+.lavira-diagram {
+  display: block;
+  width: 100%;
+  min-width: 660px;
+  height: auto;
+  color: var(--color-ink);
+}
+
+.lavira-diagram .lv-node rect {
+  fill: var(--color-paper);
+  stroke: var(--color-line);
+  stroke-width: 1.25;
+}
+
+.lavira-diagram .lv-node--accent rect {
+  stroke: color-mix(in srgb, var(--color-accent), var(--color-line) 45%);
+}
+
+.lavira-diagram .lv-node--rsi rect {
+  fill: var(--color-paper);
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+}
+
+.lavira-diagram .lv-tag {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: var(--color-accent);
+}
+
+.lavira-diagram .lv-title {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--color-ink);
+}
+
+.lavira-diagram .lv-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  fill: var(--color-muted);
+}
+
+.lavira-diagram .lv-edge {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 1.4;
+}
+
+.lavira-diagram .lv-edge--soft {
+  stroke: var(--color-line);
+  stroke-dasharray: 4 3;
+}
+
+.lavira-diagram .lv-edge--fb {
+  stroke: var(--color-muted);
+  stroke-dasharray: 5 4;
+}
+
+.lavira-diagram .lv-edge--accent {
+  stroke: var(--color-accent);
+}
+
+.lavira-diagram .lv-elbl {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  fill: var(--color-muted);
+}
+
+.lavira-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+}
+
+.lavira-stat {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+
+.lavira-stat dt {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.lavira-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.lavira-stat dd small {
+  margin-left: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.lavira-teasers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.lavira-teaser {
+  display: block;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.lavira-teaser:hover {
+  border-color: color-mix(in srgb, var(--color-accent), var(--color-line) 50%);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.lavira-teaser figure {
+  margin: 0;
+}
+
+.lavira-teaser__img {
+  background: #ffffff;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.lavira-teaser__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lavira-teaser figcaption {
+  padding: 0.85rem 1rem 0.95rem;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  gap: 0.28rem;
+}
+
+.lavira-teaser__kicker {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.lavira-teaser figcaption strong {
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.lavira-teaser__desc {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
 .resource-links a {
   font-size: 0.9rem;
 }
@@ -747,6 +1046,15 @@ h1 {
     gap: 0.4rem;
     margin-top: 1.5rem;
     padding: 0.85rem 1rem;
+  }
+
+  .lavira-overview,
+  .lavira-teasers {
+    grid-template-columns: 1fr;
+  }
+
+  .lavira-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
