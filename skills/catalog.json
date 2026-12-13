@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T14:26:09Z",
+  "generatedAt": "2026-12-13T09:11:15Z",
   "source": "assets/skills",
-  "count": 3,
+  "count": 4,
   "skills": [
     {
       "id": "habitat-navmesh",
@@ -47,6 +47,17 @@
       "instructionOnly": true,
       "version": "1.0.0",
       "href": "library/hongyu-insight-taste/SKILL.md"
+    },
+    {
+      "id": "rgb-video-to-sim",
+      "name": "rgb-video-to-sim",
+      "title": "单目 RGB 视频重建可漫游的机器人仿真场景",
+      "description": "从单目 RGB 视频恢复相机轨迹、尺度和空间布局，用 Blender、真实 URDF 和 Three.js 制作可切换视角、可操作关节的室内仿真场景，交付 GLB 和离线 HTML。Trigger on RGB video to simulation, SfM, COLMAP, robot lab, Xuzhuang, 实拍反推三维场景、视频重建、机器人数字孪生、第一人称漫游、同机位复核。",
+      "keywords": [],
+      "packageType": "instruction-skill",
+      "instructionOnly": true,
+      "version": "1.0.0",
+      "href": "library/rgb-video-to-sim/SKILL.md"
     },
     {
       "id": "robot-camera-calibration",
