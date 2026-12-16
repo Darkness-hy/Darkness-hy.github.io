@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-language="zh" data-theme="light">
+<html lang="zh-CN" data-language="zh" data-theme="light" data-type="software" data-motion="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#f6f2ea" id="meta-theme-color">
 <title>10 Days of LaViRA · Unlocks Dec 25, 2026</title>
-<meta name="description" content="10 Days of LaViRA · Countdown to Christmas. Full showcase unlocks Dec 25, 2026. Nanjing University · Institute of Automation, CAS.">
+<meta name="description" content="10 Days of LaViRA countdown to Christmas. Full showcase unlocks Dec 25, 2026. Nanjing University · Institute of Automation, CAS.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="10 Days of LaViRA · Unlocks Dec 25, 2026">
 <meta property="og:description" content="圣诞十日连更 · 完整主页将于 2026 年 12 月 25 日解锁 / Countdown to Christmas · Full showcase unlocks Dec 25, 2026.">
@@ -15,12 +18,15 @@
 <link rel="canonical" href="https://hongyuding.site/awesome-lavira/">
 <link rel="icon" type="image/svg+xml" href="media/logo.svg">
 <link rel="apple-touch-icon" href="media/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
 (function (root) {
   var lang = null;
   try { lang = localStorage.getItem('lavira-lang'); } catch (e) {}
-  var queryMatch = location.search.match(/[?&]lang=(zh|en)\b/i);
-  if (queryMatch) { lang = queryMatch[1].toLowerCase(); }
+  var langMatch = location.search.match(/[?&]lang=(zh|en)\b/i);
+  if (langMatch) { lang = langMatch[1].toLowerCase(); }
   if (lang !== 'zh' && lang !== 'en') {
     lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
   }
@@ -29,60 +35,90 @@
 
   var theme = null;
   try { theme = localStorage.getItem('lavira-theme'); } catch (e) {}
+  var themeMatch = location.search.match(/[?&]theme=(light|dark)\b/i);
+  if (themeMatch) { theme = themeMatch[1].toLowerCase(); }
   if (theme !== 'light' && theme !== 'dark') {
     theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
   root.setAttribute('data-theme', theme);
+  var tc = document.getElementById('meta-theme-color');
+  if (tc) { tc.setAttribute('content', theme === 'dark' ? '#0b1612' : '#f6f2ea'); }
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    root.classList.add('m-enter');
+    setTimeout(function () { root.classList.add('m-enter-done'); }, 900);
+  }
 })(document.documentElement);
 </script>
 <style>
 :root {
-  --bg: #f7f8fa;
-  --bg-glow: radial-gradient(70% 45% at 50% 0%, rgba(248, 43, 81, 0.045), transparent 72%);
-  --surface: #ffffff;
-  --surface-2: #f1f3f5;
-  --ink: #111315;
-  --fg: #26292e;
-  --muted: #5f656e;
-  --subtle: #8b919a;
-  --line: rgba(17, 19, 21, 0.09);
-  --line-strong: rgba(17, 19, 21, 0.16);
-  --mark-ring: rgba(17, 19, 21, 0.08);
-  --dot-done: #181a1e;
-  --dot-idle: rgba(17, 19, 21, 0.14);
-  --rail: rgba(17, 19, 21, 0.08);
-  --crimson: #f82b51;
-  --crimson-soft: rgba(248, 43, 81, 0.11);
-  --crimson-glow: rgba(248, 43, 81, 0.24);
-  --ok: #137333;
-  --ok-soft: rgba(19, 115, 51, 0.1);
-  --shadow: 0 1px 2px rgba(17, 19, 21, 0.04), 0 18px 42px -18px rgba(17, 19, 21, 0.09);
-  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  /* Light: Warm Winter Parchment + Deep Evergreen Ink + Cranberry & Antique Brass */
+  --bg: #f6f2ea;
+  --surface: #ede7dc;
+  --surface-hover: #e5ded0;
+  --ink: #12211a;
+  --fg: #1f2e26;
+  --muted: #4f5e56;
+  --line: rgba(18, 33, 26, 0.13);
+  --line-strong: rgba(18, 33, 26, 0.28);
+  --mark-ring: rgba(18, 33, 26, 0.14);
+  --accent: #c81e42;
+  --accent-dot: #f82b51;
+  --accent-soft: rgba(200, 30, 66, 0.11);
+  --accent-ink: #faf7f2;
+  --brass: #85682d;
+  --brass-soft: rgba(133, 104, 45, 0.22);
+  --ok: #1b5e3a;
+  --ok-soft: rgba(27, 94, 58, 0.11);
+  --glow: radial-gradient(62% 52% at 86% 6%, rgba(133, 104, 45, 0.09) 0%, rgba(133, 104, 45, 0.045) 36%, rgba(200, 30, 66, 0.025) 64%, rgba(246, 242, 234, 0) 100%);
+  --snow-rgb: 84, 104, 93;
+  --snow-scale: 0.55;
+
+  /* Rhythm & layout tokens */
+  --nav: 72px;
+  --gut: 80px;
+  --wrap: 1280px;
+  --r-sm: 4px;
+  --r-md: 8px;
+
+  /* Typography */
+  --font-display: "Instrument Serif", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-text: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion tokens */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0c10;
-  --bg-glow: radial-gradient(70% 45% at 50% 0%, rgba(248, 43, 81, 0.08), transparent 72%);
-  --surface: #11141a;
-  --surface-2: #181c24;
-  --ink: #f4f5f7;
-  --fg: #d9dde3;
-  --muted: #949ba6;
-  --subtle: #69707c;
-  --line: rgba(244, 245, 247, 0.09);
-  --line-strong: rgba(244, 245, 247, 0.18);
-  --mark-ring: rgba(244, 245, 247, 0.18);
-  --dot-done: #e8eaed;
-  --dot-idle: rgba(244, 245, 247, 0.16);
-  --rail: rgba(244, 245, 247, 0.1);
-  --crimson: #f82b51;
-  --crimson-soft: rgba(248, 43, 81, 0.15);
-  --crimson-glow: rgba(248, 43, 81, 0.32);
-  --ok: #6dd58c;
-  --ok-soft: rgba(109, 213, 140, 0.13);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 22px 52px -20px rgba(0, 0, 0, 0.65);
+  /* Dark: Midnight Evergreen + Candlelight Ivory + LaViRA Crimson & Champagne Brass */
+  --bg: #0b1612;
+  --surface: #10201a;
+  --surface-hover: #162b23;
+  --ink: #f3efe6;
+  --fg: #ddd7ca;
+  --muted: #98a69d;
+  --line: rgba(243, 239, 230, 0.13);
+  --line-strong: rgba(243, 239, 230, 0.28);
+  --mark-ring: rgba(243, 239, 230, 0.22);
+  --accent: #f82b51;
+  --accent-dot: #f82b51;
+  --accent-soft: rgba(248, 43, 81, 0.16);
+  --accent-ink: #ffffff;
+  --brass: #c9ab6c;
+  --brass-soft: rgba(201, 171, 108, 0.24);
+  --ok: #78d19b;
+  --ok-soft: rgba(120, 209, 155, 0.14);
+  --glow: radial-gradient(64% 54% at 84% 8%, rgba(201, 171, 108, 0.11) 0%, rgba(201, 171, 108, 0.045) 38%, rgba(248, 43, 81, 0.03) 68%, rgba(11, 22, 18, 0) 100%);
+  --snow-rgb: 243, 239, 230;
+  --snow-scale: 0.78;
   color-scheme: dark;
 }
 
@@ -94,24 +130,28 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
-  min-height: 100%;
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
 }
 
 body {
-  margin: 0;
   min-height: 100svh;
   background-color: var(--bg);
-  background-image: var(--bg-glow);
   color: var(--fg);
-  font-family: var(--font);
+  font-family: var(--font-text);
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  display: flex;
-  flex-direction: column;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  overflow-x: hidden;
+  position: relative;
 }
 
 a {
@@ -122,29 +162,93 @@ a {
 button {
   font: inherit;
   color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
 :focus-visible {
-  outline: 2px solid var(--crimson);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
 }
 
 .mono {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* Header */
-.topbar {
+/* Equal left and right edges */
+.wrap {
+  width: min(calc(100% - 2 * var(--gut)), var(--wrap));
+  margin-inline: auto;
+}
+
+/* Background winter light + quiet snow canvas */
+.winter-wash {
+  position: fixed;
+  inset: 0;
+  background-image: var(--glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#snow-canvas {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  max-width: 740px;
-  margin: 0 auto;
-  padding: 20px 20px 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 14px;
+  z-index: 30;
+  height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: var(--gut);
+}
+
+/* Fixed Opaque Header with 1px hairline */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+
+.nav__wrap {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+}
+
+.nav__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
 }
 
 .brand {
@@ -152,12 +256,13 @@ button {
   align-items: center;
   gap: 10px;
   color: var(--ink);
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
-.brand-mark {
+.brand__mark {
   width: 26px;
   height: 26px;
   display: block;
@@ -166,526 +271,903 @@ button {
   box-shadow: 0 0 0 1px var(--mark-ring);
 }
 
-.controls {
+.nav__sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+  flex: none;
+}
+
+.nav__edition {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nav__controls {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: none;
 }
 
-.ctrl-btn {
-  height: 34px;
-  min-width: 34px;
-  padding: 0 11px;
-  border-radius: 999px;
+/* Unified Control & Button System (44px tall, step 1px hover, press .985) */
+.btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  white-space: nowrap;
+  transition:
+    transform var(--m-out) var(--ease),
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease);
 }
 
-.ctrl-btn:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-  background: var(--surface-2);
-}
-
-.ctrl-lang {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.ctrl-theme {
-  width: 34px;
+.btn--icon {
+  width: 44px;
   padding: 0;
 }
 
-.ctrl-theme svg {
+.btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+
+  .btn--primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* Drawn link underline */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.link__text {
+  position: relative;
+  padding-bottom: 2px;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--line-strong), var(--line-strong));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--m-out) var(--ease);
+}
+
+.link__arrow {
   width: 15px;
   height: 15px;
+  flex: none;
+  transition: transform var(--m-out) var(--ease);
 }
 
-/* Main */
-.main {
-  flex: 1;
-  width: 100%;
-  max-width: 740px;
-  margin: 0 auto;
-  padding: clamp(28px, 6vh, 64px) 20px 32px;
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .link__text {
+    background-size: 100% 1px, 100% 1px;
+    transition-duration: var(--m-in);
+  }
+
+  .link:hover .link__arrow {
+    transform: translateX(-3px);
+    transition-duration: var(--m-in);
+  }
+}
+
+/* Single-Screen Editorial Lock Canvas */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  padding-top: calc(var(--nav) + 48px);
+  padding-bottom: 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
 }
 
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
-  padding: clamp(26px, 5vw, 48px);
+/* Upper 12-column asymmetric split */
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
 }
 
-/* Identity & Hero */
-.hero {
+.hero-copy {
+  grid-column: 1 / span 7;
+  padding-top: 10px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 24px;
 }
 
-.hero-mark {
+.star-mark {
+  width: 15px;
+  height: 15px;
+  color: var(--brass);
+  flex: none;
+}
+
+.hero-lockup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-seal {
   width: 56px;
   height: 56px;
-  display: block;
-  border-radius: 13px;
-  box-shadow: 0 0 0 1px var(--mark-ring), 0 8px 20px -8px rgba(0, 0, 0, 0.28);
-  margin-bottom: 20px;
+  flex: none;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--mark-ring);
 }
 
-.affiliation {
+.hero-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(50px, 6.2vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--brass);
+  font-weight: 400;
+  padding-inline: 0.03em 0.14em;
+}
+
+.hero-lead {
+  margin: 24px 0 0;
+  color: var(--fg);
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+/* Right column: Architectural Countdown Ledger (Cols 8-12) */
+.ledger {
+  grid-column: 8 / span 5;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ledger__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ledger__head-left {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  margin-bottom: 18px;
 }
 
 .live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--crimson);
-  box-shadow: 0 0 0 3px var(--crimson-soft);
+  background: var(--accent-dot);
   flex: none;
 }
 
-.hero h1 {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(30px, 6.2vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-}
-
-.subtitle {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: clamp(14.5px, 2.2vw, 16.5px);
-  max-width: 34rem;
-  text-wrap: balance;
-}
-
-/* Countdown */
-.countdown-section {
-  margin-top: 32px;
-}
-
-.countdown-grid {
+.ledger__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.time-cell {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: clamp(14px, 2.6vw, 20px) 8px;
-  text-align: center;
+.ledger__cell {
+  padding: 20px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.time-value {
-  display: block;
+.ledger__cell:nth-child(odd) {
+  padding-right: 20px;
+  border-right: 1px solid var(--line);
+}
+
+.ledger__cell:nth-child(even) {
+  padding-left: 24px;
+}
+
+.ledger__cell:nth-child(1),
+.ledger__cell:nth-child(2) {
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger__num {
   color: var(--ink);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(26px, 5.8vw, 44px);
-  font-weight: 600;
-  line-height: 1.05;
+  font-size: clamp(36px, 3.8vw, 54px);
+  font-weight: 400;
+  line-height: 1;
   letter-spacing: -0.03em;
 }
 
-.time-label {
-  display: block;
-  margin-top: 8px;
-  color: var(--subtle);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.ledger__unit {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.countdown-meta {
-  margin-top: 14px;
+.ledger__foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--subtle);
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
   font-weight: 500;
+  color: var(--muted);
 }
 
-.status-pill.is-unlocked {
-  background: var(--ok-soft);
-  border-color: transparent;
+.ledger__status {
+  color: var(--ink);
+}
+
+.ledger__status.is-unlocked {
   color: var(--ok);
 }
 
-/* 10-Day Progress Indicator */
-.progress-section {
-  margin-top: 28px;
+/* Middle: Full-Width 10-Day Christmas Advent Track */
+.advent {
+  margin-top: clamp(36px, 5vh, 64px);
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
 
-.progress-head {
+.advent__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.day-counter {
+.advent__title-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.advent__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.advent__day {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--ink);
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
 }
 
-.day-window {
-  color: var(--subtle);
-  font-family: var(--mono);
+.advent__window {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-.day-track {
+.advent__track {
   list-style: none;
   margin: 0;
   padding: 0;
   position: relative;
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px;
-  align-items: start;
+  gap: 12px;
 }
 
-.day-track::before {
+.advent__track::before {
   content: "";
   position: absolute;
-  top: 7px;
-  left: 5%;
-  right: 5%;
-  height: 1.5px;
-  background: var(--rail);
+  top: 9px;
+  left: calc(5% - 2px);
+  right: calc(5% - 2px);
+  height: 1px;
+  background: var(--line);
   z-index: 0;
 }
 
-.day-item {
+.advent__item {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  text-align: center;
 }
 
-.day-dot {
+.advent__node {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.advent__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.advent__item.is-past .advent__dot {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.advent__item.is-current .advent__dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent-dot);
+  border-color: var(--accent-dot);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.advent__star {
   width: 14px;
   height: 14px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid var(--dot-idle);
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--brass);
 }
 
-.day-item.is-past .day-dot {
-  background: var(--dot-done);
-  border-color: var(--dot-done);
+.advent__item.is-current .advent__star {
+  color: var(--accent-dot);
 }
 
-.day-item.is-current .day-dot {
-  background: var(--crimson);
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 4px var(--crimson-soft);
-  animation: dotPulse 2.4s ease-in-out infinite;
+.advent__item.is-past .advent__star {
+  color: var(--ink);
 }
 
-.day-num {
-  font-family: var(--mono);
+.advent__index {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  color: var(--subtle);
-  line-height: 1;
-}
-
-.day-item.is-past .day-num {
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
+  line-height: 1.2;
 }
 
-.day-item.is-current .day-num {
-  color: var(--crimson);
-  font-weight: 700;
+.advent__date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--muted);
+  opacity: 0.78;
+  line-height: 1.2;
 }
 
-@keyframes dotPulse {
-  0%, 100% { box-shadow: 0 0 0 4px var(--crimson-soft); }
-  50% { box-shadow: 0 0 0 7px var(--crimson-glow); }
+.advent__item.is-past .advent__index {
+  color: var(--ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .day-item.is-current .day-dot { animation: none; }
+.advent__item.is-current .advent__index {
+  color: var(--accent);
 }
 
-/* Contact & Navigation Block */
-.contact-section {
-  margin-top: 28px;
-  padding-top: 22px;
+.advent__item.is-current .advent__date {
+  color: var(--ink);
+  opacity: 1;
+}
+
+/* Bottom: Contact & Footer Bar aligned strictly on .wrap edges */
+.closing {
+  margin-top: clamp(32px, 4.5vh, 56px);
+  padding-top: 20px;
   border-top: 1px solid var(--line);
+}
+
+.closing__row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px 24px;
 }
 
-.contact-group {
+.contact {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
 }
 
-.email-link {
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 13.5px;
-  font-weight: 500;
-  padding: 6px 2px;
-  transition: color 0.16s ease;
+.contact__email {
+  font-family: var(--font-mono);
+  font-size: 14px;
 }
 
-.email-link:hover {
-  color: var(--crimson);
-}
-
-.copy-btn {
+.copy-btn .state-idle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  gap: 7px;
 }
 
-.copy-btn:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
+.copy-btn .state-copied {
+  display: none;
+  align-items: center;
+  gap: 7px;
 }
 
-.copy-btn svg {
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-
-.copy-btn .state-idle { display: inline-flex; align-items: center; gap: 5px; }
-.copy-btn .state-copied { display: none; }
 .copy-btn.is-copied {
   color: var(--ok);
-  border-color: transparent;
+  border-color: var(--ok);
   background: var(--ok-soft);
 }
+
 .copy-btn.is-copied .state-idle { display: none; }
-.copy-btn.is-copied .state-copied { display: inline-flex; align-items: center; gap: 5px; }
+.copy-btn.is-copied .state-copied { display: inline-flex; }
 
-.home-link {
+.closing__right {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--muted);
+  gap: 16px 24px;
+}
+
+.legal {
+  margin: 12px 0 0;
   font-size: 13px;
-  font-weight: 500;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  color: var(--muted);
 }
 
-.home-link:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-  background: var(--surface-2);
+/* Once-on-load hero entrance (rests immediately in reduced-motion or headless) */
+html.m-enter:not(.m-enter-done) .enter-item {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
-/* Footer */
-.footer {
-  width: 100%;
-  max-width: 740px;
-  margin: 0 auto;
-  padding: 0 20px 26px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--subtle);
+.enter-item {
+  transition: opacity 640ms var(--ease-enter), transform 640ms var(--ease-enter);
 }
 
-@media (max-width: 540px) {
-  .topbar { padding: 16px 16px 0; }
-  .main { padding: 20px 16px 24px; }
-  .panel { border-radius: 20px; padding: 24px 18px; }
-  .countdown-grid { gap: 8px; }
-  .time-cell { border-radius: 12px; padding: 12px 4px; }
-  .time-label { font-size: 10px; letter-spacing: 0.06em; }
-  .day-dot { width: 12px; height: 12px; }
-  .day-track::before { top: 6px; }
-  .day-num { font-size: 10px; }
-  .contact-section { flex-direction: column; align-items: flex-start; }
-  .email-link { font-size: 13px; }
+.enter-d1 { transition-delay: 70ms; }
+.enter-d2 { transition-delay: 140ms; }
+.enter-d3 { transition-delay: 210ms; }
+.enter-d4 { transition-delay: 280ms; }
+
+/* Pause button icon state */
+.btn-snow .icon-play { display: none; }
+.btn-snow.is-paused .icon-pause { display: none; }
+.btn-snow.is-paused .icon-play { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-item {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .btn, .link__text, .link__arrow, .advent__dot {
+    transition-property: color, background-color, border-color, opacity;
+  }
+  .btn:hover, .btn:active, .link:hover .link__arrow {
+    transform: none;
+  }
+  .btn-snow {
+    display: none;
+  }
+}
+
+/* Tablet (640px to 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+  }
+
+  .stage {
+    padding-top: calc(var(--nav) + 36px);
+    justify-content: flex-start;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-copy,
+  .ledger {
+    grid-column: 1 / -1;
+  }
+
+  .ledger__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ledger__cell {
+    padding: 18px 14px;
+    border-bottom: 0 !important;
+    border-right: 1px solid var(--line);
+  }
+
+  .ledger__cell:first-child {
+    padding-left: 0;
+  }
+
+  .ledger__cell:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+/* Phone (under 640px) */
+@media (max-width: 639px) {
+  :root {
+    --nav: 64px;
+    --gut: 24px;
+  }
+
+  .nav__sep,
+  .nav__edition {
+    display: none;
+  }
+
+  .stage {
+    padding-top: calc(var(--nav) + 28px);
+    padding-bottom: 32px;
+  }
+
+  .hero-lockup {
+    gap: 14px;
+  }
+
+  .hero-seal {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 10.5vw, 52px);
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .ledger__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ledger__cell {
+    padding: 16px 0;
+    border-right: 0;
+  }
+
+  .ledger__cell:nth-child(odd) {
+    padding-right: 16px;
+    border-right: 1px solid var(--line);
+  }
+
+  .ledger__cell:nth-child(even) {
+    padding-left: 16px;
+  }
+
+  .ledger__cell:nth-child(1),
+  .ledger__cell:nth-child(2) {
+    border-bottom: 1px solid var(--line) !important;
+  }
+
+  .ledger__head,
+  .ledger__foot {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .advent__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .advent__track {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px 8px;
+  }
+
+  .advent__track::before {
+    display: none;
+  }
+
+  .contact {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .closing__right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --gut: 16px;
+  }
+
+  .contact__email {
+    font-size: 13px;
+    word-break: break-all;
+  }
 }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <span class="brand" aria-label="LaViRA">
-      <svg class="brand-mark" viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" rx="34" fill="#101010"/><rect x="32" y="59" width="74" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="80" width="51" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="102" width="30" height="10" rx="5" fill="#F5F5F2"/><circle cx="128.5" cy="106.5" r="9" fill="#F82B51"/></svg>
-      <span>LaViRA</span>
-    </span>
-    <div class="controls">
-      <button type="button" id="lang-toggle" class="ctrl-btn ctrl-lang" aria-label="Switch language">
-        <span class="i18n-zh">EN</span>
-        <span class="i18n-en">中文</span>
-      </button>
-      <button type="button" id="theme-toggle" class="ctrl-btn ctrl-theme" aria-label="Toggle theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
+  <div class="winter-wash" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="wrap nav__wrap">
+      <a class="skip-link" href="#top">
+        <span class="i18n-zh">跳至正文</span>
+        <span class="i18n-en">Skip to content</span>
+      </a>
+
+      <div class="nav__left">
+        <span class="brand" aria-label="LaViRA">
+          <svg class="brand__mark" viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" rx="34" fill="#101010"/><rect x="32" y="59" width="74" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="80" width="51" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="102" width="30" height="10" rx="5" fill="#F5F5F2"/><circle cx="128.5" cy="106.5" r="9" fill="#F82B51"/></svg>
+          <span>LaViRA</span>
+        </span>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <span class="nav__edition">
+          <span class="i18n-zh">2026 圣诞特别季</span>
+          <span class="i18n-en">Christmas Edition · 2026</span>
+        </span>
+      </div>
+
+      <div class="nav__controls">
+        <button type="button" id="snow-toggle" class="btn btn--icon btn-snow" aria-label="Pause snow motion" title="Pause motion">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
+        </button>
+        <button type="button" id="lang-toggle" class="btn mono" aria-label="Switch language">
+          <span class="i18n-zh">EN</span>
+          <span class="i18n-en">中文</span>
+        </button>
+        <button type="button" id="theme-toggle" class="btn btn--icon" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="main">
-    <section class="panel" aria-labelledby="page-title">
-      <div class="hero">
-        <svg class="hero-mark" viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" rx="34" fill="#101010"/><rect x="32" y="59" width="74" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="80" width="51" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="102" width="30" height="10" rx="5" fill="#F5F5F2"/><circle cx="128.5" cy="106.5" r="9" fill="#F82B51"/></svg>
-        <div class="affiliation">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span class="i18n-zh">南京大学 · 中国科学院自动化研究所</span>
-          <span class="i18n-en">Nanjing University · Institute of Automation, CAS</span>
-        </div>
-        <h1 id="page-title">10 Days of LaViRA</h1>
-        <p class="subtitle">
-          <span class="i18n-zh">圣诞十日连更 · 完整主页将于 2026 年 12 月 25 日解锁</span>
-          <span class="i18n-en">Countdown to Christmas · Full showcase unlocks Dec 25, 2026</span>
-        </p>
-      </div>
+  <main id="top" class="stage">
+    <div class="wrap">
+      <section class="hero-grid" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="eyebrow enter-item">
+            <svg class="star-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 2v20M2 12h20M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="i18n-zh">南京大学 · 中国科学院自动化研究所</span>
+            <span class="i18n-en">Nanjing University · Institute of Automation, CAS</span>
+          </div>
 
-      <div class="countdown-section" aria-label="Countdown timer">
-        <div class="countdown-grid" role="timer" aria-live="off">
-          <div class="time-cell">
-            <span class="time-value" id="cd-days">00</span>
-            <span class="time-label">
-              <span class="i18n-zh">天</span>
-              <span class="i18n-en">Days</span>
-            </span>
+          <div class="hero-lockup enter-item enter-d1">
+            <svg class="hero-seal" viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" rx="34" fill="#101010"/><rect x="32" y="59" width="74" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="80" width="51" height="10" rx="5" fill="#F5F5F2"/><rect x="32" y="102" width="30" height="10" rx="5" fill="#F5F5F2"/><circle cx="128.5" cy="106.5" r="9" fill="#F82B51"/></svg>
+            <h1 id="page-title" class="hero-title">10 Days <em>of</em> LaViRA</h1>
           </div>
-          <div class="time-cell">
-            <span class="time-value" id="cd-hours">00</span>
-            <span class="time-label">
-              <span class="i18n-zh">时</span>
-              <span class="i18n-en">Hours</span>
-            </span>
-          </div>
-          <div class="time-cell">
-            <span class="time-value" id="cd-minutes">00</span>
-            <span class="time-label">
-              <span class="i18n-zh">分</span>
-              <span class="i18n-en">Min</span>
-            </span>
-          </div>
-          <div class="time-cell">
-            <span class="time-value" id="cd-seconds">00</span>
-            <span class="time-label">
-              <span class="i18n-zh">秒</span>
-              <span class="i18n-en">Sec</span>
-            </span>
-          </div>
+
+          <p class="hero-lead enter-item enter-d2">
+            <span class="i18n-zh">圣诞十日连更 · 完整主页将于 2026 年 12 月 25 日解锁</span>
+            <span class="i18n-en">Countdown to Christmas · Full showcase unlocks Dec 25, 2026</span>
+          </p>
         </div>
 
-        <div class="countdown-meta">
-          <span class="mono">2026-12-25 20:00 (UTC+8)</span>
-          <span class="status-pill" id="countdown-status">
-            <span class="i18n-zh" id="status-zh">解锁倒计时中</span>
-            <span class="i18n-en" id="status-en">Unlocking on Christmas</span>
-          </span>
-        </div>
-      </div>
+        <aside class="ledger enter-item enter-d2" aria-label="Christmas unlock countdown">
+          <div class="ledger__head">
+            <span class="ledger__head-left">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="i18n-zh">圣诞夜解锁倒计时</span>
+              <span class="i18n-en">Christmas unlock countdown</span>
+            </span>
+            <span class="mono">2026.12.25 · 20:00</span>
+          </div>
 
-      <div class="progress-section" aria-label="10-day launch progress">
-        <div class="progress-head">
-          <span class="day-counter" id="day-label">Day 1/10</span>
-          <span class="day-window">Dec 16 — Dec 25, 2026</span>
+          <div class="ledger__grid" role="timer" aria-live="off">
+            <div class="ledger__cell">
+              <span class="ledger__num" id="cd-days">00</span>
+              <span class="ledger__unit">
+                <span class="i18n-zh">天</span>
+                <span class="i18n-en">Days</span>
+              </span>
+            </div>
+            <div class="ledger__cell">
+              <span class="ledger__num" id="cd-hours">00</span>
+              <span class="ledger__unit">
+                <span class="i18n-zh">时</span>
+                <span class="i18n-en">Hours</span>
+              </span>
+            </div>
+            <div class="ledger__cell">
+              <span class="ledger__num" id="cd-minutes">00</span>
+              <span class="ledger__unit">
+                <span class="i18n-zh">分</span>
+                <span class="i18n-en">Minutes</span>
+              </span>
+            </div>
+            <div class="ledger__cell">
+              <span class="ledger__num" id="cd-seconds">00</span>
+              <span class="ledger__unit">
+                <span class="i18n-zh">秒</span>
+                <span class="i18n-en">Seconds</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="ledger__foot">
+            <span class="ledger__status" id="countdown-status">
+              <span class="i18n-zh" id="status-zh">解锁倒计时中</span>
+              <span class="i18n-en" id="status-en">Unlocking on Christmas</span>
+            </span>
+            <span class="mono">UTC+8</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="advent enter-item enter-d3" aria-label="10-day Advent progress">
+        <div class="advent__head">
+          <div class="advent__title-group">
+            <span class="advent__label">
+              <span class="i18n-zh">圣诞十日进度</span>
+              <span class="i18n-en">Ten-day Advent calendar</span>
+            </span>
+            <span class="advent__day" id="day-label">Day 1/10</span>
+          </div>
+          <span class="advent__window">Dec 16 — Dec 25, 2026</span>
         </div>
-        <ol class="day-track" id="day-track">
-          <li class="day-item" data-day="1" aria-label="Day 1/10" title="Day 1/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">01</span></li>
-          <li class="day-item" data-day="2" aria-label="Day 2/10" title="Day 2/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">02</span></li>
-          <li class="day-item" data-day="3" aria-label="Day 3/10" title="Day 3/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">03</span></li>
-          <li class="day-item" data-day="4" aria-label="Day 4/10" title="Day 4/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">04</span></li>
-          <li class="day-item" data-day="5" aria-label="Day 5/10" title="Day 5/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">05</span></li>
-          <li class="day-item" data-day="6" aria-label="Day 6/10" title="Day 6/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">06</span></li>
-          <li class="day-item" data-day="7" aria-label="Day 7/10" title="Day 7/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">07</span></li>
-          <li class="day-item" data-day="8" aria-label="Day 8/10" title="Day 8/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">08</span></li>
-          <li class="day-item" data-day="9" aria-label="Day 9/10" title="Day 9/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">09</span></li>
-          <li class="day-item" data-day="10" aria-label="Day 10/10" title="Day 10/10"><span class="day-dot" aria-hidden="true"></span><span class="day-num">10</span></li>
+
+        <ol class="advent__track" id="day-track">
+          <li class="advent__item" data-day="1" aria-label="Day 1/10" title="Day 1/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">01</span>
+            <span class="advent__date">Dec 16</span>
+          </li>
+          <li class="advent__item" data-day="2" aria-label="Day 2/10" title="Day 2/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">02</span>
+            <span class="advent__date">Dec 17</span>
+          </li>
+          <li class="advent__item" data-day="3" aria-label="Day 3/10" title="Day 3/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">03</span>
+            <span class="advent__date">Dec 18</span>
+          </li>
+          <li class="advent__item" data-day="4" aria-label="Day 4/10" title="Day 4/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">04</span>
+            <span class="advent__date">Dec 19</span>
+          </li>
+          <li class="advent__item" data-day="5" aria-label="Day 5/10" title="Day 5/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">05</span>
+            <span class="advent__date">Dec 20</span>
+          </li>
+          <li class="advent__item" data-day="6" aria-label="Day 6/10" title="Day 6/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">06</span>
+            <span class="advent__date">Dec 21</span>
+          </li>
+          <li class="advent__item" data-day="7" aria-label="Day 7/10" title="Day 7/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">07</span>
+            <span class="advent__date">Dec 22</span>
+          </li>
+          <li class="advent__item" data-day="8" aria-label="Day 8/10" title="Day 8/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">08</span>
+            <span class="advent__date">Dec 23</span>
+          </li>
+          <li class="advent__item" data-day="9" aria-label="Day 9/10" title="Day 9/10">
+            <span class="advent__node" aria-hidden="true"><span class="advent__dot"></span></span>
+            <span class="advent__index">09</span>
+            <span class="advent__date">Dec 24</span>
+          </li>
+          <li class="advent__item" data-day="10" aria-label="Day 10/10" title="Day 10/10">
+            <span class="advent__node" aria-hidden="true">
+              <svg class="advent__star" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l1.7 5.3L15 8l-5.3 1.7L8 15l-1.7-5.3L1 8l5.3-1.7L8 1z"/></svg>
+            </span>
+            <span class="advent__index">10</span>
+            <span class="advent__date">Dec 25</span>
+          </li>
         </ol>
-      </div>
+      </section>
+    </div>
 
-      <div class="contact-section">
-        <div class="contact-group">
-          <a class="email-link" href="mailto:hongyuding@smail.nju.edu.cn">hongyuding@smail.nju.edu.cn</a>
-          <button type="button" id="copy-email" class="copy-btn" aria-label="Copy email address">
+    <footer class="wrap closing enter-item enter-d4">
+      <div class="closing__row">
+        <div class="contact">
+          <a class="link contact__email" href="mailto:hongyuding@smail.nju.edu.cn">
+            <span class="link__text">hongyuding@smail.nju.edu.cn</span>
+          </a>
+          <button type="button" id="copy-email" class="btn copy-btn" aria-label="Copy email address">
             <span class="state-idle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span class="i18n-zh">复制</span>
-              <span class="i18n-en">Copy</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="i18n-zh">复制邮箱</span>
+              <span class="i18n-en">Copy email</span>
             </span>
             <span class="state-copied">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -695,19 +1177,23 @@ button {
           </button>
         </div>
 
-        <a class="home-link" href="https://hongyuding.site/">
-          <span aria-hidden="true">&larr;</span>
-          <span class="i18n-zh">返回 hongyuding.site</span>
-          <span class="i18n-en">Back to hongyuding.site</span>
-        </a>
+        <div class="closing__right">
+          <a class="link" href="https://hongyuding.site/">
+            <svg class="link__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+            <span class="link__text">
+              <span class="i18n-zh">返回 hongyuding.site</span>
+              <span class="i18n-en">Back to hongyuding.site</span>
+            </span>
+          </a>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <span class="i18n-zh">&copy; 2026 LaViRA · 南京大学 · 中国科学院自动化研究所</span>
-    <span class="i18n-en">&copy; 2026 LaViRA · Nanjing University · Institute of Automation, CAS</span>
-  </footer>
+      <p class="legal">
+        <span class="i18n-zh">&copy; 2026 LaViRA · 南京大学 · 中国科学院自动化研究所</span>
+        <span class="i18n-en">&copy; 2026 LaViRA · Nanjing University · Institute of Automation, CAS</span>
+      </p>
+    </footer>
+  </main>
 
 <script>
 (function () {
@@ -722,17 +1208,19 @@ button {
   var EMAIL = 'hongyuding@smail.nju.edu.cn';
 
   var root = document.documentElement;
+  var metaTheme = document.getElementById('meta-theme-color');
   var daysEl = document.getElementById('cd-days');
   var hoursEl = document.getElementById('cd-hours');
   var minutesEl = document.getElementById('cd-minutes');
   var secondsEl = document.getElementById('cd-seconds');
-  var statusPill = document.getElementById('countdown-status');
+  var statusEl = document.getElementById('countdown-status');
   var statusZh = document.getElementById('status-zh');
   var statusEn = document.getElementById('status-en');
   var dayLabel = document.getElementById('day-label');
-  var dayItems = document.querySelectorAll('#day-track .day-item');
+  var dayItems = document.querySelectorAll('#day-track .advent__item');
   var langToggle = document.getElementById('lang-toggle');
   var themeToggle = document.getElementById('theme-toggle');
+  var snowToggle = document.getElementById('snow-toggle');
   var copyBtn = document.getElementById('copy-email');
 
   function pad2(n) {
@@ -745,6 +1233,17 @@ button {
     document.title = lang === 'zh'
       ? '10 Days of LaViRA · 2026 年 12 月 25 日解锁'
       : '10 Days of LaViRA · Unlocks Dec 25, 2026';
+    langToggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
+    themeToggle.setAttribute('aria-label', lang === 'zh' ? '切换深浅主题' : 'Toggle color theme');
+    copyBtn.setAttribute('aria-label', lang === 'zh' ? '复制联系邮箱' : 'Copy email address');
+    updateSnowButtonLabel();
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0b1612' : '#f6f2ea');
+    }
   }
 
   function getCurrentLaunchDay(nowMs) {
@@ -792,7 +1291,7 @@ button {
       hoursEl.textContent = '00';
       minutesEl.textContent = '00';
       secondsEl.textContent = '00';
-      statusPill.classList.add('is-unlocked');
+      statusEl.classList.add('is-unlocked');
       statusZh.textContent = '已解锁 · 完整主页即将上线';
       statusEn.textContent = 'Unlocked · Full showcase arriving shortly';
     } else {
@@ -806,7 +1305,7 @@ button {
       hoursEl.textContent = pad2(hours);
       minutesEl.textContent = pad2(minutes);
       secondsEl.textContent = pad2(seconds);
-      statusPill.classList.remove('is-unlocked');
+      statusEl.classList.remove('is-unlocked');
       statusZh.textContent = '解锁倒计时中';
       statusEn.textContent = 'Unlocking on Christmas';
     }
@@ -824,8 +1323,9 @@ button {
   themeToggle.addEventListener('click', function () {
     var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     var next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
     try { localStorage.setItem('lavira-theme', next); } catch (e) {}
+    applyTheme(next);
+    drawSnowFrame(0);
   });
 
   var copyTimer = null;
@@ -834,7 +1334,7 @@ button {
     if (copyTimer) { clearTimeout(copyTimer); }
     copyTimer = setTimeout(function () {
       copyBtn.classList.remove('is-copied');
-    }, 2200);
+    }, 1800);
   }
 
   function fallbackCopy(text) {
@@ -860,9 +1360,133 @@ button {
     }
   });
 
+  /* Subtle winter snow motes (respects prefers-reduced-motion & pause control) */
+  var canvas = document.getElementById('snow-canvas');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var snowPaused = reducedMotion;
+  var rafId = null;
+  var particles = [];
+  var width = 0;
+  var height = 0;
+
+  function updateSnowButtonLabel() {
+    if (!snowToggle) { return; }
+    var isZh = root.getAttribute('data-language') === 'zh';
+    var label = snowPaused
+      ? (isZh ? '继续飘雪动效' : 'Resume snow motion')
+      : (isZh ? '暂停飘雪动效' : 'Pause snow motion');
+    snowToggle.setAttribute('aria-label', label);
+    snowToggle.setAttribute('title', label);
+    snowToggle.setAttribute('aria-pressed', snowPaused ? 'true' : 'false');
+    snowToggle.classList.toggle('is-paused', snowPaused);
+  }
+
+  function seedParticles() {
+    var count = width < 640 ? 16 : 30;
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      var seed = (i + 1) * 1.6180339;
+      particles.push({
+        x: ((seed * 397.3) % 1) * width,
+        y: ((seed * 613.7) % 1) * height,
+        r: 1.4 + ((seed * 19.1) % 2.1),
+        vy: 0.14 + ((seed * 7.3) % 0.24),
+        vx: -0.07 + ((seed * 11.9) % 0.14),
+        phase: (seed * 6.28) % 6.28,
+        alpha: 0.1 + ((seed * 5.7) % 0.18)
+      });
+    }
+  }
+
+  function resizeCanvas() {
+    if (!canvas || !ctx) { return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!particles.length) {
+      seedParticles();
+    }
+    drawSnowFrame(0);
+  }
+
+  function drawSnowFrame(dt) {
+    if (!ctx) { return; }
+    ctx.clearRect(0, 0, width, height);
+    var style = getComputedStyle(root);
+    var rgb = style.getPropertyValue('--snow-rgb').trim() || '243, 239, 230';
+    var scale = parseFloat(style.getPropertyValue('--snow-scale')) || 0.75;
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      if (dt > 0) {
+        p.phase += 0.007 * dt;
+        p.y += p.vy * dt;
+        p.x += (p.vx + Math.sin(p.phase) * 0.12) * dt;
+        if (p.y > height + 8) { p.y = -8; }
+        if (p.x > width + 8) { p.x = -8; }
+        if (p.x < -8) { p.x = width + 8; }
+      }
+      var a = p.alpha * scale;
+      var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.8);
+      grad.addColorStop(0, 'rgba(' + rgb + ', ' + a.toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(' + rgb + ', 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  var lastTs = 0;
+  function stepSnow(ts) {
+    if (snowPaused) { rafId = null; return; }
+    var dt = lastTs ? Math.min((ts - lastTs) / 16.6667, 2.5) : 1;
+    lastTs = ts;
+    drawSnowFrame(dt);
+    rafId = requestAnimationFrame(stepSnow);
+  }
+
+  if (snowToggle) {
+    snowToggle.addEventListener('click', function () {
+      snowPaused = !snowPaused;
+      updateSnowButtonLabel();
+      if (!snowPaused && !rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(stepSnow);
+      }
+    });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !snowPaused && !rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(stepSnow);
+    }
+  });
+
+  /* Release once-on-load hero entrance on next frame */
+  if (root.classList.contains('m-enter')) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.classList.add('m-enter-done');
+      });
+    });
+  }
+
   applyLanguageMeta(root.getAttribute('data-language') === 'zh' ? 'zh' : 'en');
   renderCountdown();
   setInterval(renderCountdown, 1000);
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  if (!snowPaused && ctx) {
+    rafId = requestAnimationFrame(stepSnow);
+  }
 })();
 </script>
 </body>
