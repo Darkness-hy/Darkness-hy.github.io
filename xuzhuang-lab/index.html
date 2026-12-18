@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#142021">
 <title>Xuzhuang Lab · 机器人实验室线上漫游</title>
-<meta name="description" content="走进 Xuzhuang Lab。自由探索机器人实验室，从不同机位观察设备，调节机器人关节，沿实拍路线漫游。">
+<meta name="description" content="沿 Insta360 实拍轨迹探索徐庄实验室、走廊和办公室。切换 11 个机位，操控天机 Marvin Pro 等 12 台机器人。">
 <link rel="canonical" href="https://hongyuding.site/xuzhuang-lab/">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://hongyuding.site/xuzhuang-lab/room.jpg">
@@ -112,6 +112,12 @@ header{padding-right:5px;pointer-events:auto}
 .actions button:hover{background:#ffffff24}
 @media(max-width:734px){header strong{display:none}#robot{width:min(282px,calc(100% - 2 * var(--left)));padding:10px 14px}#robot p{display:none}#robot select{margin:6px 0;height:31px}.actions{margin-top:7px}}
 @media(max-width:396px){header svg{display:none}header{padding:3px}#inspect svg{display:block}}
+#timeline{position:absolute;bottom:calc(74px + var(--bot));left:50%;transform:translateX(-50%);padding:4px 12px;gap:10px;width:min(410px,92vw);font:12px ui-monospace,monospace}
+#timeline:not([hidden]){display:flex;align-items:center}
+#seek{accent-color:var(--jade);flex:1;min-width:70px;cursor:pointer}
+#stopTrack{width:25px;height:28px}#stopTrack svg{width:16px;height:16px}
+#plan{max-width:calc(75dvh * .81);max-height:75dvh;overflow:auto}
+@media(max-width:720px){#timeline{top:calc(54px + var(--top));bottom:auto}#plan:not([hidden])~#timeline{display:none}}
 
 #load{background:linear-gradient(#0a171bc9,#071316e8),url('./room.jpg') center/cover no-repeat,#101819}
 #load.percent i::after{width:var(--pct);animation:none;transition:width .12s}
@@ -141,9 +147,9 @@ header{padding-right:5px;pointer-events:auto}
 <canvas id="view" aria-label="机器人实验室三维场景，点击后移动鼠标环顾，按 Esc 释放鼠标"></canvas>
 <canvas id="prev" aria-hidden="true"></canvas>
 <div id="aim" class="ui" aria-hidden="true"></div>
-<header class="ui panel"><svg><use href="#logo"/></svg><strong>机器人实验室</strong><button id="inspect" title="机器人与关节 (J)" aria-label="机器人与关节" aria-pressed="false">URDF<svg><use href="#down"/></svg></button></header>
+<header class="ui panel"><svg><use href="#logo"/></svg><strong>徐庄实验室 · 14F</strong><button id="inspect" title="机器人与关节 (J)" aria-label="机器人与关节" aria-pressed="false">URDF<svg><use href="#down"/></svg></button></header>
 <nav class="ui panel" aria-label="漫游工具">
-<button id="follow" aria-label="跟随实拍" aria-pressed="false" title="跟随实拍 (空格)"><svg><use href="#play"/></svg><span>跟随实拍</span></button><i></i>
+<button id="follow" aria-label="沿轨迹漫游" aria-pressed="false" title="沿轨迹漫游 (空格)"><svg><use href="#play"/></svg><span>沿轨迹漫游</span></button><i></i>
 <button id="flight" title="切换步行与飞行 (F)"><svg><use href="#walk"/></svg><span>步行</span></button><i></i>
 <button id="mapbtn" title="平面图 (M)" aria-label="平面图" aria-pressed="false"><svg><use href="#mapicon"/></svg></button>
 <button id="guide" title="操作说明 (?)" aria-label="操作说明"><svg><use href="#help"/></svg></button>
@@ -175,7 +181,7 @@ header{padding-right:5px;pointer-events:auto}
 <dt>变焦</dt><dd>双指缩放</dd>
 <dt>快速前往</dt><dd>双击地面或点按平面图</dd>
 <dt>切换视角</dt><dd>点按底部编号</dd>
-<dt>跟随实拍 / 暂停</dt><dd>点按顶部播放键</dd>
+<dt>沿轨迹漫游 / 暂停</dt><dd>点按顶部播放键</dd>
 <dt>机器人关节</dt><dd>点按左上角 URDF</dd>
 <dt>336L / 拓竹 P1S</dt><dd>在关节面板切换</dd>
 <dt>恢复界面</dt><dd>轻点画面</dd>
@@ -183,7 +189,7 @@ header{padding-right:5px;pointer-events:auto}
 <dl class="mouseGuide">
 <dt>电脑环顾</dt><dd>单击画面后移动鼠标</dd>
 <dt>释放鼠标</dt><dd><kbd>Esc</kbd></dd>
-<dt>跟随实拍 / 暂停</dt><dd><kbd>空格</kbd></dd>
+<dt>沿轨迹漫游 / 暂停</dt><dd><kbd>空格</kbd></dd>
 <dt>变焦</dt><dd>鼠标滚轮</dd>
 <dt>前后左右</dt><dd><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd></dd>
 <dt>升高 / 降低</dt><dd><kbd>E</kbd> / <kbd>Q</kbd></dd>
@@ -197,7 +203,7 @@ header{padding-right:5px;pointer-events:auto}
 <dt>隐藏 / 恢复界面</dt><dd><kbd>H</kbd> 或轻点画面恢复</dd>
 <dt id="gdesc">全屏</dt><dd id="gkey"><kbd>G</kbd></dd>
 </dl>
-<p><span class="mouseGuide">无需按住鼠标。右移向右看，上移抬头。双击地面或点按平面图可前往空地。锁定时，用中央圆点对准地面后双击。<br></span>跟随实拍时，环顾或移动即可接管视角。步行会避开主要家具和墙面。飞行可穿过模型，升到室外会自动收起天花板。 <a target="_blank" rel="noopener" href="./notices.txt">模型许可</a></p>
+<p><span class="mouseGuide">无需按住鼠标。右移向右看，上移抬头。双击地面或点按平面图可前往空地。锁定时，用中央圆点对准地面后双击。<br></span>沿轨迹漫游时，环顾或移动即可接管视角。步行会避开主要家具和墙面。飞行可穿过模型，升到室外会隐藏顶棚。按 0 返回走廊，按 9 查看天机双臂。轨迹来自 Insta360 全景，比例按旧工程门中心距 11.61 米估算。 <a target="_blank" rel="noopener" href="./notices.txt">模型许可</a></p>
 </div>
 <div class="ui panel" id="hint" role="status"></div>
 <footer class="ui panel" aria-label="预设视角">
@@ -205,6 +211,7 @@ header{padding-right:5px;pointer-events:auto}
 <div id="rail"></div><i></i>
 <button id="next" aria-label="下一个视角" title="下一个视角 (])"><svg><use href="#right"/></svg></button>
 </footer>
+<div id="timeline" class="ui panel" hidden><output id="time">0:00</output><input type="range" id="seek" min="0" max="180" step="0.1" aria-label="沿轨迹定位"><span>3:00</span><button id="stopTrack" aria-label="收起进度条"><svg><use href="#cross"/></svg></button></div>
 <div id="load"><svg><use href="#logo"/></svg><strong>XUZHUANG LAB</strong><span id="status">正在载入实验室</span><i></i><button onclick="location.reload()">重新加载</button></div>
-<script src="./tour-db4584c21b.js"></script>
+<script src="./tour-1c9e0632aa.js"></script>
 </body></html>

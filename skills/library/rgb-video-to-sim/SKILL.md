@@ -1,13 +1,15 @@
 ---
 name: rgb-video-to-sim
-description: 从单目 RGB 视频恢复相机轨迹、尺度和空间布局，用 Blender、真实 URDF 和 Three.js 制作可切换视角、可操作关节的室内仿真场景，交付 GLB 和离线 HTML。Trigger on RGB video to simulation, SfM, COLMAP, robot lab, Xuzhuang, 实拍反推三维场景、视频重建、机器人数字孪生、第一人称漫游、同机位复核。
+description: 从普通单目 RGB 或 Insta360 等距柱状全景视频恢复轨迹、尺度和空间布局，复核回环与通道连通性，用 Blender、真实 URDF 和 Three.js 制作可切换视角、可操作关节的室内仿真场景，交付 GLB 和离线 HTML。Trigger on RGB video to simulation, SfM, COLMAP, robot lab, Xuzhuang, 实拍反推三维场景、视频重建、机器人数字孪生、第一人称漫游、同机位复核。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# 单目 RGB 视频重建可漫游的机器人仿真场景
+# 从单目 RGB 与 360° 全景视频重建机器人仿真场景
 
 先恢复相机在拍摄时走过的路径，再用多帧中的同一点、地面和已知尺寸定位物体。用稀疏几何约束可编辑模型，把机器人换成有来源的 URDF，最后回到原片机位检查。示例成品见 [Xuzhuang Lab](https://hongyuding.site/xuzhuang-lab/)。
+
+**先识别投影。** 普通透视视频沿用默认流程。已拼接的 360° 等距柱状视频先读第 2.1 节，再按第 3 至 8 节运行。第 10.1 节记录新版场景的尺度来源、验证范围与交付分层。
 
 **先确定要复现的对象。** 新视频走第 1 至 9 节。没有素材时先跑第 1 节的合成自测。有原版实验室工程包且要重建同一成品时直接走第 10 节。第 11 节内嵌全部通用脚本，下载这一份原始 Markdown 即可提取。网页预览经过排版，请取 [原始 SKILL.md](https://hongyuding.site/skills/library/rgb-video-to-sim/SKILL.md)。
 
@@ -77,6 +79,23 @@ ffmpeg -nostdin -i "$VIDEO" -map 0:v:0 -vf 'fps=4,scale=1600:-2' -q:v 2 -start_n
 - 抽样编号从 0 开始。4 Hz 的近似采样中心是 `(i+0.5)/4` 秒，不能拿它替代真实 PTS。变帧率或要逐帧同步时，记录滤镜前后时间戳和选帧映射，保留原始索引。禁止按 COLMAP Image ID 排序。
 - 先每秒 4 帧。快速转身或跨门丢跟踪的区间可重取 6 至 8 帧每秒，更新 fps。慢速近景去除重复帧时要同步重建时间映射。画面重叠之外还要有平移视差。纯旋转、全白墙或移动主体占满画面时，单目几何没有足够约束。可补拍横移、绕行、返回起点的片段。
 - 标注人、运动机器人、镜子、显示器和玻璃反射，必要时用相同尺寸的二值掩码屏蔽。启用 COLMAP 掩码时在 ImageReaderOptions 中设 mask_path 并按文件名加 .png，黑色区域忽略。检查实际特征覆盖。不要把动态物体跨时刻的点当刚体锚点。
+
+### 2.1 Insta360 与其他等距柱状全景
+
+确认原片已经拼接为完整的经纬度全景，水平环绕 360°，垂直覆盖 180°。检查左右边界能否接续，画面顶底是否指向两极。2∶1 宽高比只是线索。双鱼眼原片应先用相机标定完成拼接，已导出的普通取景视频沿用透视流程。保留地平线校正和防抖设置。不要把同一时刻裁出的多个视角当成多处相机中心。
+
+在空白工作目录提取第 11 节文件后，将 VIDEO 指向源片，使用下面的命令代替第 2、3 节的普通抽帧与求解命令。这里用 4 Hz 采样后取偶数帧，anchors.json 中的 fps 填 2。需要精确同步时另存原始 PTS。
+
+```bash
+mkdir sm
+ffmpeg -i "$VIDEO" -vf "fps=4,select='not(mod(n,2))',scale=2048:1024" -fps_mode passthrough -start_number 0 -q:v 2 sm/s%06d.jpg
+.venv/bin/python solve.py --pano
+```
+
+- 这条分支使用 pycolmap 4.2.1 的 EQUIRECTANGULAR 模型。可在运行前把共享二值掩码保存成 mask.png，尺寸与抽帧一致。结合现场内容屏蔽三脚架、拍摄者和极区，不能把有效地面地标全部抹掉。
+- 标注时使用完整全景坐标。以图像左上角为原点，首像素中心是 (0.5, 0.5)。第 11 节 align.py 按经纬度反投影，允许相机后方的点参与三角化，跨接缝的水平误差按最短距离计算。近极点还应比较两条单位射线的夹角。
+- pairs.py 把球面照片投到与 Blender 相同的前向透视相机上，默认水平视场为 90°。查看侧方或后方时，必须同时旋转原图的采样射线与虚拟相机。可在前后方向各取一张验证左右是否镜像。门牌、标志墙等平面贴图要逐像素投影世界平面上的点，避开反光、运动人物和遮挡。记录来源帧、平面边界和分辨率。
+- 先用顺序匹配建图。返回门口、重复经过电梯等位置要人工确认跨时段的同一地标，在数据库副本中增加回环匹配并重新平差。对相似门扇和镜面反射检查误匹配。分别保存原始解与漫游校正解，标明校正区间和位移。第 11 节模板不自动判断重访位置。
 
 ## 3. 从相邻 RGB 帧求相机和稀疏深度
 
@@ -244,6 +263,13 @@ done
 
 交付可编辑工程、两份 GLB、漫游页、运行脚本和锁文件、资产来源、测量与假设、授权范围内的对照图、验证记录及已知问题。对生成文件计算 SHA-256。在另一目录从交付包重建成功后，清理任务自身的抽帧、数据库副本、缓存、预览和备份。保留原片及无法重算的手工标注、模型与配置。对照图含原片，只在授权范围内分享。
 
+### 8.1 复核没有走过的通道
+
+1. 按房间、门洞、转角和电梯厅列出预期连通关系。从两端转头查看同一段空间，核对墙线、顶灯、地板和门框。把没走过但能看到的通道列入检查。对只能看见的关闭门扇保留门体，标明门后空间未知。
+2. 在 Blender 和重新导入的 GLB 中，分别沿通路中心及两侧、不同高度检查遮挡，向下查连续地面，带顶模型再向上查顶棚。记录射线高度、间隔、覆盖宽度和命中物体。去顶模型单独处理。将碰撞边界、俯视地图与相机切换的可行走范围同步更新。
+3. 用真实浏览器按键双向通过，分别进入门洞和转角，禁用穿墙飞行。检查手机摇杆、关节、复位、时间条、缩放及关节从动关系。通过采样不代表已验证整个人体或机器人包络。
+4. 公开站与本地对照版分别打包。检查导出物中的实拍贴图、可识别人员、显示器、授权和源文件路径。向公开站只提交获准发布的静态资产。验证模型解码、网页请求和线上版本号。归档源片、参数、原始轨迹、版本锁、来源与许可，先试解压并校验摘要，再清掉派生帧、缓存及重复构建物。
+
 ## 9. 扩展为导航或接触仿真
 
 原实验室的交付覆盖可视化和正向运动学。若目标需要仿真器，明确引擎、角色尺寸、动作范围和验证任务，单独提供可执行场景与测试日志。GLB 本身不能表达完整的物理系统。
@@ -313,6 +339,16 @@ blender -b ../Scene/Lab.blend --python-exit-code 1 -P validate_blend.py
 
 要重跑原版 SfM，在另一份工作副本且有上述 sm 时执行 `.venv/bin/python sfm.py sm map.db sparse`。核实最大分量目录，按需调整 axes.py 的 sparse/0，再运行 `.venv/bin/python axes.py`。以共同帧号配对新旧相机中心，取分布全程的部分点解正尺度、无镜像的 Sim(3)，对留出帧检查位置和方向差。把新解映入原工程坐标并复核地面后才能重建 track.py 路径。直接替换 solve.npz 会让已编辑物体与相机错位。
 
+### 10.1 徐庄实验室全景扩展版
+
+[进入门外走廊](https://hongyuding.site/xuzhuang-lab/#corridor) · [查看天机 Marvin Pro](https://hongyuding.site/xuzhuang-lab/#MarvinPro) · [俯视布局](https://hongyuding.site/xuzhuang-lab/#overview)
+
+本例另用约 180 秒的 3840 × 1920 全景视频，以 2 Hz 解算。回环后注册 361 个机位，得到 48,815 个稀疏点。按旧工程两门中心距 11.61 米定标。该值没有独立量尺复核，重投影像素误差也不能直接给出绝对尺寸精度。
+
+- 对照去程和回程发现，只按拍摄者经过的轨迹铺设地面会遗漏实验室两扇门之间的横廊。补齐地板、顶棚和外侧墙线后，从两个方向检查开口，并核对侧廊、办公室、会议室和电梯厅。保留原始位姿，末段约四秒的回放沿 X 轴最多校正约 0.55 米。
+- 新版包含 11 个场景机位、12 台机器人和 210 个独立关节。天机采用[厂商提供的模型](https://docs.gentorobotics.ai/zh-CN/resources/downloads/)，M6-696 为展示配置，实机臂长未独立确认。保留工具坐标系，缺失的占位网格单独处理。核对双臂和夹爪的初始姿态、上下限以及从动指的位移。
+- 公开版提供三维漫游、拍摄路径与关节操作。原片及实拍对照保留在本地。第 10 节的旧工程命令复现早期版本。通用脚本需要为每条新视频重新提供地标、布局、资产和验收路线。
+
 ## 11. 可提取的通用实现
 
 代码块标题就是文件名。第 1 节从原始 Markdown 严格按标题提取。运行前检查依赖、路径和模型来源。模板将生成文件写到当前目录，使用默认开启断言的 Python。
@@ -329,24 +365,34 @@ frames = sorted(Path("sm").glob("s*.jpg"))
 assert all(x.name==f"s{i:06d}.jpg" for i,x in enumerate(frames))
 assert len(frames) >= 6, "Check input frames"
 h,w = cv2.imread(str(frames[0])).shape[:2]
-f = float(sys.argv[1]) if len(sys.argv)>1 else 1.1*w
+pano = "--pano" in sys.argv[1:]
+f = float(sys.argv[1]) if not pano and len(sys.argv)>1 else 1.1*w
+model = "EQUIRECTANGULAR" if pano else "SIMPLE_RADIAL"
+if pano and w != 2*h:
+    raise ValueError("Use a stitched full 2:1 equirectangular panorama")
 assert all(cv2.imread(str(x),0).shape == (h,w) for x in frames)
 assert not any(Path(n).exists() for n in ["map.db","sparse","solve.npz"]), "Use a fresh run folder"
 Path("sparse").mkdir()
-r = p.ImageReaderOptions(camera_model="SIMPLE_RADIAL", camera_params=f"{f},{w/2},{h/2},0")
+r = p.ImageReaderOptions(camera_model=model, camera_params=f"{w},{h}" if pano else f"{f},{w/2},{h/2},0")
+if Path("mask.png").exists():
+    assert cv2.imread("mask.png",0).shape==(h,w)
+    r.camera_mask_path="mask.png"
 e = p.FeatureExtractionOptions(max_image_size=max(w,h),num_threads=6)
 e.sift.first_octave = 0
 e.sift.peak_threshold = .0035
-e.sift.max_num_features = 3500
+e.sift.max_num_features = 1450 if pano else 3500
 p.extract_features("map.db","sm",camera_mode=p.CameraMode.SINGLE,reader_options=r,
                    extraction_options=e,device=p.Device.cpu)
 m = p.FeatureMatchingOptions(num_threads=6)
 m.sift.max_ratio = .81
 p.match_sequential("map.db",matching_options=m,device=p.Device.cpu,
-    pairing_options=p.SequentialPairingOptions(overlap=9,quadratic_overlap=True))
+    pairing_options=p.SequentialPairingOptions(overlap=5 if pano else 9,quadratic_overlap=not pano))
 o = p.IncrementalPipelineOptions(num_threads=6,min_model_size=6,
     ba_global_frames_ratio=1.22,ba_global_points_ratio=1.22,ba_global_max_num_iterations=25,
     ba_local_max_num_iterations=15,ba_global_max_refinements=2,extract_colors=True)
+if pano:
+    o.ba_refine_focal_length=False
+    o.ba_refine_extra_params=False
 o.mapper.init_min_tri_angle = 6.
 o.mapper.abs_pose_min_num_inliers = 20
 o.mapper.abs_pose_min_inlier_ratio = .15
@@ -371,8 +417,8 @@ E = np.array([q.error for q in pts])
 N = np.array([q.track.length() for q in pts])
 cam = ims[0].camera.params
 assert np.allclose(np.linalg.det(R),1) and np.all(np.isfinite(E)) and cam[0]>0
-np.savez("solve.npz",C=C,R=R,T=T,P=P,RGB=RGB,E=E,N=N,cam=cam,wh=[w,h])
-report = dict(component=int(k),frames=len(frames),registered=len(T),points=len(P),
+np.savez("solve.npz",model=model,C=C,R=R,T=T,P=P,RGB=RGB,E=E,N=N,cam=cam,wh=[w,h])
+report = dict(camera_model=model,component=int(k),frames=len(frames),registered=len(T),points=len(P),
  missing=sorted(set(range(len(frames)))-set(map(int,T))),cam=cam.tolist(),
  mean_point_px=float(E.mean()),p50_p95_px=np.percentile(E,[50,95]).tolist(),
  median_track=float(np.median(N)),observations=int(N.sum()))
@@ -394,13 +440,18 @@ from scipy.ndimage import gaussian_filter1d
 a = np.load("solve.npz")
 C,R,T,P,E,N,cam,wh = (a[k] for k in "C R T P E N cam wh".split())
 idx = {int(t):i for i,t in enumerate(T)}
-K = pc.Camera(model="SIMPLE_RADIAL",width=int(wh[0]),height=int(wh[1]),params=cam)
+model = str(a["model"]) if "model" in a else ("EQUIRECTANGULAR" if len(cam)==2 else "SIMPLE_RADIAL")
+pano = model=="EQUIRECTANGULAR"
+K = None if pano else pc.Camera(model=model,width=int(wh[0]),height=int(wh[1]),params=cam)
 def unit(v):
     if np.linalg.norm(v)<1e-8: raise ValueError("Degenerate axis")
     return v/np.linalg.norm(v)
 def ray(obs):
     t,u,v = obs
     i = idx[t]
+    if pano:
+        lon,lat = (u/wh[0]-.5)*2*np.pi,(v/wh[1]-.5)*np.pi
+        return C[i], R[i].T @ np.array([np.cos(lat)*np.sin(lon),np.sin(lat),np.cos(lat)*np.cos(lon)])
     xy = K.cam_from_img(np.array([u,v],float))
     return C[i], unit(R[i].T @ np.r_[xy,1.])
 def triangulate(name,rows):
@@ -414,6 +465,11 @@ def triangulate(name,rows):
     for t,u,v in rows:
         i = idx[t]
         x = R[i] @ (p-C[i])
+        if pano:
+            u1 = wh[0]*(.5+np.arctan2(x[0],x[2])/(2*np.pi))
+            v1 = wh[1]*(.5+np.arctan2(x[1],np.hypot(x[0],x[2]))/np.pi)
+            residuals.append(float(np.hypot((u1-u+wh[0]/2)%wh[0]-wh[0]/2,v1-v)))
+            continue
         if x[2]<=0: raise ValueError("behind camera")
         residuals.append(float(np.linalg.norm(K.img_from_cam(x)-[u,v])))
     print(name,"angle_deg",round(angle,2),"errors_px",np.round(residuals,2))
@@ -454,7 +510,7 @@ for g in np.split(np.arange(len(T)),np.where(np.diff(T)>1)[0]+1):
     C[g] = gaussian_filter1d(C[g],1.23,axis=0,mode="nearest")
     Q[g] = gaussian_filter1d(Q[g],.73,axis=0,mode="nearest")
 Q /= np.linalg.norm(Q,axis=1)[:,None]
-out=dict(wh=wh.tolist(),cam=cam.tolist(),fps=cfg["fps"],T=T.tolist(),marks=marks,
+out=dict(model=model,wh=wh.tolist(),cam=cam.tolist(),fps=cfg["fps"],T=T.tolist(),marks=marks,
          raw=raw,path=np.c_[C,Q].tolist(),reference=cfg["reference"],basis=cfg["basis"])
 Path("track.json").write_text(json.dumps(out,ensure_ascii=False))
 print(marks)
@@ -725,8 +781,8 @@ for cut,name in [(False,"Room"),(True,"Open")]:
     bpy.ops.export_scene.gltf(filepath=str(Path(name+".glb").resolve()),export_format="GLB",
         export_apply=True,export_extras=True,export_cameras=True,export_lights=False,export_animations=False,use_visible=True)
 roof.hide_viewport=False
-f,cx,cy,k=tr["cam"]
 w,h=tr["wh"]
+f,cx,cy,k=(w/2,w/2,h/2,0) if tr.get("model")=="EQUIRECTANGULAR" else tr["cam"]
 c=bpy.data.cameras.new("Walk")
 c.sensor_fit="HORIZONTAL"
 c.lens=c.sensor_width*f/w
@@ -922,7 +978,14 @@ for n in indices:
 from pathlib import Path
 import json,cv2,numpy as np
 tr=json.load(open("track.json"))
-f,cx,cy,k=tr["cam"]
+pano=tr.get("model")=="EQUIRECTANGULAR"
+w,h=tr["wh"]
+f,cx,cy,k=(w/2,w/2,h/2,0) if pano else tr["cam"]
+if pano:
+    y,x=np.mgrid[:h,:w]
+    a,b=x+.5-cx,y+.5-cy
+    mapx=(w*(.5+np.arctan2(a,f)/(2*np.pi))-.5).astype("f")
+    mapy=(h*(.5+np.arctan2(b,np.hypot(a,f))/np.pi)-.5).astype("f")
 # COLMAP puts the top-left pixel center at (0.5,0.5), OpenCV at (0,0).
 K=np.array([[f,0,cx-.5],[0,f,cy-.5],[0,0,1.]])
 for n in tr["T"]:
@@ -930,7 +993,10 @@ for n in tr["T"]:
     if not path.exists(): continue
     im=cv2.imread("sm/s%06d.jpg"%n)
     assert im is not None
-    im=cv2.undistort(im,K,np.array([k,0.,0.,0.]),None,K)
+    if pano:
+        im=cv2.remap(im,mapx,mapy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
+    else:
+        im=cv2.undistort(im,K,np.array([k,0.,0.,0.]),None,K)
     render=cv2.imread(str(path))
     assert im.shape==render.shape
     blend=cv2.addWeighted(im,.5,render,.5,0)

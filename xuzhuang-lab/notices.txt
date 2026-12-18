@@ -793,3 +793,10 @@ for tracer2.0_description robot</p>
   </export>
 </package>
 
+
+
+Xuzhuang Lab · Insta360 edition
+The interactive tour uses the Marvin Pro M6-696 description with grippers from Gento Robotics. Visual meshes are simplified and recoloured, with nonvisual TCP frames retained. The arm length is an illustrative choice.
+Source: https://docs.gentorobotics.ai/zh-CN/resources/downloads/
+Original package SHA-256: d877cfdfb4020331f0d75ef9d1afb8415682b14e9ef833ba958a599af742b4e7
+Model rights remain with the respective authors. No additional licence for reuse is granted here.
