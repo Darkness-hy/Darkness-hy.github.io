@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-20T21:15:49Z",
+  "generatedAt": "2026-12-20T21:20:15Z",
   "source": "assets/skills",
   "count": 5,
   "skills": [
     {
-      "id": "fund-application-ppt",
-      "name": "fund-application-ppt",
-      "title": "项目基金申请风格 PPT 制作规范",
+      "id": "embodied-ai-grant-ppt",
+      "name": "embodied-ai-grant-ppt",
+      "title": "具身智能基金申请 PPT 制作规范",
       "description": "制作、改写和评审人工智能、具身智能与机器人领域的项目基金申请、科研项目申报、项目验收与技术汇报 PPT。覆盖材料梳理、证据地图、项目叙事、页面设计、真实图片与论文图、图表视频、基金申请文案、逐字稿、PowerPoint 实现和定稿验收。Trigger on 项目基金申请、基金本子、项目申报书、项目验收、项目进展汇报、科研 PPT、项目申请风格、人工智能、具身智能、机器人、academic grant presentation、fund proposal slides。",
       "keywords": [
         "人工智能",
@@ -22,8 +22,8 @@
       ],
       "packageType": "instruction-skill",
       "instructionOnly": true,
-      "version": "1.1.0",
-      "href": "library/fund-application-ppt/SKILL.md"
+      "version": "1.2.0",
+      "href": "library/embodied-ai-grant-ppt/SKILL.md"
     },
     {
       "id": "habitat-navmesh",
