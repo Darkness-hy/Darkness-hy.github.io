@@ -1,31 +1,34 @@
 ---
 name: rgb-video-to-sim
-description: 从普通单目 RGB 或 Insta360 等距柱状全景视频恢复轨迹、尺度和空间布局，复核回环与通道连通性，用 Blender、真实 URDF 和 Three.js 制作可切换视角、可操作关节的室内仿真场景，交付 GLB 和离线 HTML。Trigger on RGB video to simulation, SfM, COLMAP, robot lab, Xuzhuang, 实拍反推三维场景、视频重建、机器人数字孪生、第一人称漫游、同机位复核。
+description: 从单目 RGB 或 Insta360 全景视频重建可漫游的三维场景，支持尺度估算、实拍贴图、URDF 关节、门与通道修订、跨楼层电梯和 Web 增量发布。交付 Blender 工程、GLB、离线 HTML 或静态网页。Trigger on RGB video to simulation, panoramic SfM, COLMAP, Xuzhuang Lab, 实拍反推三维场景、全景视频重建、机器人数字孪生、室内漫游、同机位复核。
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
-# 从单目 RGB 与 360° 全景视频重建机器人仿真场景
+# 从单目 RGB 与 360° 全景视频重建可漫游的多楼层场景
 
-先恢复相机在拍摄时走过的路径，再用多帧中的同一点、地面和已知尺寸定位物体。用稀疏几何约束可编辑模型，把机器人换成有来源的 URDF，最后回到原片机位检查。示例成品见 [Xuzhuang Lab](https://hongyuding.site/xuzhuang-lab/)。
+从视频恢复相机走过的路径，用多视角几何约束可编辑模型，再回到拍摄机位检查。需要操作机器人时导入有来源的 URDF。可直接体验[一层大堂](https://hongyuding.site/xuzhuang-lab/lobby/)和[十四层实验室](https://hongyuding.site/xuzhuang-lab/)。
 
-**先识别投影。** 普通透视视频沿用默认流程。已拼接的 360° 等距柱状视频先读第 2.1 节，再按第 3 至 8 节运行。第 10.1 节记录新版场景的尺度来源、验证范围与交付分层。
+**按任务选入口**
 
-**先确定要复现的对象。** 新视频走第 1 至 9 节。没有素材时先跑第 1 节的合成自测。有原版实验室工程包且要重建同一成品时直接走第 10 节。第 11 节内嵌全部通用脚本，下载这一份原始 Markdown 即可提取。网页预览经过排版，请取 [原始 SKILL.md](https://hongyuding.site/skills/library/rgb-video-to-sim/SKILL.md)。
+- 普通透视视频从第 1 节开始。已拼接的 Insta360 全景用第 2.1、2.2 节替换普通抽帧和求解步骤。未提供量尺时看第 4.1 节。
+- 已有场景改门、改通道，先看第 5.1、8.1 节。增添楼层或接入电梯看第 7.1、8.2 节，保留原楼层的坐标和稳定入口。
+- 实验室旧工程见第 10 节，全景实验室和一层大堂分别见第 10.1、10.2 节。导航与接触仿真还要做第 9 节的验证。
+- 下载[原始 SKILL.md](https://hongyuding.site/skills/library/rgb-video-to-sim/SKILL.md)，按第 1 节提取第 11 节的 12 个文件。没有素材时先跑合成自测。
 
-**交付边界。** 通用脚本能解算位姿、计算锚点、构建房间、导入关节、输出两份 GLB 和离线浏览器、生成对照图。房间轮廓、设备身份、点选、材质和遮挡后的结构需要你依据影像和测量逐项确定。合成自测只检查程序。原片、私有工程、第三方网格都不随本文分发。仅凭公开教程无法逐顶点恢复原实验室。
+**交付边界。** 模板提供解算、锚点、房间和关节装配、两份 GLB、离线 HTML、可选网页打包和楼层切换。地标、布局、贴图选帧、资产身份与验收路线要按新素材确定。原片、私有工程和第三方网格不随文分发。合成自测只验证程序。
 
 ## 1. 建立一个可重跑的工作目录
 
 记录源文件散列、镜头切换、物体清单、用户纠正、可用尺寸及精度、可分享范围。至少保留一份只读原片。先确认目标是视觉漫游、运动学演示、导航还是接触动力学。后两类另做第 9 节的试验。不要将估算坐标直接传给实体机器人。
 
-使用 Python 3.12、uv、FFmpeg 和 ffprobe、Blender 5.3、Node.js 22.20 和 npm。将 Blender 可执行文件加入 PATH。macOS 若找不到命令，可在下方脚本开头加入安装目录。在空目录执行下列 Bash 命令。先把 SKILL 指向已审阅的本地 Markdown。两个任务要分开建目录，避免同名输出互相覆盖。
+示例环境使用 Python 3.12、uv、FFmpeg 和 ffprobe、Blender 5.3、Node.js 22.20 和 npm。也可用安装了 bpy 的独立环境运行 build.py，本次合成例用 bpy 5.0.1 验证。将 Blender 可执行文件加入 PATH。macOS 若找不到命令，可在下方脚本开头加入安装目录。在空目录执行下列 Bash 命令。先把 SKILL 指向已审阅的本地 Markdown。若只下载了原文，先运行 `export SKILL="/绝对路径/SKILL.md"`。提取器会检查版本，避免使用缺少全景参数的旧脚本。两个任务要分开建目录，避免同名输出互相覆盖。
 
 ```bash
 set -eu
 # macOS 可取消下一行注释
 # export PATH="/Applications/Blender.app/Contents/MacOS:$PATH"
-export SKILL="$HOME/.codex/skills/rgb-video-to-sim/SKILL.md"
+export SKILL="${SKILL:-$HOME/.codex/skills/rgb-video-to-sim/SKILL.md}"
 test -f "$SKILL"
 mkdir rgb-job
 cd rgb-job
@@ -33,7 +36,9 @@ python3 - "$SKILL" <<'PY'
 import re,sys
 from pathlib import Path
 doc=Path(sys.argv[1]).read_text(encoding="utf8")
-names="solve.py align.py demo.py demo.json robots.py build.py site.mjs walk.js review.py pairs.py annotate.html".split()
+if not re.search(r'(?m)^  version: "1\.2\.0"$',doc.split("---",2)[1]):
+    raise SystemExit("Expected rgb-video-to-sim v1.2.0. Check SKILL before extracting.")
+names="solve.py align.py demo.py demo.json robots.py build.py site.mjs walk.js web.mjs review.py pairs.py annotate.html".split()
 for n in names:
     m=re.findall(r"^### "+re.escape(n)+r"\n\n```\w+\n(.*?)^```$",doc,re.M|re.S)
     assert len(m)==1,n
@@ -84,18 +89,37 @@ ffmpeg -nostdin -i "$VIDEO" -map 0:v:0 -vf 'fps=4,scale=1600:-2' -q:v 2 -start_n
 
 确认原片已经拼接为完整的经纬度全景，水平环绕 360°，垂直覆盖 180°。检查左右边界能否接续，画面顶底是否指向两极。2∶1 宽高比只是线索。双鱼眼原片应先用相机标定完成拼接，已导出的普通取景视频沿用透视流程。保留地平线校正和防抖设置。不要把同一时刻裁出的多个视角当成多处相机中心。
 
-在空白工作目录提取第 11 节文件后，将 VIDEO 指向源片，使用下面的命令代替第 2、3 节的普通抽帧与求解命令。这里用 4 Hz 采样后取偶数帧，anchors.json 中的 fps 填 2。需要精确同步时另存原始 PTS。
+在空白工作目录提取第 11 节文件后，将 VIDEO 指向源片，保留第 2 节的源片散列与视频流检查，使用下面的命令代替普通抽帧与求解命令。这里用 4 Hz 采样后取偶数帧，anchors.json 中的 fps 填 2。默认示例为 2048 × 1024，可按细节和内存预算调整，例如大堂使用 2304 × 1152。需要精确同步时另存原始 PTS。
 
 ```bash
 mkdir sm
-ffmpeg -i "$VIDEO" -vf "fps=4,select='not(mod(n,2))',scale=2048:1024" -fps_mode passthrough -start_number 0 -q:v 2 sm/s%06d.jpg
+ffmpeg -nostdin -i "$VIDEO" -map 0:v:0 -vf "fps=4,select='not(mod(n,2))',scale=2048:1024" -fps_mode passthrough -start_number 0 -q:v 2 sm/s%06d.jpg
 .venv/bin/python solve.py --pano
 ```
 
 - 这条分支使用 pycolmap 4.2.1 的 EQUIRECTANGULAR 模型。可在运行前把共享二值掩码保存成 mask.png，尺寸与抽帧一致。结合现场内容屏蔽三脚架、拍摄者和极区，不能把有效地面地标全部抹掉。
 - 标注时使用完整全景坐标。以图像左上角为原点，首像素中心是 (0.5, 0.5)。第 11 节 align.py 按经纬度反投影，允许相机后方的点参与三角化，跨接缝的水平误差按最短距离计算。近极点还应比较两条单位射线的夹角。
 - pairs.py 把球面照片投到与 Blender 相同的前向透视相机上，默认水平视场为 90°。查看侧方或后方时，必须同时旋转原图的采样射线与虚拟相机。可在前后方向各取一张验证左右是否镜像。门牌、标志墙等平面贴图要逐像素投影世界平面上的点，避开反光、运动人物和遮挡。记录来源帧、平面边界和分辨率。
-- 先用顺序匹配建图。返回门口、重复经过电梯等位置要人工确认跨时段的同一地标，在数据库副本中增加回环匹配并重新平差。对相似门扇和镜面反射检查误匹配。分别保存原始解与漫游校正解，标明校正区间和位移。第 11 节模板不自动判断重访位置。
+
+### 2.2 识别回环并复核接缝
+
+长路线经过相同门口两次时，先保留第 2.1 节的顺序解。以下第一条命令只生成候选，可在顺序解目录运行。它对全景中段做低分辨率高通滤波，用水平循环相关比较不同朝向。默认相隔至少 16 个样本，每帧最多保留 3 组，按分数排序。长片可按路线分段，候选比较的计算量随帧数平方增长。
+
+```bash
+.venv/bin/python solve.py --pano --suggest-loops --gap 16
+head loop-candidates.tsv
+```
+
+逐对看两帧中的固定地标、侧墙和转角，排除镜像、相邻同款门及不同楼层。把确认过的两列文件名写入 `verified.txt`，每行如 `s000015.jpg s000278.jpg`，去掉分数。另建工作目录，复用同一组 sm、掩码、脚本和环境，在新目录执行以下命令。未找到可信的跨时段对应时保留顺序解。
+
+```bash
+.venv/bin/python solve.py --pano --loop-pairs verified.txt > solve.log 2>&1
+```
+
+脚本将额外的帧对送入描述子匹配和两视几何验证，再进行增量建图与束调整。对照两次的注册范围、重访门口相对位置、留出角点和轨迹连续性。全景解的 sfm.json 分别记录以下统计。
+
+- `p50_p95_px` 对三维点的平均重投影误差取分位数。`observations_wrap_px_p50_p95` 对每条二维观测等权，水平差取 `(Δu+W/2) % W − W/2`。
+- `edge_64px_count` 和 `edge_64px_p50_p95` 单列左右各 64 px 的接缝带。无观测时分位数为 null。接缝异常先看拼接错位和动态遮挡。两组像素统计都不能直接换算为米。
 
 ## 3. 从相邻 RGB 帧求相机和稀疏深度
 
@@ -104,6 +128,8 @@ ffmpeg -i "$VIDEO" -vf "fps=4,select='not(mod(n,2))',scale=2048:1024" -fps_mode 
 cat sfm.json
 ```
 
+下列内参和匹配参数适用于普通透视画面。全景分支固定经纬度投影，每帧最多 1450 个特征，顺序重叠 5 帧，不启用二次间隔匹配。
+
 有合理的水平视场角 θ 时用 `f0 = w / (2 tan(θ/2))`，单位像素，作为脚本的第一个参数。实验室的 1600×900 帧使用 `.venv/bin/python solve.py 710`。只选一种命令。未知时默认 1.1 倍图宽，宽角素材可能需要换初值。每次重跑用新目录，输入帧、数据库和重建要成套保存。
 
 1. 用 SIMPLE_RADIAL 共享内参 [f,cx,cy,k]，主点初值在图像中心。对归一化坐标 x,y，像素为 `(cx,cy)+f(1+k(x²+y²))(x,y)`。强鱼眼或明显多项畸变须换对应相机模型，并同步改反投影和对照脚本。
@@ -111,7 +137,7 @@ cat sfm.json
 3. 增量加入相机，用已有三维点对新帧做绝对位姿估计。局部和全局光束法平差反复优化相机、内参和点，使各帧中的投影尽量靠近观测。脚本设置初始三角化角 6°、过滤角 1°，保留两视图轨迹。它们是该镜头的起始参数。
 4. 读 solve.log 的连通分量及 sfm.json 中的注册率、缺帧、点数、观测数、轨迹长度和点误差分位数。脚本只取注册帧最多的分量。分别检查开头、结尾和关键工位。相邻帧全齐也可能发生重复纹理错位或长距离漂移。
 
-**输出约定。** solve.npz 内的 T 是抽帧号，C 是世界坐标相机中心，R 是世界到相机的旋转，P 是稀疏点。RGB、E、N 分别是点色、各点的平均重投影误差和观测数。`Xcam=R(X−C)=RX+t`，所以 `C=−Rᵀt`。相机局部轴朝右、下、前。匹配点随相机平移产生视差，三角化后 `Xcam.z` 就是推算的深度。没有测量每个像素的深度，也没有用单帧网络猜距离。参见 [COLMAP 坐标与误差定义](https://colmap.github.io/format.html) 和 [相机模型](https://colmap.github.io/cameras.html)。
+**输出约定。** solve.npz 内的 T 是抽帧号，C 是世界坐标相机中心，R 是世界到相机的旋转，P 是稀疏点。RGB、E、N 分别是点色、各点的平均重投影误差和观测数。`Xcam=R(X−C)=RX+t`，所以 `C=−Rᵀt`。相机局部轴朝右、下、前。匹配点随相机平移产生视差，透视相机的轴向深度为 `Xcam.z`，全景射线距离用 `‖Xcam‖`。没有测量每个像素的深度，也没有用单帧网络猜距离。参见 [COLMAP 坐标与误差定义](https://colmap.github.io/format.html) 和 [相机模型](https://colmap.github.io/cameras.html)。
 
 **停止条件。** 缺关键机位、相机跳墙、转弯处内参异常、重投影误差随半径变化时，先检查镜头模型、帧顺序、动态区域和视差。提高采样或加入经过核实的回环匹配。互不相连的分量须用分布良好的公共控制点估计各自的相似变换，用留出点验算。不能靠拼接数组对齐。模板要求输入连续，将不连续轨迹拆成独立段后再构建。
 
@@ -137,12 +163,30 @@ cat sfm.json
 
 运行 `.venv/bin/python align.py > alignment.log`，核对各观测误差、夹角、地板残差和 check 的长度差。结果保存到 metric.npz 和 track.json。后者的 marks 是世界坐标地标，raw 是几何复核用的原始位姿，path 是展示用的平滑轨迹。
 
-- 对像素先用 cam_from_img 去畸变。单位世界射线 `d = normalize(Rᵀ [x,y,1])`。多视角求同一点时，令 `Hᵢ = I − dᵢ dᵢᵀ`，解 `(Σ Hᵢ) X = Σ Hᵢ Cᵢ`，即最小化点到各射线的距离平方和。脚本拒绝最好一对夹角仍小于 2°、病态矩阵或相机后方的解。若单次人工点选误差远大于同批观测，回原图复点并用留出视角验证，不能靠删掉高误差项美化结果。
+- 透视像素先用 cam_from_img 去畸变。单位世界射线 `d = normalize(Rᵀ [x,y,1])`。多视角求同一点时，令 `Hᵢ = I − dᵢ dᵢᵀ`，解 `(Σ Hᵢ) X = Σ Hᵢ Cᵢ`，即最小化点到各射线的距离平方和。脚本拒绝最好一对夹角仍小于 2°、病态矩阵或位于透视相机后方的解。全景改用第 2.1 节的单位球射线与环绕误差。若单次人工点选误差远大于同批观测，回原图复点并用留出视角验证，不能靠删掉高误差项美化结果。
 - 用地面点做 SVD，最小奇异值对应的法向朝向相机一侧，作为 +Z。把 x_axis 两点连线投到水平面得 +X，+Y=Z×X。原点 O 为 x_axis 第一点在地面的投影。B 的三行为 X、Y、Z。`s = 已知长度 / 两端重建距离`。点和相机中心均用 `X′=s B(X−O)`，世界到相机旋转用 `R′=R Bᵀ`。检查 det(B)=+1。不要对旋转乘尺度。
 - 已知平面高度 h 时，on_plane 的格式为 [帧号,u,v,h_米]。在统一后的世界中用 `X=C+d(h−Cz)/dz`。一般平面 `n·X=b` 时参数为 `(b−n·C)/(n·d)`。近乎平行、交点在背后或高度来源不明时改用多视角。用桌面高度定位底座接触点，用地面高度定位桌腿，不能把顶端像素垂直投到地板。
-- 复核时用 `x=R′(X′−C′)`，只取 z 正的点，经相同镜头函数投回原片。检查未参与标注的机位。把实测值分别加减其测量不确定度，像素坐标逐点扰动 ±1 至 2 px 重算，报告对象位置变化范围。远距离或小夹角通常更敏感。
+- 复核时用 `x=R′(X′−C′)`，透视镜头只取 z 正的点，全景保留全部可见方向，经相同镜头函数投回原片。检查未参与标注的机位。把实测值分别加减其测量不确定度，像素坐标逐点扰动 ±1 至 2 px 重算，报告对象位置变化范围。远距离或小夹角通常更敏感。
 
 **没有清晰地面时的方向估计。** 实验室原工程沿用正交墙假设。每隔 3 帧用 OpenCV LSD 提取长于 95 px 的线段，将两端反投影为世界射线，叉乘归一化得到平面法向 L。初始 Z 为 `−mean(R[:,1,:])` 的单位向量，X 取首尾相机中心差的水平分量。每条线选与法向点积绝对值最小的主轴，优化旋转向量使这些点积趋零。用 SciPy least_squares 和 Cauchy 损失，f_scale 按 0.08、0.04、0.015、0.006 细化。检查长墙、窗框与立柱，斜墙保留。此法只定方向，地面高度、原点和尺度仍要另求。
+
+### 4.1 只有画面时怎样标注尺度
+
+找能跨多个视角定位的刚性边界，如门洞两侧固定门框。用视觉估计的长度填 `reference`，保留估计依据。闸机间距、门高、相机离地高度可帮助识别明显不合理的比例。来自同一个估计尺度的尺寸不能互作独立量尺。若连参考长度也无法合理推断，先交付相对坐标，暂缓米制导出。
+
+把以下字段合并到 anchors.json。示例的时间关系只适用于第 2.1 节的采样约定。用自己的地标替换示例，保留原来的 floor、x_axis 和 pixels。
+
+```json
+{
+  "basis": "estimated",
+  "reference": ["left_jamb", "right_jamb", 1.08],
+  "assumption": "按固定门框净宽估算，并与闸机和相机高度对照",
+  "independent_measurements": 0,
+  "sampling": "2 Hz, nominal t = T/2, approximate source center = T/2 + 0.125 s"
+}
+```
+
+align.py 将依据、换算系数及可选字段写入 track.json。图纸、说明和导出的尺寸表同步标注“约，按画面估算，绝对精度未知”。跟随机位可以平滑或避障。同机位对照始终用 raw，并保留帧号与原始时间的对应关系。
 
 ## 5. 从稀疏点恢复可编辑布局
 
@@ -184,6 +228,14 @@ PY
 
 **从体块做到展示级。** 先用灰模完成第 8 节对照，依次锁定轮廓、遮挡和接触，再细化。工位拆出台面、横梁、腿、脚轮和线槽。窗框、吊顶、灯板、显示器边框、柜缝与通风格栅按照片重复间距实例化。桌腿和横梁用真实截面，边缘做毫米级倒角，线缆用少量带半径的曲线。用灰色漫反射测试明暗，分开处理喷涂金属、拉丝金属、塑料、布和玻璃。粗糙度以同机位反光宽度为依据。给静态几何烘焙接触阴影或顶点色，能运动的连杆不烘进固定阴影。GLB 不能直接承载全部 Blender 着色节点，需烘焙并重新载入检查。模板只含基础材质和灯光，这些精修步骤需按场景实现。
 
+### 5.1 实拍材质与门扇修订
+
+**实拍材质。** 解算帧可缩小，最终贴图从对应原尺寸帧采样。为每块平面记录源帧号、原图尺寸、四角世界坐标、裁切范围和目标分辨率。按纹理像素中心插值世界点，变换到源相机，再按对应镜头投影。全景水平方向循环取样，垂直方向限制在两极之间。同一平面可从多帧采样。先用投影距离和表面朝向筛选，再按深度遮挡和清晰度取舍。拼接时校正重叠区曝光，将接缝移到低纹理处，避免在文字和门框上混合。优先选正视、无遮挡、反光少的帧，另用斜视机位检查左右、缩放、接缝和边缘重影。保留能独立移动的门扇和拉手，避免把旧门影烘焙在背景上。
+
+**用户指定开门状态时**，记录对应时刻或明确的修订要求。固定门框和墙体，按每扇门自己的铰链转动。若闭门中心为 C、铰点为 H，则新中心为 `H + Rz(θ)(C−H)`。先用视频确认两侧转向及开启角，拉手随门一起变换。区分固定在一个时刻的场景与可交互开合的门。
+
+同步修改碰撞边界、可通行区域、平面图与回放。分别检查门扇、拉手和门槛。回放避让只改 path，记录改动区间和最大位移。还要沿浏览器实际使用的插值曲线复核，防止样本之间穿门。若门外只有远景贴图，把步行边界设在已建模区域末端。
+
 ## 6. 用真实 URDF 构建机器人与外置相机
 
 先建资产表。记录用户确认的系列、未确认的子型号、源仓库和固定提交、许可证、文件 SHA-256、变体、底座轴、工具与颜色。优先用已提供的原始描述和厂商模型。禁止用外观相近的通用机器人冒充已确认型号。缺某版本时明确标为替代。公开分发前单独核对模型、纹理和派生网格的权限。
@@ -224,9 +276,38 @@ node site.mjs
 - 自由漫游采用 YXZ，移动鼠标向右减 yaw，向上增 pitch，俯仰限幅。W 沿水平前向，D 右移，斜向归一化，乘帧间秒数。单击申请 Pointer Lock，无需持续按键拖动。Esc 释放，失焦清空按键。禁用锁定时用方向键。上方菜单与 1 至 9 切换机位。
 - 模板的墙体单射线只防正向穿墙。完整展示版用墙、桌、设备的简化碰撞体，按角色半径膨胀，按身高筛选，扫掠每步并沿接触面滑动。跟随轨迹逐帧检查，碰撞后修正路径或切换到明确标示的展示模式。若需要平移升降、开顶、自动跟随或手机操作，加入独立模式、屋顶开关、轨迹播放和双触控区。移动设备与桌面分别验收。
 
+### 7.1 按楼层打包网页与接入电梯
+
+`node site.mjs` 保留离线单文件。要另做静态站，在每个楼层各自的工作目录里执行以下命令。需要内嵌资源、未经其他网格压缩的 Blender GLB。站点通过 HTTP 或 HTTPS 提供文件，.bin 按原始字节发送，浏览器会自行解开 gzip。
+
+```bash
+npm install --save-exact meshoptimizer@1.3.0
+node site.mjs --web
+```
+
+web.mjs 对适合压缩的缓冲区做 Meshopt 编解码并逐字节核对，保留贴图数据。输出 web/index.html、按内容散列命名的程序和模型。更换楼层关联只需重新打包受影响的页面。先部署新版资源，再替换引用它们的入口，保留仍在使用的旧版文件便于回退。
+
+**楼层关联。** 分别重建的楼层各用自己的坐标系。先确认梯号、左右关系和可通行落点。将每部梯门外面向走廊的步行机位写入 layout.json 的 views，重新导出，在 GLB 中核对相机节点名。把下列两段分别存为两个工作目录里的 lifts.json，再各运行一次 `node site.mjs --web`。将生成的两个 web 目录内容分别放入同一站点的 lobby/ 和 lab/。
+
+一层的 lifts.json
+
+```json
+[{"id":"A","view":"View01","to":"../lab/","label":"14F 实验室"}]
+```
+
+十四层的 lifts.json
+
+```json
+[{"id":"A","view":"View02","to":"../lobby/","label":"1F 大堂"}]
+```
+
+- id 是两层共用的梯号。view 是本层机位，to 是另一层的相对目录。可为不同电梯追加记录。每个 id 在本层只出现一次。没有 lifts.json 时不显示乘梯控件。
+- 基础模板按距机位 1.5 个场景单位内的最近落点显示按钮，按 L 或点击后可选层或取消。到站按梯号定位并清除一次性链接参数。启动本地静态服务器，在两个方向测试。若墙后或相邻梯也会触发，收窄触发区或加入视线遮挡检查。
+- 真实楼宇可将触发区改为电梯厅多边形，对门面和呼梯面板做射线检测。进梯时暂停轨迹、释放鼠标并清空移动输入。载入目标层后先放到同号梯门前的可行走点，开门后恢复步行。处理取消、重试、浏览器返回和减少动态效果。基础模板演示双层连接和开关门过渡，徐庄站点另有三维轿厢、楼层显示和触控摇杆。
+
 ## 8. 复核和交付
 
-**几何对照。** 在真实视频任务的工作目录运行。review.py 在内存中切回未平滑机位，抽最多十个位置，输出 PNG。pairs.py 给原视频去畸变，拼出原片、半透明叠加和渲染三栏。检查关键工位时可把 indices 换成 T 数组中的行索引。不要在合成自测中伪造原片。
+**几何对照。** 在真实视频任务的工作目录运行。review.py 在内存中切回未平滑机位，抽最多十个位置，输出 PNG。pairs.py 对透视图去畸变或对全景图取同向透视视图，拼出原片、半透明叠加和渲染三栏。检查关键工位时可把 indices 换成 T 数组中的行索引。不要在合成自测中伪造原片。
 
 ```bash
 blender -b Room.blend --python-exit-code 1 -P review.py
@@ -259,16 +340,22 @@ done
 1. 解算层记录注册帧、分量、点数、E 均值与 P50/P95、N、焦距、畸变。`mean(E)` 对三维点等权。它是参与求解的特征的图像残差，不能直接换算成绝对定位精度。
 2. 布局层留出未参与布置的角点和长度。按墙角、桌沿、底座、末端和门洞分别报重投影中位数、P95 及最大偏差帧。物体评估只用可见部分。实际长度误差为 `||A′−B′||−L实测`。没有实测时明确写“绝对精度未知”。把交付容差与用途绑定，不能把示例数字当统一门槛。
 3. 资产层核对全部 mesh 引用、连杆和关节数量。逐个改变独立 q，检查主从关节、末端方向、限位和回零。用独立 FK 实现复算初始与扰动后矩阵。验证 GLB 错误和警告、Blender 回读、相机数、材质和开顶差异。将高精度源、优化展示网格和碰撞代理分开保存。
-4. 交互层禁网打开 HTML，检查控制台、机位、WASD、左右上下、Esc、失焦、分辨率变化、关节和初始姿态。带手机支持时实测竖横屏。获得发布授权后再上线。从公共 URL 无缓存重新下载，对比散列和页面功能。交叉审查时由另一位 Agent 或审阅者单独依据参考帧复核布置、机器人清单和运动方向，再由构建者逐项回归。
+4. 交互层禁网打开离线 HTML，检查控制台、机位、WASD、左右上下、Esc、失焦、分辨率变化、关节和初始姿态。带手机支持时实测竖横屏。获得发布授权后再上线。从公共 URL 无缓存重新下载，对比散列和页面功能。交叉审查时由另一位 Agent 或审阅者单独依据参考帧复核布置、机器人清单和运动方向，再由构建者逐项回归。
 
-交付可编辑工程、两份 GLB、漫游页、运行脚本和锁文件、资产来源、测量与假设、授权范围内的对照图、验证记录及已知问题。对生成文件计算 SHA-256。在另一目录从交付包重建成功后，清理任务自身的抽帧、数据库副本、缓存、预览和备份。保留原片及无法重算的手工标注、模型与配置。对照图含原片，只在授权范围内分享。
+交付可编辑工程、两份 GLB、漫游页、运行脚本和锁文件、资产来源、测量与假设、授权范围内的对照图、验证记录及已知问题。对生成文件计算 SHA-256。若需清理中间文件，先在另一目录从交付包重建，确认哪些文件可重新生成。保留原片及无法重算的手工标注、模型与配置。对照图含原片，只在授权范围内分享。
 
 ### 8.1 复核没有走过的通道
 
 1. 按房间、门洞、转角和电梯厅列出预期连通关系。从两端转头查看同一段空间，核对墙线、顶灯、地板和门框。把没走过但能看到的通道列入检查。对只能看见的关闭门扇保留门体，标明门后空间未知。
 2. 在 Blender 和重新导入的 GLB 中，分别沿通路中心及两侧、不同高度检查遮挡，向下查连续地面，带顶模型再向上查顶棚。记录射线高度、间隔、覆盖宽度和命中物体。去顶模型单独处理。将碰撞边界、俯视地图与相机切换的可行走范围同步更新。
 3. 用真实浏览器按键双向通过，分别进入门洞和转角，禁用穿墙飞行。检查手机摇杆、关节、复位、时间条、缩放及关节从动关系。通过采样不代表已验证整个人体或机器人包络。
-4. 公开站与本地对照版分别打包。检查导出物中的实拍贴图、可识别人员、显示器、授权和源文件路径。向公开站只提交获准发布的静态资产。验证模型解码、网页请求和线上版本号。归档源片、参数、原始轨迹、版本锁、来源与许可，先试解压并校验摘要，再清掉派生帧、缓存及重复构建物。
+4. 公开站与本地对照版分别打包。检查导出物中的实拍贴图、可识别人员、显示器、授权和源文件路径。向公开站只提交获准发布的静态资产。验证模型解码、网页请求和线上版本号。归档源片、参数、原始轨迹、版本锁、来源与许可，试解压并校验摘要。
+
+### 8.2 增量发布与跨层验收
+
+1. 区分建图掩码与交付贴图。前者只控制特征提取。根据本次获准发布的范围处理材质，要求保留原始细节时按图像索引和名称比较 GLB 与压缩包中各嵌入图片的字节摘要。公开清单和本地含原片的对照包分开管理。
+2. 逐梯检查上行和下行。记录出发楼层、梯号、目标楼层、到站位置、朝向与能否步行离开。覆盖桌面按键、触屏点选、取消、重复乘梯、退出指针锁、加载失败和后退。旧入口、固定视角、机器人关节和回放路线也要回归。
+3. 按变更清单发布。记录入口、脚本、模型的 SHA-256 和版本。区分冷加载、已校验缓存与本地模拟测试，未完整下载的资源单列。不同楼层以梯号连接只能证明交互可达，不能据此推算层高、井道位置或实体机器人的跨层导航能力。
 
 ## 9. 扩展为导航或接触仿真
 
@@ -339,7 +426,7 @@ blender -b ../Scene/Lab.blend --python-exit-code 1 -P validate_blend.py
 
 要重跑原版 SfM，在另一份工作副本且有上述 sm 时执行 `.venv/bin/python sfm.py sm map.db sparse`。核实最大分量目录，按需调整 axes.py 的 sparse/0，再运行 `.venv/bin/python axes.py`。以共同帧号配对新旧相机中心，取分布全程的部分点解正尺度、无镜像的 Sim(3)，对留出帧检查位置和方向差。把新解映入原工程坐标并复核地面后才能重建 track.py 路径。直接替换 solve.npz 会让已编辑物体与相机错位。
 
-### 10.1 徐庄实验室全景扩展版
+### 10.1 徐庄十四层实验室全景扩展版
 
 [进入门外走廊](https://hongyuding.site/xuzhuang-lab/#corridor) · [查看天机 Marvin Pro](https://hongyuding.site/xuzhuang-lab/#MarvinPro) · [俯视布局](https://hongyuding.site/xuzhuang-lab/#overview)
 
@@ -348,6 +435,14 @@ blender -b ../Scene/Lab.blend --python-exit-code 1 -P validate_blend.py
 - 对照去程和回程发现，只按拍摄者经过的轨迹铺设地面会遗漏实验室两扇门之间的横廊。补齐地板、顶棚和外侧墙线后，从两个方向检查开口，并核对侧廊、办公室、会议室和电梯厅。保留原始位姿，末段约四秒的回放沿 X 轴最多校正约 0.55 米。
 - 新版包含 11 个场景机位、12 台机器人和 210 个独立关节。天机采用[厂商提供的模型](https://docs.gentorobotics.ai/zh-CN/resources/downloads/)，M6-696 为展示配置，实机臂长未独立确认。保留工具坐标系，缺失的占位网格单独处理。核对双臂和夹爪的初始姿态、上下限以及从动指的位移。
 - 公开版提供三维漫游、拍摄路径与关节操作。原片及实拍对照保留在本地。第 10 节的旧工程命令复现早期版本。通用脚本需要为每条新视频重新提供地标、布局、资产和验收路线。
+
+### 10.2 徐庄一层大堂与双向乘梯
+
+[一层电梯厅](https://hongyuding.site/xuzhuang-lab/lobby/#lift) · [十四层电梯厅](https://hongyuding.site/xuzhuang-lab/#lobby) · [双开大门](https://hongyuding.site/xuzhuang-lab/lobby/#door)
+
+- 一层另用约 148.75 秒的 3840 × 1920 等距柱状视频，以 2 Hz 抽样、2304 × 1152 解算。项目版使用每帧最多 2300 个 SIFT 特征、顺序重叠 6 帧并加入回环。注册 298/298 帧，得到 66,047 个稀疏点。384,298 个观测的环绕残差中位数为 0.794 px，P95 为 2.710 px。每个重建单位约 1.60 米，按门洞、闸机和相机高度估计，无独立量尺。通用模板的参数与候选筛选不同，点数会有差异。
+- 保留 71 处实拍投影，选 19 个机位做原片、叠图与渲染对照。中央两扇玻璃门采用约 82.5 秒的状态，各向内开约 89°。在 Blender 和两份回读 GLB 中分别检查 15 条纵线、6 个高度，逐份通过 90 条射线。仅调整 13 个回放样本，最大位移约 0.345 米。
+- A 至 E 梯按梯号匹配，两层共 10 个到站位置。点左上角电梯图标或按 L 前往电梯厅，再点梯门或按 L 选层。轿厢内部与运行时间为模拟。公开模型保留一层 74 张和十四层 44 张嵌入图片，原始视频与全景帧库留在本地。
 
 ## 11. 可提取的通用实现
 
@@ -365,12 +460,52 @@ frames = sorted(Path("sm").glob("s*.jpg"))
 assert all(x.name==f"s{i:06d}.jpg" for i,x in enumerate(frames))
 assert len(frames) >= 6, "Check input frames"
 h,w = cv2.imread(str(frames[0])).shape[:2]
-pano = "--pano" in sys.argv[1:]
-f = float(sys.argv[1]) if not pano and len(sys.argv)>1 else 1.1*w
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument("focal",nargs="?",type=float)
+parser.add_argument("--pano",action="store_true")
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument("--suggest-loops",action="store_true")
+mode.add_argument("--loop-pairs",type=Path)
+parser.add_argument("--gap",type=int,default=16)
+args=parser.parse_args()
+pano=args.pano
+if pano and args.focal is not None: parser.error("Panoramas do not take a focal length")
+if args.suggest_loops and (not pano or args.gap<1): parser.error("Use --pano and a positive --gap")
+f=args.focal if args.focal is not None else 1.1*w
 model = "EQUIRECTANGULAR" if pano else "SIMPLE_RADIAL"
 if pano and w != 2*h:
     raise ValueError("Use a stitched full 2:1 equirectangular panorama")
 assert all(cv2.imread(str(x),0).shape == (h,w) for x in frames)
+if args.suggest_loops:
+    # Compare distant views, allowing horizontal wraparound and changes of yaw.
+    desc=[]
+    for file in frames:
+        x=cv2.resize(cv2.imread(str(file),0),(96,48),interpolation=cv2.INTER_AREA)[9:36].astype("f")
+        x-=cv2.GaussianBlur(x,(0,0),2)
+        desc.append(x/max(1.,np.linalg.norm(x)))
+    F=np.fft.rfft(np.stack(desc),axis=-1)
+    out=[]
+    for i in range(len(F)-args.gap):
+        j=i+args.gap
+        corr=np.fft.irfft((F[j:]*F[i].conj()).sum(axis=1),n=96,axis=1)
+        scores=corr.max(axis=1)
+        kept=[]
+        for k in np.argsort(-scores):
+            if scores[k]<=0: break
+            if any(abs(k-q)<4 for q in kept): continue
+            kept.append(k)
+            out.append((float(scores[k]),frames[i].name,frames[j+k].name))
+            if len(kept)==3: break
+    with open("loop-candidates.tsv","x") as f0:
+        for score,a,b in sorted(out,reverse=True): print(a,b,f"{score:.4f}",sep="\t",file=f0)
+    print(len(out),"candidates, review before matching")
+    sys.exit(0)
+if args.loop_pairs:
+    names={x.name for x in frames}
+    rows=[line.split() for line in args.loop_pairs.read_text().splitlines() if line.strip()]
+    if not rows or any(len(row)!=2 or len(set(row))!=2 or not set(row)<=names for row in rows):
+        raise ValueError("Expected two distinct sm filenames per line, without scores")
 assert not any(Path(n).exists() for n in ["map.db","sparse","solve.npz"]), "Use a fresh run folder"
 Path("sparse").mkdir()
 r = p.ImageReaderOptions(camera_model=model, camera_params=f"{w},{h}" if pano else f"{f},{w/2},{h/2},0")
@@ -387,6 +522,9 @@ m = p.FeatureMatchingOptions(num_threads=6)
 m.sift.max_ratio = .81
 p.match_sequential("map.db",matching_options=m,device=p.Device.cpu,
     pairing_options=p.SequentialPairingOptions(overlap=5 if pano else 9,quadratic_overlap=not pano))
+if args.loop_pairs:
+    extra=p.ImportedPairingOptions(match_list_path=str(args.loop_pairs))
+    p.match_image_pairs("map.db",matching_options=m,pairing_options=extra,device=p.Device.cpu)
 o = p.IncrementalPipelineOptions(num_threads=6,min_model_size=6,
     ba_global_frames_ratio=1.22,ba_global_points_ratio=1.22,ba_global_max_num_iterations=25,
     ba_local_max_num_iterations=15,ba_global_max_refinements=2,extract_colors=True)
@@ -422,6 +560,23 @@ report = dict(camera_model=model,component=int(k),frames=len(frames),registered=
  missing=sorted(set(range(len(frames)))-set(map(int,T))),cam=cam.tolist(),
  mean_point_px=float(E.mean()),p50_p95_px=np.percentile(E,[50,95]).tolist(),
  median_track=float(np.median(N)),observations=int(N.sum()))
+if pano:
+    # Weight individual image observations, including the longitude seam.
+    errors=[]; edge=[]
+    for im in ims:
+        seen=[p2 for p2 in im.points2D if p2.has_point3D()]
+        if not seen: continue
+        uv=np.array([p2.xy for p2 in seen])
+        xyz=np.array([rec.points3D[p2.point3D_id].xyz for p2 in seen])
+        x,y,z=(im.cam_from_world()*xyz).T
+        u=w*(.5+np.arctan2(x,z)/(2*np.pi))
+        v=h*(.5+np.arctan2(y,np.hypot(x,z))/np.pi)
+        err=np.hypot((u-uv[:,0]+w/2)%w-w/2,v-uv[:,1])
+        errors.extend(err)
+        edge.extend(err[(uv[:,0]<64)|(uv[:,0]>=w-64)])
+    assert len(errors)==report["observations"] and np.isfinite(errors).all()
+    report.update(observations_wrap_px_p50_p95=np.percentile(errors,[50,95]).tolist(),
+                  edge_64px_count=len(edge),edge_64px_p50_p95=np.percentile(edge,[50,95]).tolist() if edge else None)
 Path("sfm.json").write_text(json.dumps(report,indent=2))
 print(report)
 ```
@@ -512,6 +667,10 @@ for g in np.split(np.arange(len(T)),np.where(np.diff(T)>1)[0]+1):
 Q /= np.linalg.norm(Q,axis=1)[:,None]
 out=dict(model=model,wh=wh.tolist(),cam=cam.tolist(),fps=cfg["fps"],T=T.tolist(),marks=marks,
          raw=raw,path=np.c_[C,Q].tolist(),reference=cfg["reference"],basis=cfg["basis"])
+out.update(unit="estimated meters" if cfg["basis"]=="estimated" else "meters",
+           meters_per_sfm_unit=float(scale))
+for field in ("assumption","independent_measurements","sampling"):
+    if field in cfg: out[field]=cfg[field]
 Path("track.json").write_text(json.dumps(out,ensure_ascii=False))
 print(marks)
 ```
@@ -819,19 +978,33 @@ for(let n of ["Open","Room"]){
   if(j.nodes.some(o=>o.name==="Roof")!==(n==="Room"))throw Error("Roof mismatch")
   all[n]=b
 }
-const code=await build({entryPoints:["walk.js"],bundle:true,write:false,minify:true,
+const web=process.argv.includes("--web")?await import("./web.mjs"):null
+const tour=web?await web.prepare(all.Room):null
+const code=await build({define:{__TOUR__:JSON.stringify(tour)},entryPoints:["walk.js"],bundle:true,write:false,minify:true,
   format:"iife",legalComments:"inline",charset:"utf8"})
 const js=code.outputFiles[0].text.replace(/<\/script/gi,"<\\/script")
+const script=web?'<script src="./'+web.emit("tour",".js",code.outputFiles[0].contents)+'"></script>':
+  '<script id="model" type="application/octet-stream">'+all.Room.toString("base64")+'</script><script>'+js+'</script>'
 const html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Room</title><style>body{margin:0;background:#142025;color:#eee;font:14px system-ui}
+<title>Room</title><link rel="icon" href="data:,"><style>body{margin:0;background:#142025;color:#eee;font:14px system-ui}
 nav{position:fixed;left:16px;top:16px;background:#152329ed;border-radius:10px;padding:14px;max-width:85vw}
-select,input{max-width:38vw}canvas{display:block;touch-action:none}</style>
+select,input{max-width:38vw}canvas{display:block;touch-action:none}
+button,dialog{background:#17322e;color:white;border:1px solid #83ceb5;padding:12px 18px;border-radius:12px}
+button{cursor:pointer}dialog::backdrop{background:#0007}
+#call{position:fixed;bottom:8%;left:50%;transform:translateX(-50%)}
+#cover{position:fixed;inset:0;pointer-events:none}
+#cover:before,#cover:after{content:"";position:absolute;inset:0 50% 0 0;background:linear-gradient(95deg,#4e4237,#ad927d,#766150);transition:transform .48s ease}
+#cover:after{inset:0 0 0 50%}#cover.open:before{transform:translateX(-101%)}#cover.open:after{transform:translateX(101%)}
+@media(prefers-reduced-motion:reduce){#cover:before,#cover:after{transition:none}}
+</style>
 <nav><span id="state">Loading</span> <select id="cam"></select>
 <select id="j" hidden></select> <input id="q" hidden type="range" step="any"></nav>
 <!-- ${fs.readFileSync(new URL('../LICENSE',import.meta.resolve('three')),"utf8")} -->
-<script id="model" type="application/octet-stream">${all.Room.toString("base64")}</script>
-<script>${js}</script>`
-fs.writeFileSync("Walk.html",html)
+<button id="call" hidden></button>
+<dialog id="panel" aria-label="选择楼层"><button id="go"></button> <button id="cancel">取消</button></dialog>
+<div id="cover" hidden></div>
+${script}`
+fs.writeFileSync(web?"web/index.html":"Walk.html",html)
 ```
 
 ### walk.js
@@ -842,9 +1015,27 @@ import * as T from "three"
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js"
 const $=id=>document.getElementById(id)
 async function start(){
- const data=Uint8Array.from(atob($("model").textContent),x=>x.charCodeAt(0))
- $("model").remove()
- const {scene:s,cameras}=await new GLTFLoader().parseAsync(data.buffer,"")
+ const tour=__TOUR__
+ const loader=new GLTFLoader()
+ let data
+ if(tour){
+   const {MeshoptDecoder}=await import("three/addons/libs/meshopt_decoder.module.js")
+   loader.setMeshoptDecoder(MeshoptDecoder)
+   const res=await fetch(tour.file,{cache:"force-cache"})
+   if(!res.ok)throw Error("HTTP "+res.status)
+   let count=0
+   const stream=res.body.pipeThrough(new TransformStream({transform(chunk,ctrl){
+     count+=chunk.length
+     $("state").textContent="载入场景 "+Math.floor(100*count/tour.length)+"%"
+     ctrl.enqueue(chunk)
+   }})).pipeThrough(new DecompressionStream("gzip"))
+   data=await new Response(stream).arrayBuffer()
+   if(count!==tour.length)throw Error("Incomplete model download")
+ }else{
+   data=Uint8Array.from(atob($("model").textContent),x=>x.charCodeAt(0)).buffer
+   $("model").remove()
+ }
+ const {scene:s,cameras}=await loader.parseAsync(data,"")
  const renderer=new T.WebGLRenderer({antialias:true})
  const canvas=renderer.domElement
  document.body.append(canvas)
@@ -887,7 +1078,7 @@ async function start(){
        apply(a,a.d.mul*j.v+a.d.offset)
    }
  }
- cameras.sort((a,b)=>a.name.localeCompare(b.name))
+ cameras.sort((a,b)=>a.name.localeCompare(b.name,"en",{numeric:true}))
  cameras.forEach((o,i)=>$("cam").add(new Option(o.name,i)))
  function resize(){
    renderer.setSize(innerWidth,innerHeight)
@@ -905,9 +1096,68 @@ async function start(){
  }
  $("cam").onchange=()=>jump(+$("cam").value)
  jump(0)
+ function lifts(){
+   if(!tour?.stops.length)return ()=>{}
+   const call=$("call"),panel=$("panel"),go=$("go"),cover=$("cover")
+   const stops=tour.stops.map(stop=>{
+     const i=cameras.findIndex(o=>o.name===stop.view)
+     if(i<0)throw Error("Missing lift camera "+stop.view)
+     return {...stop,i,p:cameras[i].getWorldPosition(new T.Vector3())}
+   })
+   let current,departing=false
+   const arrival=stops.find(s=>location.hash==="#lift-"+s.id)
+   if(location.hash.startsWith("#lift-")&&!arrival)throw Error("No matching lift on this floor")
+   if(arrival){
+     jump(arrival.i)
+     history.replaceState(null,"",location.pathname+location.search)
+     cover.hidden=false
+     requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add("open")))
+   }
+   function refresh(){
+     if(panel.open||departing)return
+     let nearest=null,d=1.5
+     for(const stop of stops){
+       const distance=c.position.distanceTo(stop.p)
+       if(distance<d){nearest=stop;d=distance}
+     }
+     if(nearest!==current){
+       current=nearest
+       call.hidden=!current
+       if(current)call.textContent="乘坐 "+current.id+" 梯 · L"
+     }
+   }
+   call.onclick=()=>{
+     if(!current||departing||panel.open)return
+     keys.clear()
+     if(document.pointerLockElement)document.exitPointerLock()
+     go.textContent="前往 "+current.label
+     panel.showModal()
+   }
+   $("cancel").onclick=()=>panel.close()
+   go.onclick=()=>{
+     const url=new URL(current.to,location.href)
+     url.hash="lift-"+current.id
+     departing=true;panel.close();cover.hidden=false
+     cover.classList.add("open")
+     void cover.offsetWidth
+     cover.classList.remove("open")
+     setTimeout(()=>location.assign(url),matchMedia("(prefers-reduced-motion:reduce)").matches?0:500)
+   }
+   addEventListener("pageshow",e=>{
+     if(e.persisted){departing=false;cover.hidden=true;keys.clear()}
+   })
+   addEventListener("keydown",e=>{
+     if(panel.open||departing){e.stopImmediatePropagation();return}
+     if(e.code==="KeyL"&&current&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+       e.preventDefault();call.click()
+     }
+   },true)
+   return refresh
+ }
+ const refreshLift=lifts()
  addEventListener("resize",resize)
  addEventListener("keydown",e=>{
-   if(e.target.tagName==="INPUT" && e.code.startsWith("Arrow"))return
+   if(["INPUT","SELECT"].includes(e.target.tagName) && e.code.startsWith("Arrow"))return
    if(/^Digit[1-9]$/.test(e.code))jump(+e.code.slice(-1)-1)
    keys.add(e.code)
  })
@@ -935,13 +1185,99 @@ async function start(){
      ray.far=.19+dt*1.7
      if(!ray.intersectObjects(walls,false).length)c.position.addScaledVector(v,dt*1.7)
    }
+   refreshLift()
    renderer.render(s,c)
    requestAnimationFrame(loop)
  }
  $("state").textContent="WASD · 单击环顾 · Esc 释放 · 方向键转头"
  requestAnimationFrame(loop)
 }
-start().catch(e=>{$("state").textContent=String(e);console.error(e)})
+start().catch(e=>{
+ $("state").textContent=String(e)
+ for(const [text,fn] of [["重试",()=>location.reload()],["返回",()=>history.back()]]){
+   const b=document.createElement("button")
+   b.textContent=text;b.onclick=fn;$("state").append(b)
+ }
+ console.error(e)
+})
+```
+
+### web.mjs
+
+```javascript
+// file: web.mjs
+import fs from "node:fs"
+import {gzipSync} from "node:zlib"
+import {createHash} from "node:crypto"
+import {MeshoptEncoder as enc,MeshoptDecoder as dec} from "meshoptimizer"
+import assert from "node:assert/strict"
+
+const ext="EXT_meshopt_compression"
+export function emit(prefix,suffix,data){
+  const hash=createHash("sha256").update(data).digest("hex")
+  const file=prefix+"-"+hash.slice(0,12)+suffix
+  fs.mkdirSync("web",{recursive:true})
+  fs.writeFileSync("web/"+file,data)
+  console.log(hash," web/"+file)
+  return file
+}
+export async function prepare(b){
+  await Promise.all([enc.ready,dec.ready])
+  const off=b.readUInt32LE(12)+28,j=JSON.parse(b.subarray(20,off-8))
+  assert(j.buffers.length===1&&!j.buffers[0].uri&&
+    !(j.images||[]).some(x=>x.uri)&&!(j.extensionsUsed||[]).some(e=>/meshopt|draco/i.test(e)),
+    "Use a single uncompressed, self-contained Blender GLB")
+  const chunks=[]
+  let size=0
+  function append(bytes){
+    const start=size,pad=(-bytes.length)&3
+    chunks.push(bytes,Buffer.alloc(pad));size+=bytes.length+pad
+    return start
+  }
+  let saved=0
+  for(const [i,v] of j.bufferViews.entries()){
+    const begin=off+(v.byteOffset||0),raw=b.subarray(begin,begin+v.byteLength)
+    const refs=j.accessors.filter(a=>a.bufferView===i),a=refs[0]
+    const stride=a&&raw.length/a.count
+    const mode=v.target===34962?"ATTRIBUTES":v.target===34963?"INDICES":null
+    const supported=mode==="ATTRIBUTES"?stride%4===0&&stride<=256:[2,4].includes(stride)
+    if(!mode||!supported||refs.length!==1||a.byteOffset||a.sparse||v.extensions||
+       (v.byteStride&&v.byteStride!==stride)){
+      v.byteOffset=append(raw);continue
+    }
+    const compressed=enc.encodeGltfBuffer(raw,a.count,stride,mode)
+    const check=new Uint8Array(raw.length)
+    dec.decodeGltfBuffer(check,a.count,stride,compressed,mode)
+    assert.equal(Buffer.compare(raw,check),0,"Meshopt round trip failed")
+    if(compressed.length>=raw.length){v.byteOffset=append(raw);continue}
+    v.buffer=1
+    v.extensions={[ext]:{buffer:0,byteOffset:append(compressed),byteLength:compressed.length,
+      byteStride:stride,count:a.count,mode}}
+    saved+=raw.length-compressed.length
+  }
+  const original=j.buffers[0].byteLength
+  j.buffers=[{byteLength:size}]
+  if(saved>0){
+    j.buffers.push({byteLength:original,extensions:{[ext]:{fallback:true}}})
+    ;(j.extensionsUsed??=[]).push(ext)
+    ;(j.extensionsRequired??=[]).push(ext)
+  }
+  let json=Buffer.from(JSON.stringify(j))
+  json=Buffer.concat([json,Buffer.alloc((-json.length)&3,32)])
+  const data=Buffer.concat([Buffer.from("glTF"),Buffer.alloc(12),Buffer.from("JSON"),json,
+                           Buffer.alloc(4),Buffer.from("BIN\0"),...chunks])
+  for(const [i,v] of [[4,2],[8,data.length],[12,json.length],[20+json.length,size]])data.writeUInt32LE(v,i)
+  const stops=fs.existsSync("lifts.json")?JSON.parse(fs.readFileSync("lifts.json","utf8")):[]
+  assert(Array.isArray(stops)&&new Set(stops.map(s=>s.id)).size===stops.length,"Duplicate lift IDs")
+  for(const {id,view,to,label} of stops){
+    assert(typeof id==="string"&&/^[A-Za-z0-9_-]+$/.test(id)&&typeof view==="string"&&
+      j.nodes.filter(n=>n.camera!=null&&n.name===view).length===1,"Check lift ID and camera node")
+    assert(typeof to==="string"&&/^(?:\.\.?\/|[A-Za-z0-9_-]+\/)+$/.test(to)&&
+      typeof label==="string"&&label.trim(),"Use a relative directory and a destination label")
+  }
+  const gz=gzipSync(data,{level:8})
+  return {file:emit("room",".bin",gz),length:gz.length,stops:stops.map(({id,view,to,label})=>({id,view,to,label}))}
+}
 ```
 
 ### review.py

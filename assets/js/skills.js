@@ -25,6 +25,7 @@
   };
 
   let catalog = [];
+  let updatedAt;
   let query = "";
   let rawCache = new Map();
   let copyTimer = 0;
@@ -334,7 +335,7 @@
     if (rawCache.has(skill.id)) {
       return rawCache.get(skill.id);
     }
-    const response = await fetch(skill.href);
+    const response = await fetch(skill.href, { cache: "no-cache" });
     if (!response.ok) {
       throw new Error(String(response.status));
     }
@@ -403,6 +404,14 @@
     if (!loaded) {
       return;
     }
+    const footer = document.getElementById("skills-updated");
+    if (footer && Number.isFinite(updatedAt)) {
+      const zh = language() === "zh";
+      const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en-US", {
+        year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Shanghai",
+      }).format(updatedAt);
+      footer.textContent = (zh ? "技能更新于 " : "Skills updated ") + date;
+    }
     const id = skillIdFromHash();
     const hash = window.location.hash;
     if (id) {
@@ -446,7 +455,7 @@
 
   app.textContent = t("loading");
 
-  fetch(CATALOG_URL)
+  fetch(CATALOG_URL, { cache: "no-cache" })
     .then((response) => {
       if (!response.ok) {
         throw new Error(String(response.status));
@@ -454,6 +463,7 @@
       return response.json();
     })
     .then((data) => {
+      updatedAt = Date.parse(data.generatedAt);
       catalog = Array.isArray(data.skills) ? data.skills : [];
       loaded = true;
       render();
