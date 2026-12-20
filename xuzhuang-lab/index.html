@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#142021">
 <title>Xuzhuang Lab · 机器人实验室线上漫游</title>
-<meta name="description" content="沿 Insta360 实拍轨迹探索徐庄实验室、走廊和办公室。切换 11 个机位，操控天机 Marvin Pro 等 12 台机器人。">
+<meta name="description" content="沿 Insta360 实拍轨迹探索徐庄实验室、办公室与一层大堂。切换 11 个机位，操控天机 Marvin Pro 等 12 台机器人。">
 <link rel="canonical" href="https://hongyuding.site/xuzhuang-lab/">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://hongyuding.site/xuzhuang-lab/room.jpg">
@@ -124,6 +124,17 @@ header{padding-right:5px;pointer-events:auto}
 #load i{width:210px}#load strong{font-size:20px;letter-spacing:.2em;font-weight:500}
 #tips a{color:var(--jade)}#load.fail button{background:#244b42;padding:7px 14px;border-radius:8px}
 #load:not(.fail) button{display:none}
+
+header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#060f1280;border-radius:8px;white-space:nowrap;font-weight:600;font-size:13px}
+.floors a,.floors span{padding:7px 10px;border-radius:6px;line-height:18px;display:flex;gap:5px;align-items:center;text-decoration:none;color:#eef6f5}
+.floors span{background:var(--jade);color:var(--ink)}
+.floors a:hover,.floors a:focus-visible{background:#ffffff24}
+.floors b{font:600 12px ui-monospace,monospace}
+.floors em{font-style:normal}
+@media(max-width:940px){header{gap:5px;padding-left:5px}header>svg{display:none}.floors a,.floors span{padding:6px 7px}}
+@media(max-width:805px){.floors em{display:none}}
+@media(max-width:490px){header{gap:2px;padding:3px}#inspect{padding:0 6px}#inspect svg{display:none!important}.floors a,.floors span{padding:5px 6px}nav button{min-width:31px}}
+@media(max-width:368px){nav button{min-width:27px;padding:0 4px}#inspect{padding:0 3px}.floors a,.floors span{padding:5px 4px}:root{--gap:6px}}
 </style>
 </head>
 <body>
@@ -147,7 +158,7 @@ header{padding-right:5px;pointer-events:auto}
 <canvas id="view" aria-label="机器人实验室三维场景，点击后移动鼠标环顾，按 Esc 释放鼠标"></canvas>
 <canvas id="prev" aria-hidden="true"></canvas>
 <div id="aim" class="ui" aria-hidden="true"></div>
-<header class="ui panel"><svg><use href="#logo"/></svg><strong>徐庄实验室 · 14F</strong><button id="inspect" title="机器人与关节 (J)" aria-label="机器人与关节" aria-pressed="false">URDF<svg><use href="#down"/></svg></button></header>
+<header class="ui panel"><svg><use href="#logo"/></svg><div class="floors" role="navigation" aria-label="切换楼层"><span aria-current="page" aria-label="徐庄实验室"><b>14F</b><em>徐庄实验室</em></span><a id="floorSwitch" aria-label="前往一层大堂" title="前往一层大堂" href="./lobby/"><b>1F</b><em>一层大堂</em></a></div><button id="inspect" title="机器人与关节 (J)" aria-label="机器人与关节" aria-pressed="false">URDF<svg><use href="#down"/></svg></button></header>
 <nav class="ui panel" aria-label="漫游工具">
 <button id="follow" aria-label="沿轨迹漫游" aria-pressed="false" title="沿轨迹漫游 (空格)"><svg><use href="#play"/></svg><span>沿轨迹漫游</span></button><i></i>
 <button id="flight" title="切换步行与飞行 (F)"><svg><use href="#walk"/></svg><span>步行</span></button><i></i>
