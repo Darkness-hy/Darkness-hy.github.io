@@ -135,11 +135,60 @@ header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#0
 @media(max-width:805px){.floors em{display:none}}
 @media(max-width:490px){header{gap:2px;padding:3px}#inspect{padding:0 6px}#inspect svg{display:none!important}.floors a,.floors span{padding:5px 6px}nav button{min-width:31px}}
 @media(max-width:368px){nav button{min-width:27px;padding:0 4px}#inspect{padding:0 3px}.floors a,.floors span{padding:5px 4px}:root{--gap:6px}}
+#goLift{background:#a1f2d612;color:var(--jade);font-weight:600;padding:0 10px;gap:5px;font-size:13px;height:36px}
+#goLift svg{display:block;width:19px;height:19px;stroke-width:1.7}
+#goLift:hover,#goLift:focus-visible{background:#a1f2d627}
+#board{position:absolute;bottom:calc(var(--bot) + 76px);left:50%;transform:translateX(-50%);background:#14201fee;border:1px solid #a1f2d665;box-shadow:0 4px 24px #140e093d,inset 0 1px 1px #fff2;border-radius:28px;padding:0 17px;height:46px;color:#f7fbfa;gap:10px;font-weight:600;font-size:14px}
+#board svg{color:var(--jade);width:22px;height:22px}
+#board kbd{background:#ffffff12;border:1px solid #d9f1eb52;line-height:22px;min-width:23px;border-radius:6px;color:var(--jade);font-size:13px}
+#board:hover{background:#183a33}
+body:has(#board:not([hidden])) #hint,body:has(:is(#plan,#robot,#tips,#timeline):not([hidden])) #board{display:none}
+body.riding .ui,body.riding #aim{visibility:hidden;pointer-events:none}
+#cabin,#travel{position:absolute;inset:0;z-index:4;display:grid;place-items:center;touch-action:none}
+.selector,.indicator{color:#fafaf9;background:linear-gradient(145deg,#262b2bf7,#0f1618fc);border:1px solid #e6dfd394;border-radius:19px;width:min(304px,calc(100% - 36px));padding:21px;box-shadow:0 16px 56px #07050054,inset 0 2px 2px #ffffff12,0 0 0 4px #231d191f}
+.cabhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:15px}
+#carLabel{font:600 12px ui-monospace,monospace;color:var(--jade);letter-spacing:.12em;margin:0 0 6px 2px}
+#cabinTitle{font-size:20px;margin:0;letter-spacing:.04em}
+#leave{margin:-4px -5px 0 0;color:#f1f2ee;background:#ffffff0f;border-radius:50%}
+.selector button[data-level]{position:relative;justify-content:flex-start;width:100%;height:62px;gap:13px;background:#a1f2d615;border:1px solid #a1f2d670;padding:0 14px;margin-top:9px;font-size:14px;color:#f4fffa;border-radius:11px}
+.selector button[data-level]:hover:not(:disabled){background:#a1f2d629}
+.selector button[data-level]:disabled{background:#fff1;border-color:#ffffff18;cursor:default;color:#abb5b5}
+.selector b{width:43px;font:600 21px ui-monospace,monospace}
+.selector small{margin-left:auto;font-size:12px}
+.selector button:not(:disabled) :is(b,small){color:var(--jade)}
+#travel{z-index:5;overflow:hidden}
+.shutter{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(1deg,#0000 0 1px,#2c15080a 1px 2px,#ffeabf08 2px 3px),linear-gradient(180deg,#25120544,#fff1d314 11%,#1e100d33 75%,#150d0c82),linear-gradient(96deg,#43382e,#8a7563 17%,#ad9482 33%,#806d5e 70%,#645448);box-shadow:inset -2px 0 #31251f,inset -4px 0 #ffffff42;transition:transform .79s cubic-bezier(.45,.02,.35,1)}
+.shutter:first-child{left:0}.shutter:nth-child(2){right:0;transform:scaleX(-1)}
+#travel.open .shutter:first-child{transform:translateX(-101%)}
+#travel.open .shutter:nth-child(2){transform:translateX(101%) scaleX(-1)}
+.indicator{position:relative;width:min(310px,calc(100% - 36px));text-align:center;transition:opacity .22s;padding:22px 26px 17px}
+.open .indicator{opacity:0;pointer-events:none}
+.number{display:flex;color:var(--jade);position:relative;align-items:baseline;justify-content:center;gap:5px;line-height:1}
+.number svg{position:absolute;left:7%;top:25%;width:32px;height:32px;stroke-width:2.5}
+#storey{font:500 62px/1.12 ui-monospace,monospace;letter-spacing:-.04em}
+#destination{font-weight:600;font-size:15px;letter-spacing:.05em;margin:10px 0 20px}
+.gauge{width:100%;height:3px;background:#ffffff26}
+#fillLift{display:block;height:100%;width:0;background:var(--jade);transition:width .15s}
+#rideStatus{margin:12px 0 0;font-size:13px;color:#d6dcda}
+.rideLinks{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:7px;font-size:12px}
+.rideLinks a{padding:9px;color:var(--sub);text-underline-offset:3px}
+#retry{color:var(--jade)}
+@media (pointer:coarse){#board kbd{display:none}}
+@media (max-width:950px){#goLift{min-width:34px;padding:0 7px}#goLift span{display:none}}
+@media (max-width:490px){#goLift{min-width:29px;padding:0 4px}#goLift svg{width:18px}}
+@media (max-width:410px) and (pointer:coarse){#board{bottom:calc(var(--bot) + 180px);height:42px}}
+@media (max-height:420px){#board{bottom:calc(var(--bot) + 56px)}.selector,.indicator{padding:12px 18px}.selector button[data-level]{height:51px}.cabhead{margin-bottom:9px}}
+#landing{position:absolute;left:50%;top:calc(var(--top) + 64px);transform:translateX(-50%);white-space:nowrap;padding:10px 17px;font-size:13px;font-weight:500;border-radius:20px;pointer-events:none}
+body:has(:is(#tips,#plan,#robot):not([hidden])) #landing{display:none}
+@media(max-width:379px){nav button{min-width:28px}#goLift{min-width:28px}}
+@media(max-width:330px){nav button{min-width:25px;padding:0 3px}.floors a,.floors span{padding:5px 3px}}
+@media(max-width:470px) and (pointer:coarse){#board{bottom:calc(var(--bot) + 180px)}}
+@media(max-height:425px){#board{bottom:calc(var(--bot) + 56px)}#landing{top:calc(var(--top) + 49px)}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="display:none" xmlns="http://www.w3.org/2000/svg">
-<symbol id="logo" viewBox="0 0 24 24"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11M7 14.75V9.25l10-5.5M17 14.75V9.25L7 3.75"/></symbol>
+<symbol id="liftIcon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1.7"/><path d="M12 8v13M6 5l2.5-2.5L11 5m2-2.5L15.5 5 18 2.5"/></symbol><symbol id="logo" viewBox="0 0 24 24"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM2 6.5 12 12l10-5.5M12 12v11M7 14.75V9.25l10-5.5M17 14.75V9.25L7 3.75"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8.2 3.4L20 10.7Q22 12 20 13.3L8.2 20.6Q6 22 6 19.5Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/></symbol>
 <symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m7 21 3-4 .7-4.5L12 8l-5 2-2 4m7-6 4 4 4 .5m-9 1 4 3 1 5"/></symbol>
@@ -158,7 +207,7 @@ header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#0
 <canvas id="view" aria-label="机器人实验室三维场景，点击后移动鼠标环顾，按 Esc 释放鼠标"></canvas>
 <canvas id="prev" aria-hidden="true"></canvas>
 <div id="aim" class="ui" aria-hidden="true"></div>
-<header class="ui panel"><svg><use href="#logo"/></svg><div class="floors" role="navigation" aria-label="切换楼层"><span aria-current="page" aria-label="徐庄实验室"><b>14F</b><em>徐庄实验室</em></span><a id="floorSwitch" aria-label="前往一层大堂" title="前往一层大堂" href="./lobby/"><b>1F</b><em>一层大堂</em></a></div><button id="inspect" title="机器人与关节 (J)" aria-label="机器人与关节" aria-pressed="false">URDF<svg><use href="#down"/></svg></button></header>
+<header class="ui panel"><button id="goLift" title="前往电梯厅或乘梯 (L)" aria-label="前往电梯厅或乘梯"><svg><use href="#liftIcon"/></svg><span>电梯</span></button><div class="floors" role="navigation" aria-label="切换楼层"><span aria-current="page" aria-label="徐庄实验室"><b>14F</b><em>徐庄实验室</em></span><a id="floorSwitch" aria-label="前往一层大堂" title="前往一层大堂" href="./lobby/"><b>1F</b><em>一层大堂</em></a></div><button id="inspect" title="机器人与关节 (J)" aria-label="机器人与关节" aria-pressed="false">URDF<svg><use href="#down"/></svg></button></header>
 <nav class="ui panel" aria-label="漫游工具">
 <button id="follow" aria-label="沿轨迹漫游" aria-pressed="false" title="沿轨迹漫游 (空格)"><svg><use href="#play"/></svg><span>沿轨迹漫游</span></button><i></i>
 <button id="flight" title="切换步行与飞行 (F)"><svg><use href="#walk"/></svg><span>步行</span></button><i></i>
@@ -186,7 +235,7 @@ header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#0
 </section>
 <div class="ui panel" id="tips"  hidden>
 <div class="line"><h2>漫游操作</h2><button id="close" aria-label="关闭说明"><svg><use href="#cross"/></svg></button></div>
-<dl class="touchGuide">
+<dl class="touchGuide"><dt>乘电梯</dt><dd>点左上角电梯图标，再点乘梯</dd>
 <dt>环顾</dt><dd>单指拖动</dd>
 <dt>移动 / 升降</dt><dd>左下摇杆 / 右下箭头</dd>
 <dt>变焦</dt><dd>双指缩放</dd>
@@ -197,7 +246,7 @@ header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#0
 <dt>336L / 拓竹 P1S</dt><dd>在关节面板切换</dd>
 <dt>恢复界面</dt><dd>轻点画面</dd>
 </dl>
-<dl class="mouseGuide">
+<dl class="mouseGuide"><dt>前往电梯厅 / 乘梯</dt><dd><kbd>L</kbd></dd>
 <dt>电脑环顾</dt><dd>单击画面后移动鼠标</dd>
 <dt>释放鼠标</dt><dd><kbd>Esc</kbd></dd>
 <dt>沿轨迹漫游 / 暂停</dt><dd><kbd>空格</kbd></dd>
@@ -214,7 +263,7 @@ header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#0
 <dt>隐藏 / 恢复界面</dt><dd><kbd>H</kbd> 或轻点画面恢复</dd>
 <dt id="gdesc">全屏</dt><dd id="gkey"><kbd>G</kbd></dd>
 </dl>
-<p><span class="mouseGuide">无需按住鼠标。右移向右看，上移抬头。双击地面或点按平面图可前往空地。锁定时，用中央圆点对准地面后双击。<br></span>沿轨迹漫游时，环顾或移动即可接管视角。步行会避开主要家具和墙面。飞行可穿过模型，升到室外会隐藏顶棚。按 0 返回走廊，按 9 查看天机双臂。轨迹来自 Insta360 全景，比例按旧工程门中心距 11.61 米估算。 <a target="_blank" rel="noopener" href="./notices.txt">模型许可</a></p>
+<p><span class="mouseGuide">无需按住鼠标。右移向右看，上移抬头。双击地面或点按平面图可前往空地。锁定时，用中央圆点对准地面后双击。<br></span>在电梯厅点选梯门或呼梯按钮，进梯后选择楼层。轿厢内部和运行时间为模拟。沿轨迹漫游时，环顾或移动即可接管视角。步行会避开主要家具和墙面。飞行可穿过模型，升到室外会隐藏顶棚。按 0 返回走廊，按 9 查看天机双臂。轨迹来自 Insta360 全景，比例按旧工程门中心距 11.61 米估算。 <a target="_blank" rel="noopener" href="./notices.txt">模型许可</a></p>
 </div>
 <div class="ui panel" id="hint" role="status"></div>
 <footer class="ui panel" aria-label="预设视角">
@@ -224,5 +273,63 @@ header .floors{display:flex;align-items:center;gap:2px;padding:3px;background:#0
 </footer>
 <div id="timeline" class="ui panel" hidden><output id="time">0:00</output><input type="range" id="seek" min="0" max="180" step="0.1" aria-label="沿轨迹定位"><span>3:00</span><button id="stopTrack" aria-label="收起进度条"><svg><use href="#cross"/></svg></button></div>
 <div id="load"><svg><use href="#logo"/></svg><strong>XUZHUANG LAB</strong><span id="status">正在载入实验室</span><i></i><button onclick="location.reload()">重新加载</button></div>
-<script src="./tour-1c9e0632aa.js"></script>
+<button id="board" class="ui" hidden aria-haspopup="dialog"><svg><use href="#liftIcon"/></svg><span></span><kbd>L</kbd></button>
+<div id="landing" class="ui panel" role="status" hidden></div>
+<div id="cabin" hidden role="dialog" aria-modal="true" aria-labelledby="cabinTitle">
+  <div class="selector" hidden>
+    <div class="cabhead"><div><div id="carLabel"></div><h2 id="cabinTitle">请选择楼层</h2></div><button id="leave" title="返回电梯厅 (Esc)" aria-label="返回电梯厅"><svg><use href="#cross"/></svg></button></div>
+    <button data-level="14"><b>14F</b>徐庄实验室<small></small></button>
+    <button data-level="1"><b>1F</b>一层大堂<small></small></button>
+  </div>
+</div>
+<div id="travel" hidden>
+  <div class="shutter"></div><div class="shutter"></div>
+  <div class="indicator">
+    <div class="number"><svg><use id="arrow"/></svg><b id="storey"></b><span>F</span></div>
+    <div id="destination"></div>
+    <div class="gauge"><i id="fillLift"></i></div>
+    <div id="rideStatus" role="status"></div>
+    <div class="rideLinks"><a id="turnback">返回原楼层</a><button id="retry" hidden type="button" onclick="location.reload()">重新加载</button></div>
+  </div>
+</div>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id), lab=!!$('inspect'), match=location.hash.match(/^#lift-([A-E])$/)
+  if(!match)return
+  const dest=lab?14:1, from=15-dest, car=match[1], travel=$('travel')
+  document.body.classList.add('riding')
+  travel.hidden=false
+  $('turnback').href=lab?'./lobby/#lift':'../#lobby'
+  $('arrow').setAttribute('href',lab?'#up':'#down')
+  $('destination').textContent=car+' 梯　·　'+(lab?'14F 徐庄实验室':'1F 一层大堂')
+  const start=performance.now(), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const readyAt=start+(reduce?0:2400)
+  let progress=0
+  function step(){
+    const x=reduce?1:Math.min(1,(performance.now()-start)/2400)
+    $('storey').textContent=from+Math.trunc((dest-from)*Math.min(.999, x*.53+progress*.47))
+  }
+  const clock=setInterval(step,105)
+  const observer=new MutationObserver(update)
+  function update(){
+    const msg=$('status').textContent, failed=$('load').classList.contains('fail')
+    const amount=msg.match(/(\d+)%/)
+    if(amount)progress=Number(amount[1])/100
+    $('fillLift').style.width=progress*100+'%'
+    $('rideStatus').textContent=msg
+    if(failed){$('retry').hidden=false;clearInterval(clock)}
+  }
+  observer.observe($('load'),{subtree:true,childList:true,attributes:true})
+  update();step()
+  const timer=setTimeout(()=>{$('retry').hidden=false},30000)
+  window.rideArrival={car,readyAt,finish(){
+    observer.disconnect();clearInterval(clock);clearTimeout(timer)
+    $('storey').textContent=dest;$('rideStatus').textContent='已到达　·　正在开门'
+    $('arrow').parentElement.style.opacity=0
+    $('fillLift').style.width='100%';$('retry').hidden=true
+    $('turnback').parentElement.style.visibility='hidden'
+  }}
+})()
+</script>
+<script src="./tour-f0a298c302.js"></script>
 </body></html>
