@@ -1,4 +1,0 @@
-interface:
-  display_name: "全景视频重建纯 3D 高斯场景"
-  short_description: "复现全景视频的纯高斯漫游，分开评估几何、光照与反射的贡献"
-  default_prompt: "使用 $panorama-to-3dgs 检查我的素材与已有模型，恢复或训练纯高斯场景，并按留出机位复核画质。"
