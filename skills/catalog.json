@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-20T21:20:15Z",
+  "generatedAt": "2026-12-24T17:45:00Z",
   "source": "assets/skills",
-  "count": 5,
+  "count": 6,
   "skills": [
     {
       "id": "embodied-ai-grant-ppt",
@@ -69,6 +69,25 @@
       "instructionOnly": true,
       "version": "1.0.0",
       "href": "library/hongyu-insight-taste/SKILL.md"
+    },
+    {
+      "id": "panorama-to-3dgs",
+      "name": "panorama-to-3dgs",
+      "title": "从全景视频重建纯 3D 高斯场景",
+      "description": "从已拼接的 360° 全景视频和相机轨迹重建纯 3D 高斯场景，或使用已有模型复现离线漫游。适用于 Insta360、全景 3DGS、Gaussian Splatting、悬浮点清理、玻璃反射、分时照明、SH3 / SPZ 导出与同机位画质验证。需要可编辑网格、关节或物理仿真时另选建模流程。",
+      "keywords": [
+        "3DGS",
+        "全景重建",
+        "Insta360",
+        "gsplat",
+        "Gaussian Splatting",
+        "纯高斯漫游",
+        "画质复核"
+      ],
+      "packageType": "code-skill",
+      "instructionOnly": false,
+      "version": "1.0.0",
+      "href": "library/panorama-to-3dgs/SKILL.md"
     },
     {
       "id": "rgb-video-to-sim",
